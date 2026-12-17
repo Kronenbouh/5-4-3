@@ -1,0 +1,169 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Préparation au DS n°2}}
+\fancyhead[R]{\monthyeardate\today}
+
+\exe{3}{
+	On donne la série statistique suivante :
+	\begin{center}
+		8 ; 20 ; 6 ; 7 ; 12 ; 9 ; 10 ; 17 ; 9 ; 6 ; 13 ; 15 ; 19 ; 20 ; 14
+	\end{center}
+	
+	\begin{enumerate}
+		\item Donner l'effectif total.
+		\item Donner l'effectif de la valeur \og 20 \fg{}.
+		\item Calculer la moyenne de la série (sous forme de fraction ou arrondie à 1 chiffre après la virgule).
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{2}{
+	\begin{minipage}{0.38\linewidth}
+		La répartition des langues vivantes choisies par les 500 élèves d'un collège est donnée dans le diagramme ci-contre.
+		Choisir parmi les tableaux ci-dessous lequel correspondont à ce diagramme. Justifier. 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.60\linewidth}
+		\begin{tikzpicture}[scale=0.8]
+			\pie[text = inside, hide number]{
+				20/Allemand, 40/Espagnol, 5/Italien, 35/Anglais
+			}
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 100 & 250 & 50 & 100 \\
+		\hline
+	\end{tabular}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 125 & 200 & 50 & 175 \\
+		\hline
+	\end{tabular}
+
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 100 & 200 & 25 & 175 \\
+		\hline
+	\end{tabular}
+}{}{
+
+}
+
+\exe{2}{
+	Lucas a 12 de moyenne en mathématiques. Il a eu 8 devoirs surveillés de même coefficient.
+	Il ne se souvient que de 7 de ses notes : 11, 9, 10, 11, 10, 9, 8. \newline \noindent
+	Calculer sa 8ème note.
+}{}{
+
+}
+
+\exe{4}{
+	Khézia possède une large bibliothèque composée de :
+	\begin{itemize}
+		\item 260 livres policiers ;
+		\item 200 livres de littérature étrangère ;
+		\item 140 livres de science-fiction ;
+		\item 400 livres de littérature française.
+	\end{itemize}
+	\begin{enumerate}
+		\item Donner le nombre total de livres que possède Khézia.
+		\item Donner l'effectif de la catégorie \og littérature française \fg.
+		\item Donner la fréquence de cette catégorie.
+		\item Khézia choisit un livre au hasard dans sa bibliothèque, 
+		quelle est la probabilité qu'elle ne tire pas un livre de \og littérature française \fg.
+	\end{enumerate}
+}{}{
+
+}
+
+\newpage
+
+\exe{2}{
+
+	Les ventes de céréales (en tonnes) au marché de gros de Clermont sont données ci-dessous.
+	\pgfplotstableread[row sep=\\,col sep=&]{
+		Céréales & Ventes (T) \\
+		Blé & 3.75 \\
+		Orge & 2.25 \\
+		Seigle & 1.25 \\
+		Avoine & 1 \\
+		Riz & 2 \\
+		Quinoa & 0.5 \\
+		Maïs & 1.75 \\
+	}\mydata
+	    
+
+	\begin{tikzpicture}[font=\tiny, scale=1.5]
+		\begin{axis}[
+			ybar,
+			/pgf/number format/use comma,
+			symbolic x coords={Blé,Orge,Seigle,Avoine,Riz,Quinoa,Maïs},
+			xtick=data,
+			ytick={0,0.5,1,1.5,2,2.5,3,3.5,4},
+			ylabel={Ventes (T)},
+			xlabel={Céréales},
+			minor tick num=1,
+			ymajorgrids,
+			yminorgrids
+		]
+		\addplot table[x=Céréales,y=Ventes (T)]{\mydata};
+		\end{axis}
+	\end{tikzpicture}
+	
+	\begin{enumerate}
+		\item Donner les 3 céréales les plus vendues au marché ainsi que le tonnage correspondant.
+		\item Est-il vrai que les ventes de Blé représentent 25 \% des ventes totales ? Justifier.
+	\end{enumerate}
+
+}{}{
+
+}
+
+\exe{3}{
+	Calculer chacune des probabilités suivantes :
+	\begin{enumerate}[label=(\roman*)]
+		\item la probabilité d'obtenir 20/20 à un devoir, sachant que le professeur note les copies au hasard 
+		(entre 0 et 20, sans demi ou quart de points).
+		\item la probabilité d'obtenir un nombre pair en lançant un dé à 6 faces.
+		\item la probabilité d'obtenir deux fois de suite un nombre pair en lançant deux fois de suite un dé à 6 faces.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{4}{
+	On tire au hasard une boule dans une urne contenant 4 boules rouges et 2 boules vertes.
+	Si on tire une boule rouge on lance un dé à 6 faces. 
+	Sinon, on lance un dé à 4 faces.
+	\begin{enumerate}
+		\item Dessiner l'arbre de probabilité correspondant à cette expérience aléatoire.
+		\item Donner la probabilité que le résultat soit (\og rouge \fg{}, 2).
+		\item Donner la probabilité que le résultat du lancer de dé soit 5.
+		\item Donner la probabilité que le résultat du lancer de dé soit 3.
+	\end{enumerate}
+}{}{
+
+}
+
+
+
+
+\end{document}

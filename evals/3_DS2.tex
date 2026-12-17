@@ -1,0 +1,282 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{DS n°2a : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Toute trace de recherche est prise en compte.
+	\item
+	Attention, ce sujet est constitué de \textbf{deux pages}.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Pour chacun des tableaux de proportionnalité ci-dessous, trouver la valeur manquante
+	(arrondir à une décimale si nécessaire). 
+		
+		\begin{multicols}{2}
+		\begin{enumerate}
+			\item
+			\begin{tabular}{|c|c|}
+			\hline
+			12 & 6 \\
+			\hline
+			4 & $x$ \\
+			\hline
+			\end{tabular}
+			\item
+			\begin{tabular}{|c|c|}
+			\hline
+			4,3 & $x$ \\
+			\hline
+			5,3 & 1,9 \\
+			\hline
+			\end{tabular}
+		\end{enumerate}
+		\end{multicols}
+}{exe:tabl_a}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item 10 \% de 123
+		\item 48 \% de 85
+		\item 16 \% de 20
+		\item 70 \% de 38
+	\end{enumerate}
+	\end{multicols}
+}{exe:pourcen_a}{
+
+}
+
+\exe{4}{
+	Appliquer les pourcentages d'évolution aux grandeurs ci-dessous :
+	\begin{enumerate}[label=(\roman*)]
+		\item Une diminution de 40 \% d'une grandeur égale à 143.
+		\item Une augmentation de 60 \% d'une grandeur égale à 150.
+		\item Une augmentation de 49 \% d'une grandeur égale à 70.
+		\item Une augmentation de 67 \% d'une grandeur égale à 92.
+	\end{enumerate}
+}{exe:evol_a}{
+
+}
+
+\exe{3}{
+	Zurab prépare une pâte à gâteau contenant un mélange de sucre, beurre et farine dans le ratio 2 : 4 : 6.
+	\newline \noindent
+	Si Zurab souhaîte préparer 600 grammes de pâte, calculer la masse, en gramme, de chaque ingrédient. \newline \noindent
+	\textit{Rappel : Lorsqu'on dit que trois grandeurs $a, b$ et $c$ sont dans un ratio 2 : 4 : 6, 
+	cela signifie que les grandeurs $a,b$ et $c$ sont proportionnelles à 2, 4 et 6.}
+}{exe:ratio_a}{
+
+}
+
+\exe{4}{
+	Dans l’Océan Pacifique Nord, des déchets plastiques qui flottent se sont accumulés pour constituer une
+	poubelle géante qui est, aujourd’hui, grande comme 8 fois la France.
+	\begin{enumerate}[label=(\roman*)]
+		\item Sachant que la superficie de la France est environ $550~000 \text{km}^2$, quelle est la superficie actuelle de
+		cette poubelle géante ?
+		\item Sachant que la superficie de cette poubelle géante augmente chaque année de 10 \%, quelle sera sa
+		superficie dans un an ?
+		\item Un océanographe affirme que, d'ici 4 ans, la superficie de cette poubelle géante aura doublée. 
+		Est-ce correct ? Justifier.
+	\end{enumerate}
+}{exe:pb_a}{
+
+}
+
+\newpage
+
+\exe{3}{
+	Au marché de gros de Clermont, le prix de l'ail de Billom est donné, en fonction du poids, par le graphique ci-dessous.
+	\begin{center}
+	\begin{tikzpicture}[domain=0:10, x=1cm, y =1cm,scale=0.8]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (10,14);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (10.3,0) node[right] {poids (kg)};
+	    \draw[->] (0,0) -- (0,14.3) node[above] {prix (\euro)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,...,10}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,5,...,140}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,1.4*\x);
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}[label=(\arabic*)]
+		\item Justifier qu'il s'agit d'une situation de proportionnalité.
+		\item Lire graphiquement le prix de 5 kg d'ail de Billom.
+		\item En déduire le prix de 2 kg d'ail de Billom.
+	\end{enumerate}
+}{exe:graph_a}{
+
+}
+
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\newpage
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{DS n°2b : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Toute trace de recherche est prise en compte.
+	\item
+	Attention, ce sujet est constitué de \textbf{deux pages}.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Pour chacun des tableaux de proportionnalité ci-dessous, trouver la valeur manquante 
+	(arrondir à une décimale si nécessaire). 
+		
+		\begin{multicols}{2}
+		\begin{enumerate}
+			\item
+			\begin{tabular}{|c|c|}
+			\hline
+			15 & 9 \\
+			\hline
+			5 & $x$ \\
+			\hline
+			\end{tabular}
+			\item
+			\begin{tabular}{|c|c|}
+			\hline
+			1,3 & $x$ \\
+			\hline
+			2,2 & 3,7 \\
+			\hline
+			\end{tabular}
+		\end{enumerate}
+		\end{multicols}
+}{exe:tabl_b}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item 43 \% de 120
+		\item 26 \% de 141
+		\item 69 \% de 39
+		\item 23 \% de 86
+	\end{enumerate}
+	\end{multicols}
+}{exe:pourcen_b}{
+
+}
+
+\exe{4}{
+	Appliquer les pourcentages d'évolution aux grandeurs ci-dessous :
+	\begin{enumerate}[label=(\roman*)]
+		\item Une diminution de 28 \% d'une grandeur égale à 73.
+		\item Une diminution de 33 \% d'une grandeur égale à 145.
+		\item Une augmentation de 56 \% d'une grandeur égale à 61.
+		\item Une diminution de 26 \% d'une grandeur égale à 173.
+	\end{enumerate}
+}{exe:evol_b}{
+
+}
+
+\exe{3}{
+	Zurab prépare une pâte à gâteau contenant un mélange de sucre, beurre et farine dans le ratio 3 : 5 : 6. 
+	\newline \noindent
+	Si Zurab souhaîte préparer 700 grammes de pâte, calculer la masse, en gramme, de chaque ingrédient. \newline \noindent
+	\textit{Rappel : Lorsqu'on dit que trois grandeurs $a, b$ et $c$ sont dans un ratio 3 : 5 : 6, 
+	cela signifie que les grandeurs $a,b$ et $c$ sont proportionnelles à 3, 5 et 6.}
+}{exe:ratio_b}{
+
+}
+
+\exe{4}{
+	Dans l’Océan Pacifique Nord, des déchets plastiques qui flottent se sont accumulés pour constituer une
+	poubelle géante qui est, aujourd’hui, grande comme 6 fois la France.
+	\begin{enumerate}[label=(\roman*)]
+		\item Sachant que la superficie de la France est environ $550~000 \text{km}^2$, quelle est la superficie actuelle de
+		cette poubelle géante ?
+		\item Sachant que la superficie de cette poubelle géante augmente chaque année de 10 \%, quelle sera sa
+		superficie dans un an ?
+		\item Un océanographe affirme que, d'ici 4 ans, la superficie de cette poubelle géante aura doublée. 
+		Est-ce correct ? Justifier.
+	\end{enumerate}
+}{exe:pb_b}{
+
+}
+
+\newpage
+
+\exe{3}{
+	Au marché de gros de Clermont, le prix du Saint-Nectaire est donné, en fonction du poids, par le graphique ci-dessous.
+	\begin{center}
+	\begin{tikzpicture}[domain=0:10, x=1cm, y =1cm,scale=0.7]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (10,16);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (10.3,0) node[right] {poids (kg)};
+	    \draw[->] (0,0) -- (0,16.3) node[above] {prix (\euro)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,...,10}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,5,...,160}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,1.6*\x);
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}[label=(\arabic*)]
+		\item Justifier qu'il s'agit d'une situation de proportionnalité.
+		\item Lire graphiquement le prix de 5 kg de Saint-Nectaire.
+		\item En déduire le prix de 2 kg de Saint-Nectaire.
+	\end{enumerate}
+}{exe:graph_b}{
+
+}
+
+\end{document}

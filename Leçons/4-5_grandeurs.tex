@@ -1,0 +1,150 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{Leçon cinq : grandeurs}} 
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Grandeurs produits et quotients}
+
+\dfn{}{
+	\begin{itemize}
+		\item Quand on effectue le produit de deux grandeurs, on obtient une grandeur produit.
+		\item Quand on effectue le quotient de deux grandeurs, on obtient une grandeur quotient.
+	\end{itemize}
+}{}
+
+\ex{}{
+	La vitesse moyenne d'un objet mobile est donnée par le quotient de la distance parcourue par le temps de parcours. 
+	C'est une grandeur quotient. 
+	Si on note $v$ la vitesse, $d$ la distance parcourue et $t$ le temps de parcours, on a :
+	\[ v = \dfrac{d}{t} . \] 
+	L'aire d'un rectangle est donnée par le produit de sa longueur par sa largeur. C'est une grandeur produit.
+}{}
+
+\section{Représentation graphique}
+
+\nomen{
+	Dans un repère, on appelle \textbf{axe des abscisses} l'axe horizontal et \text{axe des ordonnées} l'axe vertical.
+	Ainsi, lorsqu'on place un point dans le plan, ce dernier est repéré par deux coordonnées :
+	\begin{enumerate}
+		\item son abscisse qui correspond à sa position par rapport à l'axe des abscisses ;
+		\item son ordonnée qui correspond à sa position par rapport à l'axe des ordonnées.
+	\end{enumerate}
+}
+
+\ex{}{
+	Dans la représentation graphique ci-dessous, le point $A$ a pour coordonnées $(2,1)$.
+	\begin{center}
+	\begin{tikzpicture}[domain=0:2]
+		\draw[->] (0,0) -- (3.1,0) node[right] {abscisses};
+		\draw[->] (0,0) -- (0,2.1) node[above] {ordonnées};
+		\draw[-, dashed] (2,0) -- (2,1);
+		\draw[-, dashed] (0,1) -- (2,1);
+		
+		\coordinate (A) at (2,1);
+		\draw[black]
+			($(A)+(-0.15,-0.15)$) -- ($(A)+(0.15,0.15)$)
+			($(A)+(-0.15,0.15)$) -- ($(A)+(0.15,-0.15)$);
+		
+		\draw[black] (1,-0.1) -- (1,0.1);
+		\draw[black] (2,-0.1) -- (2,0.1);
+		\draw[black] (-0.1,1) -- (0.1,1);
+		\node[right] at (A) {A};
+		\node[below] at (1,0) {1};
+		\node[below] at (2,0) {2};
+		\node[left] at (0,1) {1};
+	\end{tikzpicture}
+	\end{center}
+}{}
+
+\meth{}{
+	Pour représenter graphiquement deux grandeurs $A$ et $B$ dépendantes l'une de l'autre, on place dans un repère les points 
+	de coordonnées $(a;b)$ où $a$ et $b$ sont les valeurs prises par les grandeurs $A$ et $B$ respectivement.
+	On trace ensuite une courbe lisse et continue passant par ces points.
+}{}
+
+\ex{}{
+	~\\
+	\begin{minipage}{0.49\linewidth}
+		On veut représenter graphiquement la longueur du côté d'un carré et l'aire du carré. 
+		On dresse d'abord le tableau des valeurs prises par ces grandeurs :
+		\begin{center}
+			\begin{tabular}{|c|*{4}{c|}}
+			\hline
+			côté & 0 & 1 & 2 & 3 \\
+			\hline
+			aire & 0 & 1 & 4 & 9 \\
+			\hline
+			\end{tabular}
+		\end{center}
+		La représentation graphique correspondante est donnée ci contre.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+	\begin{tikzpicture}[domain=0:3, x=1cm, y=0.5cm]
+			\begin{axis}[
+			xmin = 0, 
+			xmax=3.2, 
+			ymin=0, 
+			ymax=9.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 3},
+			ytick={0, 1, ..., 9},
+			clip=true,
+			]
+			\addplot[mark=x, mark size=4pt, mark repeat=100, red, -, thick] expression[domain=0:3, samples=301]{x^2};
+		\end{axis}
+	\end{tikzpicture}
+	\end{minipage}
+}{}
+
+\meth{}{
+	Lorque l’on dispose de la représentation d’une grandeur $B$ \textbf{en fonction} d’une grandeur $A$, 
+	la grandeur $A$ se lit sur l’axe des \textbf{abscisses} et la grandeur $B$ sur l’axe des \textbf{ordonnées}.
+}{}
+
+\ex{}{
+	\begin{minipage}{0.49\linewidth}
+		Dans le cadre d'une expérience de physique, des élèves propulsent une balle dans les airs.
+		Ils notent la hauteur de la balle \textbf{en fonction} du temps. 
+		La représentation graphique de ces deux grandeurs est donnée ci-contre. \newline \noindent
+		On remarque que la hauteur de la balle est maximale (9 mètres) après 3 secondes.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+	\begin{tikzpicture}[domain=0:6, x=1cm, y=0.5cm]
+			\begin{axis}[
+			xmin = 0, 
+			xmax=6.5, 
+			ymin=0, 
+			ymax=10,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 6},
+			ytick={0, 1, ..., 9},
+			clip=true,
+			xlabel={temps (s)},
+  			ylabel={hauteur (m)},
+			]
+			\addplot[no marks, red, -, thick] expression[domain=0:6, samples=101]{-x*(x-6)};
+			\draw[dashed] (axis cs:3,0) -- (axis cs:3,9);
+			\draw[dashed] (axis cs:3,9) -- (axis cs:0,9);
+		\end{axis}
+	\end{tikzpicture}
+	\end{minipage}
+}{}
+
+\end{document}

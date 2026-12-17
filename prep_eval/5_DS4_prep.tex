@@ -1,0 +1,142 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\newcolumntype{d}[1]{>{\centering\arraybackslash}m{#1\linewidth}}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Préparation au DS n°4}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Les exercices \ref{exe:comparaison}, \ref{exe:placement}, \ref{exe:tabl} et \ref{exe:axe}
+	peuvent être fait entièrement sur la feuille d'évaluation. 
+	Écrire son nom avant de rendre le sujet pour qu'ils soient corrigés.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Compléter les inégalités ci-dessous avec les signes $<$ ou $>$ :
+	\begin{align*}
+		-5 \dots 2 \qquad -6 \dots -8 \qquad -14.25 \dots -14.205 \qquad -9 \dots -2 
+	\end{align*}
+}{exe:comparaison}{
+
+}
+
+\exe{4}{
+	On donne le repère orthogonal ci-dessous :	
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.2, 
+			xmax=5.2, 
+			ymin=-5.2, 
+			ymax=5.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-5, -4, ..., 5},
+			clip=true,
+			x=1cm,
+			y=1cm,
+			]
+		\node[left] at (axis cs:0,-.4) {$O$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Placer le point $A$ de coordonnées $(-4 \sep -3)$ dans ce repère.
+		\item Placer le point $B$ de telle sorte que $O$ soit le milieu du segment $[AB]$.
+		\item Placer le point $C$ de telle sorte que $C$ soit le symétrique de $B$ par rapport à l'axe des ordonnées.
+		\item Donner les coordonnées des points $B$ et $C$.
+	\end{enumerate}
+}{exe:placement}{
+
+}
+
+\exe{4}{
+	Compléter le tableau ci-dessous (plusieurs réponses sont possibles) :
+	\renewcommand{\arraystretch}{1.4}
+	\begin{center}
+	\begin{tabular}{|l|*{4}{d{0.05}|}}
+		\hline
+		Nombre & 5 & & &  \\
+		\hline
+		Opposé du nombre & & 8 & & \\
+		\hline
+		Valeur absolue & & & 0 & 7 \\
+		\hline
+	\end{tabular}
+	\end{center}
+}{exe:tabl}{
+
+}
+
+\newpage
+
+\exe{2}{
+	On donne l'axe gradué ci-dessous :
+	\begin{center}
+	\vspace{1cm}
+	\begin{tikzpicture}
+		\draw[black,->] (-7.2,0) -- (7.2,0);
+		\foreach \i in {-7,-6,...,7} {
+			\draw[black] (\i,-0.1) -- (\i,0.1);
+			\node[below] at (\i,-0.1) {\i};
+		}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Celia a placées les différentes lettres de son prénom sur cet axe. 
+		S'il lit les abscisses des lettres de son prénom, il obtient \og 3 \sep -6 \sep -2 \sep 7 \sep 0 \fg.
+		Placer les différentes lettres sur l'axe.
+		\item Donner le codage du prénom \og Alice \fg{} en utilisant cet axe.
+	\end{enumerate}
+}{exe:axe}{
+
+}
+
+\exe{4}{
+	Huit élèves d'une classe comparent leurs notes au dernier devoir d'histoire-géographie. 
+	Ils décident de calculer l'écart entre leurs notes et la note de Manel.
+	Les écarts sont :
+	\[ 1 \, ; \, 5 \, ; \, -7 \, ; \, 0 \, ; \, -8 \, ; \, -6 \, ; \, 7 \, ; \, -4 \]
+	\begin{enumerate}
+		\item Sachant qu'il n'y a pas de note négative, est-t-il possible que la note de Manel soit 7/20 ? Expliquer.
+		\item On suppose que Manel a 13/20. Donner la plus haute note et la plus basse note.
+		\item Quelle note correspond au plus grand écart à la note de Manel ?
+		\item Calculer la moyenne des huit élèves à ce devoir.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{2}{
+	Je suis un nombre entier relatif, 
+	je suis compris entre –1 532 et –1 524 
+	et la somme de mes chiffres est 15. 
+	Qui suis-je ?
+}{}{
+
+}
+
+\end{document}

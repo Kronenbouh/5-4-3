@@ -1,0 +1,917 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{\hspace{1cm} DS n°3a : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Les exercices \ref{exe:sym_axe_a} \ref{exe:sym_centre_a} et \ref{exe:pavage_a} 
+	peuvent être fait entièrement sur la feuille d'évaluation. 
+	Écrire son nom avant de rendre le sujet pour qu'ils soient corrigés.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Transformer la figure ci-dessous par la symétrie d'axe $(d)$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (15,12);
+		\coordinate (A) at (3,1);
+		\coordinate (B) at (1,2);
+		\coordinate (C) at (1,6);
+		\coordinate (D) at (3,7);
+		\coordinate (E) at (3,5);
+		\coordinate (F) at (2,4);
+		\coordinate (G) at (3,3);
+		\coordinate (J) at (7,0);
+		\coordinate (K) at (3,12);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,G,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[-] (J) -- (K);
+		\node[below] at (3,11) {$(d)$};
+	\end{tikzpicture}
+	\end{center}
+
+}{exe:sym_axe_a}{
+
+}
+
+\exe{4}{
+	Transformer la figure ci-dessous par la symétrie de centre $O$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (15,12);
+		\coordinate (A) at (3,1);
+		\coordinate (B) at (1,3);
+		\coordinate (C) at (1,5);
+		\coordinate (D) at (2,6);
+		\coordinate (E) at (3,5);
+		\coordinate (F) at (4,6);
+		\coordinate (G) at (5,5);
+		\coordinate (H) at (5,3);
+		\coordinate (O) at (7,5);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,H,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[black]
+			($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+			($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		\node[above] at (O) {O};
+	\end{tikzpicture}
+	\end{center}
+
+}{exe:sym_centre_a}{
+
+}
+
+\exe{4}{
+	~\vspace{0.2cm}\newline \noindent
+	\begin{minipage}{0.34\linewidth}
+		\begin{enumerate}
+			\item Le triangle $EFG$ a été obtenu en transformant le triangle $ABC$ par symétrie. 
+			Préciser de quelle symétrie il s'agit.
+			\item Donner la mesure du segment $[EG]$. Justifier.
+			\item Donner la mesure de l'angle $\widehat{EGF}$. Justifier.
+			\item Quel est le point d'intersection des droites $(AE)$, $(BF)$ et $(CG)$ ? Justifier.
+		\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.65\linewidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.6]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (-2,-3);
+			\coordinate (B) at (-2,4);
+			\coordinate (C) at (-6,-3);
+			\coordinate (E) at (2,3);
+			\coordinate (F) at (2,-4);
+			\coordinate (G) at (6,3);
+			\draw (A) -- (B) -- (C) -- cycle;
+			\draw (E) -- (F) -- (G) -- cycle;
+			\node[right] at (A) {A};
+			\node[right] at (B) {B};
+			\node[left] at (C) {C};
+			\node[left] at (E) {E};
+			\node[left] at (F) {F};
+			\node[above] at (G) {G};
+			\draw[black]
+				($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+				($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+			\node[above] at (O) {O};
+			\draw[black] (-2.3, -3) -- (-2.3, -2.7);
+			\draw[black] (-2, -2.7) -- (-2.3, -2.7);
+			\draw[black] (2.3, 3) -- (2.3, 2.7);
+			\draw[black] (2, 2.7) -- (2.3, 2.7);
+			\draw[domain=0:1.05165, variable=\t] plot ({cos(\t r)-6},{sin(\t r)-3});
+			\node[above] at (-4.4,-2.8) {60 \degree};
+			\draw[<->] (-2,-3.2) -- (-6,-3.2);
+			\node[below] at (-4,-3.2) {4 cm};
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	
+}{exe:tgl_a}{
+
+}
+
+% see : https://tex.stackexchange.com/questions/617441/how-to-place-4-figures-side-by-side-in-latex
+\exe{4}{
+	\textit{D'après une idée de Perline, Eloïse, Manon, Havva, Maëlle, Léo et Térence, $5^{e}$ A et B}. \newline \noindent
+	Pour chacun des drapeaux ci-dessous préciser s'il possède un ou plusieurs axes de symétries (donner le nombre exact)
+	ainsi qu'un éventuel centre de symétrie.
+	
+	\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Algeria}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Finland}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Albania}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Union-jack}}
+	\caption{}
+	\end{subfigure}
+	\end{figure}
+
+
+}{exe:flag_a}{
+
+}
+
+\newpage
+
+% @see : https://coopmaths.fr/alea?uuid=dbc1d&id=5G3A-11&n=1&d=10&s=2&s2=8-10-12&s3=false&alea=eoc3&cd=1&cols=1
+\exe{4}{
+	On passe de la figure $0$ à la figure $28$ en passant par des cases adjacentes, 
+	en suivant les transformations listées dans l'ordre précis des phrases ci-dessous qu'il faut compléter.
+	\begin{enumerate}
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+	\end{enumerate}
+\begin{center}
+ 	\begin{tikzpicture}[baseline,scale = 0.5499999999999999]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-0.5,-0.5) rectangle (17,16.5);	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7,preaction={fill,color = {rgb,255:red,77;green,134;blue,19}, opacity = 0.7}] (0.8,0.4)--(2,0.4)--(2,1.2)--(2.4,1.2)--(2.4,1.6)--(1.6,1.6)--(1.6,1.2)--(1.2,1.2)--(1.2,2)--(2,2)--(2,2.4)--(0.8,2.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (0.8,5.6)--(2,5.6)--(2,4.8)--(2.4,4.8)--(2.4,4.4)--(1.6,4.4)--(1.6,4.8)--(1.2,4.8)--(1.2,4)--(2,4)--(2,3.6)--(0.8,3.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (2.4,7.2)--(1.2,7.2)--(1.2,8)--(0.8,8)--(0.8,8.4)--(1.6,8.4)--(1.6,8)--(2,8)--(2,8.8)--(1.2,8.8)--(1.2,9.2)--(2.4,9.2)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (0.8,12)--(2,12)--(2,11.2)--(2.4,11.2)--(2.4,10.8)--(1.6,10.8)--(1.6,11.2)--(1.2,11.2)--(1.2,10.4)--(2,10.4)--(2,10)--(0.8,10)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (0.8,13.6)--(2,13.6)--(2,14.4)--(2.4,14.4)--(2.4,14.8)--(1.6,14.8)--(1.6,14.4)--(1.2,14.4)--(1.2,15.2)--(2,15.2)--(2,15.6)--(0.8,15.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (5.6,2.8)--(4.4,2.8)--(4.4,2)--(4,2)--(4,1.6)--(4.8,1.6)--(4.8,2)--(5.2,2)--(5.2,1.2)--(4.4,1.2)--(4.4,0.8)--(5.6,0.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (4,3.6)--(5.2,3.6)--(5.2,4.4)--(5.6,4.4)--(5.6,4.8)--(4.8,4.8)--(4.8,4.4)--(4.4,4.4)--(4.4,5.2)--(5.2,5.2)--(5.2,5.6)--(4,5.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (4,8.8)--(5.2,8.8)--(5.2,8)--(5.6,8)--(5.6,7.6)--(4.8,7.6)--(4.8,8)--(4.4,8)--(4.4,7.2)--(5.2,7.2)--(5.2,6.8)--(4,6.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (4,10.4)--(5.2,10.4)--(5.2,11.2)--(5.6,11.2)--(5.6,11.6)--(4.8,11.6)--(4.8,11.2)--(4.4,11.2)--(4.4,12)--(5.2,12)--(5.2,12.4)--(4,12.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (4,15.2)--(5.2,15.2)--(5.2,14.4)--(5.6,14.4)--(5.6,14)--(4.8,14)--(4.8,14.4)--(4.4,14.4)--(4.4,13.6)--(5.2,13.6)--(5.2,13.2)--(4,13.2)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (7.2,2.8)--(8.4,2.8)--(8.4,2)--(8.8,2)--(8.8,1.6)--(8,1.6)--(8,2)--(7.6,2)--(7.6,1.2)--(8.4,1.2)--(8.4,0.8)--(7.2,0.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (8.8,3.6)--(7.6,3.6)--(7.6,4.4)--(7.2,4.4)--(7.2,4.8)--(8,4.8)--(8,4.4)--(8.4,4.4)--(8.4,5.2)--(7.6,5.2)--(7.6,5.6)--(8.8,5.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (8.8,9.2)--(7.6,9.2)--(7.6,8.4)--(7.2,8.4)--(7.2,8)--(8,8)--(8,8.4)--(8.4,8.4)--(8.4,7.6)--(7.6,7.6)--(7.6,7.2)--(8.8,7.2)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (8.8,10)--(7.6,10)--(7.6,10.8)--(7.2,10.8)--(7.2,11.2)--(8,11.2)--(8,10.8)--(8.4,10.8)--(8.4,11.6)--(7.6,11.6)--(7.6,12)--(8.8,12)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (7.2,13.6)--(8.4,13.6)--(8.4,14.4)--(8.8,14.4)--(8.8,14.8)--(8,14.8)--(8,14.4)--(7.6,14.4)--(7.6,15.2)--(8.4,15.2)--(8.4,15.6)--(7.2,15.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (12,2.8)--(10.8,2.8)--(10.8,2)--(10.4,2)--(10.4,1.6)--(11.2,1.6)--(11.2,2)--(11.6,2)--(11.6,1.2)--(10.8,1.2)--(10.8,0.8)--(12,0.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,3.6)--(11.6,3.6)--(11.6,4.4)--(12,4.4)--(12,4.8)--(11.2,4.8)--(11.2,4.4)--(10.8,4.4)--(10.8,5.2)--(11.6,5.2)--(11.6,5.6)--(10.4,5.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,9.2)--(11.6,9.2)--(11.6,8.4)--(12,8.4)--(12,8)--(11.2,8)--(11.2,8.4)--(10.8,8.4)--(10.8,7.6)--(11.6,7.6)--(11.6,7.2)--(10.4,7.2)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,12.4)--(11.6,12.4)--(11.6,11.6)--(12,11.6)--(12,11.2)--(11.2,11.2)--(11.2,11.6)--(10.8,11.6)--(10.8,10.8)--(11.6,10.8)--(11.6,10.4)--(10.4,10.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,13.6)--(11.6,13.6)--(11.6,14.4)--(12,14.4)--(12,14.8)--(11.2,14.8)--(11.2,14.4)--(10.8,14.4)--(10.8,15.2)--(11.6,15.2)--(11.6,15.6)--(10.4,15.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (13.6,2.4)--(14.8,2.4)--(14.8,1.6)--(15.2,1.6)--(15.2,1.2)--(14.4,1.2)--(14.4,1.6)--(14,1.6)--(14,0.8)--(14.8,0.8)--(14.8,0.4)--(13.6,0.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (13.6,4)--(14.8,4)--(14.8,4.8)--(15.2,4.8)--(15.2,5.2)--(14.4,5.2)--(14.4,4.8)--(14,4.8)--(14,5.6)--(14.8,5.6)--(14.8,6)--(13.6,6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (13.6,8.8)--(14.8,8.8)--(14.8,8)--(15.2,8)--(15.2,7.6)--(14.4,7.6)--(14.4,8)--(14,8)--(14,7.2)--(14.8,7.2)--(14.8,6.8)--(13.6,6.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (15.2,10)--(14,10)--(14,10.8)--(13.6,10.8)--(13.6,11.2)--(14.4,11.2)--(14.4,10.8)--(14.8,10.8)--(14.8,11.6)--(14,11.6)--(14,12)--(15.2,12)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7,preaction={fill,color = {rgb,255:red,33;green,109;blue,154}, opacity = 0.7}] (13.6,15.6)--(14.8,15.6)--(14.8,14.8)--(15.2,14.8)--(15.2,14.4)--(14.4,14.4)--(14.4,14.8)--(14,14.8)--(14,14)--(14.8,14)--(14.8,13.6)--(13.6,13.6)--cycle;
+	
+	\draw[color ={black},opacity = 0.2] (0,0)--(0,16);
+	\draw[color ={black},opacity = 0.2] (0.4,0)--(0.4,16);
+	\draw[color ={black},opacity = 0.2] (0.8,0)--(0.8,16);
+	\draw[color ={black},opacity = 0.2] (1.2,0)--(1.2,16);
+	\draw[color ={black},opacity = 0.2] (1.6,0)--(1.6,16);
+	\draw[color ={black},opacity = 0.2] (2,0)--(2,16);
+	\draw[color ={black},opacity = 0.2] (2.4,0)--(2.4,16);
+	\draw[color ={black},opacity = 0.2] (2.8,0)--(2.8,16);
+	\draw[color ={black},opacity = 0.2] (3.2,0)--(3.2,16);
+	\draw[color ={black},opacity = 0.2] (3.6,0)--(3.6,16);
+	\draw[color ={black},opacity = 0.2] (4,0)--(4,16);
+	\draw[color ={black},opacity = 0.2] (4.4,0)--(4.4,16);
+	\draw[color ={black},opacity = 0.2] (4.8,0)--(4.8,16);
+	\draw[color ={black},opacity = 0.2] (5.2,0)--(5.2,16);
+	\draw[color ={black},opacity = 0.2] (5.6,0)--(5.6,16);
+	\draw[color ={black},opacity = 0.2] (6,0)--(6,16);
+	\draw[color ={black},opacity = 0.2] (6.4,0)--(6.4,16);
+	\draw[color ={black},opacity = 0.2] (6.8,0)--(6.8,16);
+	\draw[color ={black},opacity = 0.2] (7.2,0)--(7.2,16);
+	\draw[color ={black},opacity = 0.2] (7.6,0)--(7.6,16);
+	\draw[color ={black},opacity = 0.2] (8,0)--(8,16);
+	\draw[color ={black},opacity = 0.2] (8.4,0)--(8.4,16);
+	\draw[color ={black},opacity = 0.2] (8.8,0)--(8.8,16);
+	\draw[color ={black},opacity = 0.2] (9.2,0)--(9.2,16);
+	\draw[color ={black},opacity = 0.2] (9.6,0)--(9.6,16);
+	\draw[color ={black},opacity = 0.2] (10,0)--(10,16);
+	\draw[color ={black},opacity = 0.2] (10.4,0)--(10.4,16);
+	\draw[color ={black},opacity = 0.2] (10.8,0)--(10.8,16);
+	\draw[color ={black},opacity = 0.2] (11.2,0)--(11.2,16);
+	\draw[color ={black},opacity = 0.2] (11.6,0)--(11.6,16);
+	\draw[color ={black},opacity = 0.2] (12,0)--(12,16);
+	\draw[color ={black},opacity = 0.2] (12.4,0)--(12.4,16);
+	\draw[color ={black},opacity = 0.2] (12.8,0)--(12.8,16);
+	\draw[color ={black},opacity = 0.2] (13.2,0)--(13.2,16);
+	\draw[color ={black},opacity = 0.2] (13.6,0)--(13.6,16);
+	\draw[color ={black},opacity = 0.2] (14,0)--(14,16);
+	\draw[color ={black},opacity = 0.2] (14.4,0)--(14.4,16);
+	\draw[color ={black},opacity = 0.2] (14.8,0)--(14.8,16);
+	\draw[color ={black},opacity = 0.2] (15.2,0)--(15.2,16);
+	\draw[color ={black},opacity = 0.2] (15.6,0)--(15.6,16);
+	\draw[color ={black},opacity = 0.2] (16,0)--(16,16);
+	\draw[color ={black},opacity = 0.2] (0,0)--(16,0);
+	\draw[color ={black},opacity = 0.2] (0,0.4)--(16,0.4);
+	\draw[color ={black},opacity = 0.2] (0,0.8)--(16,0.8);
+	\draw[color ={black},opacity = 0.2] (0,1.2)--(16,1.2);
+	\draw[color ={black},opacity = 0.2] (0,1.6)--(16,1.6);
+	\draw[color ={black},opacity = 0.2] (0,2)--(16,2);
+	\draw[color ={black},opacity = 0.2] (0,2.4)--(16,2.4);
+	\draw[color ={black},opacity = 0.2] (0,2.8)--(16,2.8);
+	\draw[color ={black},opacity = 0.2] (0,3.2)--(16,3.2);
+	\draw[color ={black},opacity = 0.2] (0,3.6)--(16,3.6);
+	\draw[color ={black},opacity = 0.2] (0,4)--(16,4);
+	\draw[color ={black},opacity = 0.2] (0,4.4)--(16,4.4);
+	\draw[color ={black},opacity = 0.2] (0,4.8)--(16,4.8);
+	\draw[color ={black},opacity = 0.2] (0,5.2)--(16,5.2);
+	\draw[color ={black},opacity = 0.2] (0,5.6)--(16,5.6);
+	\draw[color ={black},opacity = 0.2] (0,6)--(16,6);
+	\draw[color ={black},opacity = 0.2] (0,6.4)--(16,6.4);
+	\draw[color ={black},opacity = 0.2] (0,6.8)--(16,6.8);
+	\draw[color ={black},opacity = 0.2] (0,7.2)--(16,7.2);
+	\draw[color ={black},opacity = 0.2] (0,7.6)--(16,7.6);
+	\draw[color ={black},opacity = 0.2] (0,8)--(16,8);
+	\draw[color ={black},opacity = 0.2] (0,8.4)--(16,8.4);
+	\draw[color ={black},opacity = 0.2] (0,8.8)--(16,8.8);
+	\draw[color ={black},opacity = 0.2] (0,9.2)--(16,9.2);
+	\draw[color ={black},opacity = 0.2] (0,9.6)--(16,9.6);
+	\draw[color ={black},opacity = 0.2] (0,10)--(16,10);
+	\draw[color ={black},opacity = 0.2] (0,10.4)--(16,10.4);
+	\draw[color ={black},opacity = 0.2] (0,10.8)--(16,10.8);
+	\draw[color ={black},opacity = 0.2] (0,11.2)--(16,11.2);
+	\draw[color ={black},opacity = 0.2] (0,11.6)--(16,11.6);
+	\draw[color ={black},opacity = 0.2] (0,12)--(16,12);
+	\draw[color ={black},opacity = 0.2] (0,12.4)--(16,12.4);
+	\draw[color ={black},opacity = 0.2] (0,12.8)--(16,12.8);
+	\draw[color ={black},opacity = 0.2] (0,13.2)--(16,13.2);
+	\draw[color ={black},opacity = 0.2] (0,13.6)--(16,13.6);
+	\draw[color ={black},opacity = 0.2] (0,14)--(16,14);
+	\draw[color ={black},opacity = 0.2] (0,14.4)--(16,14.4);
+	\draw[color ={black},opacity = 0.2] (0,14.8)--(16,14.8);
+	\draw[color ={black},opacity = 0.2] (0,15.2)--(16,15.2);
+	\draw[color ={black},opacity = 0.2] (0,15.6)--(16,15.6);
+	\draw[color ={black},opacity = 0.2] (0,16)--(16,16);
+	\draw[color ={black}] (0,0)--(0,16);
+	\draw[color ={black}] (0,0)--(16,0);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,-0.19)--(0.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,3.39)--(0.19,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,3.01)--(0.19,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,6.59)--(0.19,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,6.21)--(0.19,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,9.79)--(0.19,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,9.41)--(0.19,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,12.99)--(0.19,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,12.61)--(0.19,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,16.19)--(0.19,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,15.81)--(0.19,16.19);
+	\draw[color ={black}] (3.2,0)--(3.2,16);
+	\draw[color ={black}] (0,3.2)--(16,3.2);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,0.19)--(3.39,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,-0.19)--(3.39,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,3.39)--(3.39,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,3.01)--(3.39,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,6.59)--(3.39,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,6.21)--(3.39,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,9.79)--(3.39,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,9.41)--(3.39,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,12.99)--(3.39,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,12.61)--(3.39,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,16.19)--(3.39,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,15.81)--(3.39,16.19);
+	\draw[color ={black}] (6.4,0)--(6.4,16);
+	\draw[color ={black}] (0,6.4)--(16,6.4);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,0.19)--(6.59,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,-0.19)--(6.59,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,3.39)--(6.59,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,3.01)--(6.59,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,6.59)--(6.59,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,6.21)--(6.59,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,9.79)--(6.59,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,9.41)--(6.59,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,12.99)--(6.59,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,12.61)--(6.59,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,16.19)--(6.59,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,15.81)--(6.59,16.19);
+	\draw[color ={black}] (9.6,0)--(9.6,16);
+	\draw[color ={black}] (0,9.6)--(16,9.6);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,0.19)--(9.79,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,-0.19)--(9.79,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,3.39)--(9.79,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,3.01)--(9.79,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,6.59)--(9.79,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,6.21)--(9.79,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,9.79)--(9.79,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,9.41)--(9.79,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,12.99)--(9.79,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,12.61)--(9.79,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,16.19)--(9.79,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,15.81)--(9.79,16.19);
+	\draw[color ={black}] (12.8,0)--(12.8,16);
+	\draw[color ={black}] (0,12.8)--(16,12.8);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,0.19)--(12.99,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,-0.19)--(12.99,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,3.39)--(12.99,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,3.01)--(12.99,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,6.59)--(12.99,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,6.21)--(12.99,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,9.79)--(12.99,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,9.41)--(12.99,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,12.99)--(12.99,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,12.61)--(12.99,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,16.19)--(12.99,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,15.81)--(12.99,16.19);
+	\draw[color ={black}] (16,0)--(16,16);
+	\draw[color ={black}] (0,16)--(16,16);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,0.19)--(16.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,-0.19)--(16.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,3.39)--(16.19,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,3.01)--(16.19,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,6.59)--(16.19,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,6.21)--(16.19,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,9.79)--(16.19,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,9.41)--(16.19,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,12.99)--(16.19,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,12.61)--(16.19,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,16.19)--(16.19,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,15.81)--(16.19,16.19);
+	\draw  (1.6,1.6) node[anchor = center, rotate = 0, scale=0.75] {$0$};
+	\draw  (1.6,4.8) node[anchor = center, rotate = 0, scale=0.75] {$1$};
+	\draw  (1.6,8) node[anchor = center, rotate = 0, scale=0.75] {$2$};
+	\draw  (1.6,11.2) node[anchor = center, rotate = 0, scale=0.75] {$3$};
+	\draw  (1.6,14.4) node[anchor = center, rotate = 0, scale=0.75] {$4$};
+	\draw  (4.8,1.6) node[anchor = center, rotate = 0, scale=0.75] {$6$};
+	\draw  (4.8,4.8) node[anchor = center, rotate = 0, scale=0.75] {$7$};
+	\draw  (4.8,8) node[anchor = center, rotate = 0, scale=0.75] {$8$};
+	\draw  (4.8,11.2) node[anchor = center, rotate = 0, scale=0.75] {$9$};
+	\draw  (4.8,14.4) node[anchor = center, rotate = 0, scale=0.75] {$10$};
+	\draw  (8,1.6) node[anchor = center, rotate = 0, scale=0.75] {$12$};
+	\draw  (8,4.8) node[anchor = center, rotate = 0, scale=0.75] {$13$};
+	\draw  (8,8) node[anchor = center, rotate = 0, scale=0.75] {$14$};
+	\draw  (8,11.2) node[anchor = center, rotate = 0, scale=0.75] {$15$};
+	\draw  (8,14.4) node[anchor = center, rotate = 0, scale=0.75] {$16$};
+	\draw  (11.2,1.6) node[anchor = center, rotate = 0, scale=0.75] {$18$};
+	\draw  (11.2,4.8) node[anchor = center, rotate = 0, scale=0.75] {$19$};
+	\draw  (11.2,8) node[anchor = center, rotate = 0, scale=0.75] {$20$};
+	\draw  (11.2,11.2) node[anchor = center, rotate = 0, scale=0.75] {$21$};
+	\draw  (11.2,14.4) node[anchor = center, rotate = 0, scale=0.75] {$22$};
+	\draw  (14.4,1.6) node[anchor = center, rotate = 0, scale=0.75] {$24$};
+	\draw  (14.4,4.8) node[anchor = center, rotate = 0, scale=0.75] {$25$};
+	\draw  (14.4,8) node[anchor = center, rotate = 0, scale=0.75] {$26$};
+	\draw  (14.4,11.2) node[anchor = center, rotate = 0, scale=0.75] {$27$};
+	\draw  (14.4,14.4) node[anchor = center, rotate = 0, scale=0.75] {$28$};
+	\draw  (0.3,0.3) node[anchor = center, rotate = 0, scale=0.60] {$A$};
+	\draw  (0.3,3.5) node[anchor = center, rotate = 0, scale=0.60] {$B$};
+	\draw  (0.3,6.7) node[anchor = center, rotate = 0, scale=0.60] {$C$};
+	\draw  (0.3,9.9) node[anchor = center, rotate = 0, scale=0.60] {$D$};
+	\draw  (0.3,13.1) node[anchor = center, rotate = 0, scale=0.60] {$E$};
+	\draw  (0.3,16.3) node[anchor = center, rotate = 0, scale=0.60] {$F$};
+	\draw  (3.5,0.3) node[anchor = center, rotate = 0, scale=0.60] {$G$};
+	\draw  (3.5,3.5) node[anchor = center, rotate = 0, scale=0.60] {$H$};
+	\draw  (3.5,6.7) node[anchor = center, rotate = 0, scale=0.60] {$I$};
+	\draw  (3.5,9.9) node[anchor = center, rotate = 0, scale=0.60] {$J$};
+	\draw  (3.5,13.1) node[anchor = center, rotate = 0, scale=0.60] {$K$};
+	\draw  (3.5,16.3) node[anchor = center, rotate = 0, scale=0.60] {$L$};
+	\draw  (6.7,0.3) node[anchor = center, rotate = 0, scale=0.60] {$M$};
+	\draw  (6.7,3.5) node[anchor = center, rotate = 0, scale=0.60] {$N$};
+	\draw  (6.7,6.7) node[anchor = center, rotate = 0, scale=0.60] {$O$};
+	\draw  (6.7,9.9) node[anchor = center, rotate = 0, scale=0.60] {$P$};
+	\draw  (6.7,13.1) node[anchor = center, rotate = 0, scale=0.60] {$Q$};
+	\draw  (6.7,16.3) node[anchor = center, rotate = 0, scale=0.60] {$R$};
+	\draw  (9.9,0.3) node[anchor = center, rotate = 0, scale=0.60] {$S$};
+	\draw  (9.9,3.5) node[anchor = center, rotate = 0, scale=0.60] {$T$};
+	\draw  (9.9,6.7) node[anchor = center, rotate = 0, scale=0.60] {$U$};
+	\draw  (9.9,9.9) node[anchor = center, rotate = 0, scale=0.60] {$V$};
+	\draw  (9.9,13.1) node[anchor = center, rotate = 0, scale=0.60] {$W$};
+	\draw  (9.9,16.3) node[anchor = center, rotate = 0, scale=0.60] {$X$};
+	\draw  (13.1,0.3) node[anchor = center, rotate = 0, scale=0.60] {$Y$};
+	\draw  (13.1,3.5) node[anchor = center, rotate = 0, scale=0.60] {$Z$};
+	\draw  (13.1,6.7) node[anchor = center, rotate = 0, scale=0.60] {$A'$};
+	\draw  (13.1,9.9) node[anchor = center, rotate = 0, scale=0.60] {$B'$};
+	\draw  (13.1,13.1) node[anchor = center, rotate = 0, scale=0.60] {$C'$};
+	\draw  (13.1,16.3) node[anchor = center, rotate = 0, scale=0.60] {$D'$};
+	\draw  (16.3,0.3) node[anchor = center, rotate = 0, scale=0.60] {$E'$};
+	\draw  (16.3,3.5) node[anchor = center, rotate = 0, scale=0.60] {$F'$};
+	\draw  (16.3,6.7) node[anchor = center, rotate = 0, scale=0.60] {$G'$};
+	\draw  (16.3,9.9) node[anchor = center, rotate = 0, scale=0.60] {$H'$};
+	\draw  (16.3,13.1) node[anchor = center, rotate = 0, scale=0.60] {$I'$};
+	\draw  (16.3,16.3) node[anchor = center, rotate = 0, scale=0.60] {$J'$};
+\end{tikzpicture}\\
+ \end{center}
+
+}{exe:pavage_a}{
+ La figure {\bfseries \color[HTML]{4d8613}$\mathbf{0}$} a pour image la figure {\bfseries \color{lightgray}$\mathbf{6}$} par la symétrie dont le centre est le milieu de $[HG]$.
+
+La figure {\bfseries \color{lightgray}$\mathbf{6}$} a pour image la figure {\bfseries \color{lime}$\mathbf{7}$} par la symétrie dont le centre est le milieu de $[NH]$.
+
+La figure {\bfseries \color{lime}$\mathbf{7}$} a pour image la figure {\bfseries \color{magenta}$\mathbf{13}$} par la symétrie d'axe $(NO)$.
+
+La figure {\bfseries \color{magenta}$\mathbf{13}$} a pour image la figure {\bfseries \color{olive}$\mathbf{12}$} par la symétrie dont le centre est le milieu de $[TN]$.
+
+La figure {\bfseries \color{olive}$\mathbf{12}$} a pour image la figure {\bfseries \color{orange}$\mathbf{18}$} par la symétrie d'axe $(ST)$.
+
+La figure {\bfseries \color{orange}$\mathbf{18}$} a pour image la figure {\bfseries \color{pink}$\mathbf{19}$} par la symétrie dont le centre est le milieu de $[ZT]$.
+
+La figure {\bfseries \color{pink}$\mathbf{19}$} a pour image la figure {\bfseries \color{purple}$\mathbf{20}$} par la symétrie d'axe $(UA')$.
+
+La figure {\bfseries \color{purple}$\mathbf{20}$} a pour image la figure {\bfseries \color{red}$\mathbf{14}$} par la symétrie d'axe $(UV)$.
+
+La figure {\bfseries \color{red}$\mathbf{14}$} a pour image la figure {\bfseries \color{teal}$\mathbf{15}$} par la symétrie d'axe $(PV)$.
+
+La figure {\bfseries \color{teal}$\mathbf{15}$} a pour image la figure {\bfseries \color{violet}$\mathbf{21}$} par la symétrie dont le centre est le milieu de $[WV]$.
+
+La figure {\bfseries \color{violet}$\mathbf{21}$} a pour image la figure {\bfseries \color{black}$\mathbf{27}$} par la symétrie dont le centre est le milieu de $[C'B']$.
+
+La figure {\bfseries \color{black}$\mathbf{27}$} a pour image la figure {\bfseries \color[HTML]{216D9A}$\mathbf{28}$} par la symétrie dont le centre est le milieu de $[I'C']$.
+
+}
+
+
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{\hspace{1cm} DS n°3b : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Les exercices \ref{exe:sym_axe_b}, \ref{exe:sym_centre_b} et \ref{exe:pavage_b} 
+	peuvent être fait entièrement sur la feuille d'évaluation. 
+	Écrire son nom avant de rendre le sujet pour qu'ils soient corrigés.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{}{
+	Transformer la figure ci-dessous par la symétrie d'axe $(d)$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (15,12);
+		\coordinate (A) at (1,5);
+		\coordinate (B) at (1,7);
+		\coordinate (C) at (2,8);
+		\coordinate (D) at (1,9);
+		\coordinate (E) at (1,11);
+		\coordinate (F) at (3,10);
+		\coordinate (G) at (3,6);
+		\coordinate (J) at (3,0);
+		\coordinate (K) at (7,12);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,G,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[-] (J) -- (K);
+		\node[right] at (7,11) {$(d)$};
+	\end{tikzpicture}
+	\end{center}
+
+}{exe:sym_axe_b}{
+
+}
+
+\exe{}{
+	Transformer la figure ci-dessous par la symétrie de centre $O$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (15,12);
+		\coordinate (A) at (3,6);
+		\coordinate (B) at (1,4);
+		\coordinate (C) at (1,2);
+		\coordinate (D) at (2,1);
+		\coordinate (E) at (3,2);
+		\coordinate (F) at (4,1);
+		\coordinate (G) at (5,2);
+		\coordinate (H) at (5,4);
+		\coordinate (O) at (7,5);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,H,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[black]
+			($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+			($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		\node[above] at (O) {O};
+	\end{tikzpicture}
+	\end{center}
+
+}{exe:sym_centre_b}{
+
+}
+
+\exe{}{
+	~\vspace{0.2cm}\newline \noindent
+	\begin{minipage}{0.34\linewidth}
+		\begin{enumerate}
+			\item Le triangle $EFG$ a été obtenu en transformant le triangle $ABC$ par symétrie. 
+			Préciser de quelle symétrie il s'agit.
+			\item Donner la mesure du segment $[EF]$. Justifier.
+			\item Donner la mesure de l'angle $\widehat{EGF}$. Justifier.
+			\item Quel est le point d'intersection des droites $(AE)$, $(BF)$ et $(CG)$ ? Justifier.
+		\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.65\linewidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.6]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (-1,-4);
+			\coordinate (B) at (-6,-4);
+			\coordinate (C) at (-6,2);
+			\coordinate (E) at (1,4);
+			\coordinate (F) at (6,4);
+			\coordinate (G) at (6,-2);
+			\draw (A) -- (B) -- (C) -- cycle;
+			\draw (E) -- (F) -- (G) -- cycle;
+			\node[right] at (A) {A};
+			\node[left] at (B) {B};
+			\node[left] at (C) {C};
+			\node[left] at (E) {E};
+			\node[right] at (F) {F};
+			\node[right] at (G) {G};
+			\draw[black]
+				($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+				($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+			\node[above] at (O) {O};
+			\draw[black] ($(B)+(0.2,0)$) -- ($(B)+(0.2, 0.2)$);
+			\draw[black] ($(B)+(0,0.2)$) -- ($(B)+(0.2, 0.2)$);
+			\draw[black] ($(F)-(0.2,0)$) -- ($(F)-(0.2, 0.2)$);
+			\draw[black] ($(F)-(0,0.2)$) -- ($(F)-(0.2, 0.2)$);
+			\draw[domain=4.712388980:5.40712725658, variable=\t] plot ({cos(\t r)-6},{sin(\t r)+2});
+			\node[above] at (-5.2,0.2) {40 \degree};
+			\draw[<->] (-1,-4.2) -- (-6,-4.2);
+			\node[below] at (-3.5,-4.2) {5 cm};
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+}{exe:tgl_b}
+
+\exe{}{
+	\textit{D'après une idée de Perline, Eloïse, Manon, Havva, Maëlle, Léo et Térence, $5^{e}$ A et B}. \newline \noindent
+	Pour chacun des drapeaux ci-dessous préciser s'il possède un ou plusieurs axes de symétries (donner le nombre exact)
+	ainsi qu'un éventuel centre de symétrie.
+	
+	\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Georgia}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Burundi}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Palestine}}
+	\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.24\textwidth}
+	\centering
+	\fbox{\includegraphics[width=\textwidth]{Ethiopia}}
+	\caption{}
+	\end{subfigure}
+	\end{figure}
+
+
+}{exe:flag_b}{
+
+}
+
+\newpage
+
+% @see : https://coopmaths.fr/alea?uuid=dbc1d&id=5G3A-11&n=1&d=10&s=2&s2=8-10-12&s3=false&alea=EWd8&cd=1&cols=1
+\exe{4}{
+
+	On passe de la figure $0$ à la figure $28$ en passant par des cases adjacentes, 
+	en suivant les transformations listées dans l'ordre précis des phrases ci-dessous qu'il faut compléter.
+
+	\begin{enumerate}
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie dont le centre est le milieu de $[$\,\ldots\,$]$.
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).	
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).	
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).	
+		\item La figure \ldots\,a pour image la figure\,\ldots\,par la symétrie d'axe (\,\ldots\,).
+	\end{enumerate}
+
+\begin{center}
+ \begin{tikzpicture}[baseline,scale = 0.5499999999999999]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-0.5,-0.5) rectangle (17,16.5);	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7,preaction={fill,color = {rgb,255:red,77;green,134;blue,19}, opacity = 0.7}] (0.8,0.4)--(2,0.4)--(2,1.2)--(2.4,1.2)--(2.4,1.6)--(1.6,1.6)--(1.6,1.2)--(1.2,1.2)--(1.2,2)--(2,2)--(2,2.4)--(0.8,2.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (0.8,6)--(2,6)--(2,5.2)--(2.4,5.2)--(2.4,4.8)--(1.6,4.8)--(1.6,5.2)--(1.2,5.2)--(1.2,4.4)--(2,4.4)--(2,4)--(0.8,4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (0.8,6.8)--(2,6.8)--(2,7.6)--(2.4,7.6)--(2.4,8)--(1.6,8)--(1.6,7.6)--(1.2,7.6)--(1.2,8.4)--(2,8.4)--(2,8.8)--(0.8,8.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (1.2,12)--(2.4,12)--(2.4,11.2)--(2.8,11.2)--(2.8,10.8)--(2,10.8)--(2,11.2)--(1.6,11.2)--(1.6,10.4)--(2.4,10.4)--(2.4,10)--(1.2,10)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (2,13.6)--(0.8,13.6)--(0.8,14.4)--(0.4,14.4)--(0.4,14.8)--(1.2,14.8)--(1.2,14.4)--(1.6,14.4)--(1.6,15.2)--(0.8,15.2)--(0.8,15.6)--(2,15.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (5.2,0.8)--(4,0.8)--(4,1.6)--(3.6,1.6)--(3.6,2)--(4.4,2)--(4.4,1.6)--(4.8,1.6)--(4.8,2.4)--(4,2.4)--(4,2.8)--(5.2,2.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (5.2,5.6)--(4,5.6)--(4,4.8)--(3.6,4.8)--(3.6,4.4)--(4.4,4.4)--(4.4,4.8)--(4.8,4.8)--(4.8,4)--(4,4)--(4,3.6)--(5.2,3.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (5.6,9.2)--(4.4,9.2)--(4.4,8.4)--(4,8.4)--(4,8)--(4.8,8)--(4.8,8.4)--(5.2,8.4)--(5.2,7.6)--(4.4,7.6)--(4.4,7.2)--(5.6,7.2)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (5.6,10)--(4.4,10)--(4.4,10.8)--(4,10.8)--(4,11.2)--(4.8,11.2)--(4.8,10.8)--(5.2,10.8)--(5.2,11.6)--(4.4,11.6)--(4.4,12)--(5.6,12)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (4,15.6)--(5.2,15.6)--(5.2,14.8)--(5.6,14.8)--(5.6,14.4)--(4.8,14.4)--(4.8,14.8)--(4.4,14.8)--(4.4,14)--(5.2,14)--(5.2,13.6)--(4,13.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (7.6,0.8)--(8.8,0.8)--(8.8,1.6)--(9.2,1.6)--(9.2,2)--(8.4,2)--(8.4,1.6)--(8,1.6)--(8,2.4)--(8.8,2.4)--(8.8,2.8)--(7.6,2.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (8.4,5.6)--(7.2,5.6)--(7.2,4.8)--(6.8,4.8)--(6.8,4.4)--(7.6,4.4)--(7.6,4.8)--(8,4.8)--(8,4)--(7.2,4)--(7.2,3.6)--(8.4,3.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (7.2,6.8)--(8.4,6.8)--(8.4,7.6)--(8.8,7.6)--(8.8,8)--(8,8)--(8,7.6)--(7.6,7.6)--(7.6,8.4)--(8.4,8.4)--(8.4,8.8)--(7.2,8.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (7.2,12.4)--(8.4,12.4)--(8.4,11.6)--(8.8,11.6)--(8.8,11.2)--(8,11.2)--(8,11.6)--(7.6,11.6)--(7.6,10.8)--(8.4,10.8)--(8.4,10.4)--(7.2,10.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (8.8,15.6)--(7.6,15.6)--(7.6,14.8)--(7.2,14.8)--(7.2,14.4)--(8,14.4)--(8,14.8)--(8.4,14.8)--(8.4,14)--(7.6,14)--(7.6,13.6)--(8.8,13.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (11.6,2.4)--(10.4,2.4)--(10.4,1.6)--(10,1.6)--(10,1.2)--(10.8,1.2)--(10.8,1.6)--(11.2,1.6)--(11.2,0.8)--(10.4,0.8)--(10.4,0.4)--(11.6,0.4)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (11.6,4)--(10.4,4)--(10.4,4.8)--(10,4.8)--(10,5.2)--(10.8,5.2)--(10.8,4.8)--(11.2,4.8)--(11.2,5.6)--(10.4,5.6)--(10.4,6)--(11.6,6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (11.6,8.8)--(10.4,8.8)--(10.4,8)--(10,8)--(10,7.6)--(10.8,7.6)--(10.8,8)--(11.2,8)--(11.2,7.2)--(10.4,7.2)--(10.4,6.8)--(11.6,6.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,10)--(11.6,10)--(11.6,10.8)--(12,10.8)--(12,11.2)--(11.2,11.2)--(11.2,10.8)--(10.8,10.8)--(10.8,11.6)--(11.6,11.6)--(11.6,12)--(10.4,12)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (10.4,15.6)--(11.6,15.6)--(11.6,14.8)--(12,14.8)--(12,14.4)--(11.2,14.4)--(11.2,14.8)--(10.8,14.8)--(10.8,14)--(11.6,14)--(11.6,13.6)--(10.4,13.6)--cycle;
+	
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (14,0.8)--(15.2,0.8)--(15.2,1.6)--(15.6,1.6)--(15.6,2)--(14.8,2)--(14.8,1.6)--(14.4,1.6)--(14.4,2.4)--(15.2,2.4)--(15.2,2.8)--(14,2.8)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (14.8,5.6)--(13.6,5.6)--(13.6,4.8)--(13.2,4.8)--(13.2,4.4)--(14,4.4)--(14,4.8)--(14.4,4.8)--(14.4,4)--(13.6,4)--(13.6,3.6)--(14.8,3.6)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (14,7.2)--(15.2,7.2)--(15.2,8)--(15.6,8)--(15.6,8.4)--(14.8,8.4)--(14.8,8)--(14.4,8)--(14.4,8.8)--(15.2,8.8)--(15.2,9.2)--(14,9.2)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7] (15.2,10)--(14,10)--(14,10.8)--(13.6,10.8)--(13.6,11.2)--(14.4,11.2)--(14.4,10.8)--(14.8,10.8)--(14.8,11.6)--(14,11.6)--(14,12)--(15.2,12)--cycle;
+	\draw[color={rgb,255:red,33;green,109;blue,154},opacity=0.7,preaction={fill,color = {rgb,255:red,33;green,109;blue,154}, opacity = 0.7}] (15.2,15.6)--(14,15.6)--(14,14.8)--(13.6,14.8)--(13.6,14.4)--(14.4,14.4)--(14.4,14.8)--(14.8,14.8)--(14.8,14)--(14,14)--(14,13.6)--(15.2,13.6)--cycle;
+	
+	\draw[color ={black},opacity = 0.2] (0,0)--(0,16);
+	\draw[color ={black},opacity = 0.2] (0.4,0)--(0.4,16);
+	\draw[color ={black},opacity = 0.2] (0.8,0)--(0.8,16);
+	\draw[color ={black},opacity = 0.2] (1.2,0)--(1.2,16);
+	\draw[color ={black},opacity = 0.2] (1.6,0)--(1.6,16);
+	\draw[color ={black},opacity = 0.2] (2,0)--(2,16);
+	\draw[color ={black},opacity = 0.2] (2.4,0)--(2.4,16);
+	\draw[color ={black},opacity = 0.2] (2.8,0)--(2.8,16);
+	\draw[color ={black},opacity = 0.2] (3.2,0)--(3.2,16);
+	\draw[color ={black},opacity = 0.2] (3.6,0)--(3.6,16);
+	\draw[color ={black},opacity = 0.2] (4,0)--(4,16);
+	\draw[color ={black},opacity = 0.2] (4.4,0)--(4.4,16);
+	\draw[color ={black},opacity = 0.2] (4.8,0)--(4.8,16);
+	\draw[color ={black},opacity = 0.2] (5.2,0)--(5.2,16);
+	\draw[color ={black},opacity = 0.2] (5.6,0)--(5.6,16);
+	\draw[color ={black},opacity = 0.2] (6,0)--(6,16);
+	\draw[color ={black},opacity = 0.2] (6.4,0)--(6.4,16);
+	\draw[color ={black},opacity = 0.2] (6.8,0)--(6.8,16);
+	\draw[color ={black},opacity = 0.2] (7.2,0)--(7.2,16);
+	\draw[color ={black},opacity = 0.2] (7.6,0)--(7.6,16);
+	\draw[color ={black},opacity = 0.2] (8,0)--(8,16);
+	\draw[color ={black},opacity = 0.2] (8.4,0)--(8.4,16);
+	\draw[color ={black},opacity = 0.2] (8.8,0)--(8.8,16);
+	\draw[color ={black},opacity = 0.2] (9.2,0)--(9.2,16);
+	\draw[color ={black},opacity = 0.2] (9.6,0)--(9.6,16);
+	\draw[color ={black},opacity = 0.2] (10,0)--(10,16);
+	\draw[color ={black},opacity = 0.2] (10.4,0)--(10.4,16);
+	\draw[color ={black},opacity = 0.2] (10.8,0)--(10.8,16);
+	\draw[color ={black},opacity = 0.2] (11.2,0)--(11.2,16);
+	\draw[color ={black},opacity = 0.2] (11.6,0)--(11.6,16);
+	\draw[color ={black},opacity = 0.2] (12,0)--(12,16);
+	\draw[color ={black},opacity = 0.2] (12.4,0)--(12.4,16);
+	\draw[color ={black},opacity = 0.2] (12.8,0)--(12.8,16);
+	\draw[color ={black},opacity = 0.2] (13.2,0)--(13.2,16);
+	\draw[color ={black},opacity = 0.2] (13.6,0)--(13.6,16);
+	\draw[color ={black},opacity = 0.2] (14,0)--(14,16);
+	\draw[color ={black},opacity = 0.2] (14.4,0)--(14.4,16);
+	\draw[color ={black},opacity = 0.2] (14.8,0)--(14.8,16);
+	\draw[color ={black},opacity = 0.2] (15.2,0)--(15.2,16);
+	\draw[color ={black},opacity = 0.2] (15.6,0)--(15.6,16);
+	\draw[color ={black},opacity = 0.2] (16,0)--(16,16);
+	\draw[color ={black},opacity = 0.2] (0,0)--(16,0);
+	\draw[color ={black},opacity = 0.2] (0,0.4)--(16,0.4);
+	\draw[color ={black},opacity = 0.2] (0,0.8)--(16,0.8);
+	\draw[color ={black},opacity = 0.2] (0,1.2)--(16,1.2);
+	\draw[color ={black},opacity = 0.2] (0,1.6)--(16,1.6);
+	\draw[color ={black},opacity = 0.2] (0,2)--(16,2);
+	\draw[color ={black},opacity = 0.2] (0,2.4)--(16,2.4);
+	\draw[color ={black},opacity = 0.2] (0,2.8)--(16,2.8);
+	\draw[color ={black},opacity = 0.2] (0,3.2)--(16,3.2);
+	\draw[color ={black},opacity = 0.2] (0,3.6)--(16,3.6);
+	\draw[color ={black},opacity = 0.2] (0,4)--(16,4);
+	\draw[color ={black},opacity = 0.2] (0,4.4)--(16,4.4);
+	\draw[color ={black},opacity = 0.2] (0,4.8)--(16,4.8);
+	\draw[color ={black},opacity = 0.2] (0,5.2)--(16,5.2);
+	\draw[color ={black},opacity = 0.2] (0,5.6)--(16,5.6);
+	\draw[color ={black},opacity = 0.2] (0,6)--(16,6);
+	\draw[color ={black},opacity = 0.2] (0,6.4)--(16,6.4);
+	\draw[color ={black},opacity = 0.2] (0,6.8)--(16,6.8);
+	\draw[color ={black},opacity = 0.2] (0,7.2)--(16,7.2);
+	\draw[color ={black},opacity = 0.2] (0,7.6)--(16,7.6);
+	\draw[color ={black},opacity = 0.2] (0,8)--(16,8);
+	\draw[color ={black},opacity = 0.2] (0,8.4)--(16,8.4);
+	\draw[color ={black},opacity = 0.2] (0,8.8)--(16,8.8);
+	\draw[color ={black},opacity = 0.2] (0,9.2)--(16,9.2);
+	\draw[color ={black},opacity = 0.2] (0,9.6)--(16,9.6);
+	\draw[color ={black},opacity = 0.2] (0,10)--(16,10);
+	\draw[color ={black},opacity = 0.2] (0,10.4)--(16,10.4);
+	\draw[color ={black},opacity = 0.2] (0,10.8)--(16,10.8);
+	\draw[color ={black},opacity = 0.2] (0,11.2)--(16,11.2);
+	\draw[color ={black},opacity = 0.2] (0,11.6)--(16,11.6);
+	\draw[color ={black},opacity = 0.2] (0,12)--(16,12);
+	\draw[color ={black},opacity = 0.2] (0,12.4)--(16,12.4);
+	\draw[color ={black},opacity = 0.2] (0,12.8)--(16,12.8);
+	\draw[color ={black},opacity = 0.2] (0,13.2)--(16,13.2);
+	\draw[color ={black},opacity = 0.2] (0,13.6)--(16,13.6);
+	\draw[color ={black},opacity = 0.2] (0,14)--(16,14);
+	\draw[color ={black},opacity = 0.2] (0,14.4)--(16,14.4);
+	\draw[color ={black},opacity = 0.2] (0,14.8)--(16,14.8);
+	\draw[color ={black},opacity = 0.2] (0,15.2)--(16,15.2);
+	\draw[color ={black},opacity = 0.2] (0,15.6)--(16,15.6);
+	\draw[color ={black},opacity = 0.2] (0,16)--(16,16);
+	\draw[color ={black}] (0,0)--(0,16);
+	\draw[color ={black}] (0,0)--(16,0);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,-0.19)--(0.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,3.39)--(0.19,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,3.01)--(0.19,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,6.59)--(0.19,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,6.21)--(0.19,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,9.79)--(0.19,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,9.41)--(0.19,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,12.99)--(0.19,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,12.61)--(0.19,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,16.19)--(0.19,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,15.81)--(0.19,16.19);
+	\draw[color ={black}] (3.2,0)--(3.2,16);
+	\draw[color ={black}] (0,3.2)--(16,3.2);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,0.19)--(3.39,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,-0.19)--(3.39,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,3.39)--(3.39,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,3.01)--(3.39,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,6.59)--(3.39,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,6.21)--(3.39,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,9.79)--(3.39,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,9.41)--(3.39,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,12.99)--(3.39,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,12.61)--(3.39,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,16.19)--(3.39,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.01,15.81)--(3.39,16.19);
+	\draw[color ={black}] (6.4,0)--(6.4,16);
+	\draw[color ={black}] (0,6.4)--(16,6.4);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,0.19)--(6.59,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,-0.19)--(6.59,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,3.39)--(6.59,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,3.01)--(6.59,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,6.59)--(6.59,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,6.21)--(6.59,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,9.79)--(6.59,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,9.41)--(6.59,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,12.99)--(6.59,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,12.61)--(6.59,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,16.19)--(6.59,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.21,15.81)--(6.59,16.19);
+	\draw[color ={black}] (9.6,0)--(9.6,16);
+	\draw[color ={black}] (0,9.6)--(16,9.6);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,0.19)--(9.79,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,-0.19)--(9.79,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,3.39)--(9.79,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,3.01)--(9.79,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,6.59)--(9.79,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,6.21)--(9.79,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,9.79)--(9.79,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,9.41)--(9.79,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,12.99)--(9.79,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,12.61)--(9.79,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,16.19)--(9.79,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.41,15.81)--(9.79,16.19);
+	\draw[color ={black}] (12.8,0)--(12.8,16);
+	\draw[color ={black}] (0,12.8)--(16,12.8);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,0.19)--(12.99,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,-0.19)--(12.99,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,3.39)--(12.99,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,3.01)--(12.99,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,6.59)--(12.99,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,6.21)--(12.99,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,9.79)--(12.99,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,9.41)--(12.99,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,12.99)--(12.99,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,12.61)--(12.99,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,16.19)--(12.99,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (12.61,15.81)--(12.99,16.19);
+	\draw[color ={black}] (16,0)--(16,16);
+	\draw[color ={black}] (0,16)--(16,16);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,0.19)--(16.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,-0.19)--(16.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,3.39)--(16.19,3.01);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,3.01)--(16.19,3.39);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,6.59)--(16.19,6.21);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,6.21)--(16.19,6.59);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,9.79)--(16.19,9.41);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,9.41)--(16.19,9.79);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,12.99)--(16.19,12.61);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,12.61)--(16.19,12.99);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,16.19)--(16.19,15.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (15.81,15.81)--(16.19,16.19);
+	\draw  (1.6,1.6) node[anchor = center, rotate = 0, scale=0.75] {$0$};
+	\draw  (1.6,4.8) node[anchor = center, rotate = 0, scale=0.75] {$1$};
+	\draw  (1.6,8) node[anchor = center, rotate = 0, scale=0.75] {$2$};
+	\draw  (1.6,11.2) node[anchor = center, rotate = 0, scale=0.75] {$3$};
+	\draw  (1.6,14.4) node[anchor = center, rotate = 0, scale=0.75] {$4$};
+	\draw  (4.8,1.6) node[anchor = center, rotate = 0, scale=0.75] {$6$};
+	\draw  (4.8,4.8) node[anchor = center, rotate = 0, scale=0.75] {$7$};
+	\draw  (4.8,8) node[anchor = center, rotate = 0, scale=0.75] {$8$};
+	\draw  (4.8,11.2) node[anchor = center, rotate = 0, scale=0.75] {$9$};
+	\draw  (4.8,14.4) node[anchor = center, rotate = 0, scale=0.75] {$10$};
+	\draw  (8,1.6) node[anchor = center, rotate = 0, scale=0.75] {$12$};
+	\draw  (8,4.8) node[anchor = center, rotate = 0, scale=0.75] {$13$};
+	\draw  (8,8) node[anchor = center, rotate = 0, scale=0.75] {$14$};
+	\draw  (8,11.2) node[anchor = center, rotate = 0, scale=0.75] {$15$};
+	\draw  (8,14.4) node[anchor = center, rotate = 0, scale=0.75] {$16$};
+	\draw  (11.2,1.6) node[anchor = center, rotate = 0, scale=0.75] {$18$};
+	\draw  (11.2,4.8) node[anchor = center, rotate = 0, scale=0.75] {$19$};
+	\draw  (11.2,8) node[anchor = center, rotate = 0, scale=0.75] {$20$};
+	\draw  (11.2,11.2) node[anchor = center, rotate = 0, scale=0.75] {$21$};
+	\draw  (11.2,14.4) node[anchor = center, rotate = 0, scale=0.75] {$22$};
+	\draw  (14.4,1.6) node[anchor = center, rotate = 0, scale=0.75] {$24$};
+	\draw  (14.4,4.8) node[anchor = center, rotate = 0, scale=0.75] {$25$};
+	\draw  (14.4,8) node[anchor = center, rotate = 0, scale=0.75] {$26$};
+	\draw  (14.4,11.2) node[anchor = center, rotate = 0, scale=0.75] {$27$};
+	\draw  (14.4,14.4) node[anchor = center, rotate = 0, scale=0.75] {$28$};
+	\draw  (0.3,0.3) node[anchor = center, rotate = 0, scale=0.60] {$A$};
+	\draw  (0.3,3.5) node[anchor = center, rotate = 0, scale=0.60] {$B$};
+	\draw  (0.3,6.7) node[anchor = center, rotate = 0, scale=0.60] {$C$};
+	\draw  (0.3,9.9) node[anchor = center, rotate = 0, scale=0.60] {$D$};
+	\draw  (0.3,13.1) node[anchor = center, rotate = 0, scale=0.60] {$E$};
+	\draw  (0.3,16.3) node[anchor = center, rotate = 0, scale=0.60] {$F$};
+	\draw  (3.5,0.3) node[anchor = center, rotate = 0, scale=0.60] {$G$};
+	\draw  (3.5,3.5) node[anchor = center, rotate = 0, scale=0.60] {$H$};
+	\draw  (3.5,6.7) node[anchor = center, rotate = 0, scale=0.60] {$I$};
+	\draw  (3.5,9.9) node[anchor = center, rotate = 0, scale=0.60] {$J$};
+	\draw  (3.5,13.1) node[anchor = center, rotate = 0, scale=0.60] {$K$};
+	\draw  (3.5,16.3) node[anchor = center, rotate = 0, scale=0.60] {$L$};
+	\draw  (6.7,0.3) node[anchor = center, rotate = 0, scale=0.60] {$M$};
+	\draw  (6.7,3.5) node[anchor = center, rotate = 0, scale=0.60] {$N$};
+	\draw  (6.7,6.7) node[anchor = center, rotate = 0, scale=0.60] {$O$};
+	\draw  (6.7,9.9) node[anchor = center, rotate = 0, scale=0.60] {$P$};
+	\draw  (6.7,13.1) node[anchor = center, rotate = 0, scale=0.60] {$Q$};
+	\draw  (6.7,16.3) node[anchor = center, rotate = 0, scale=0.60] {$R$};
+	\draw  (9.9,0.3) node[anchor = center, rotate = 0, scale=0.60] {$S$};
+	\draw  (9.9,3.5) node[anchor = center, rotate = 0, scale=0.60] {$T$};
+	\draw  (9.9,6.7) node[anchor = center, rotate = 0, scale=0.60] {$U$};
+	\draw  (9.9,9.9) node[anchor = center, rotate = 0, scale=0.60] {$V$};
+	\draw  (9.9,13.1) node[anchor = center, rotate = 0, scale=0.60] {$W$};
+	\draw  (9.9,16.3) node[anchor = center, rotate = 0, scale=0.60] {$X$};
+	\draw  (13.1,0.3) node[anchor = center, rotate = 0, scale=0.60] {$Y$};
+	\draw  (13.1,3.5) node[anchor = center, rotate = 0, scale=0.60] {$Z$};
+	\draw  (13.1,6.7) node[anchor = center, rotate = 0, scale=0.60] {$A'$};
+	\draw  (13.1,9.9) node[anchor = center, rotate = 0, scale=0.60] {$B'$};
+	\draw  (13.1,13.1) node[anchor = center, rotate = 0, scale=0.60] {$C'$};
+	\draw  (13.1,16.3) node[anchor = center, rotate = 0, scale=0.60] {$D'$};
+	\draw  (16.3,0.3) node[anchor = center, rotate = 0, scale=0.60] {$E'$};
+	\draw  (16.3,3.5) node[anchor = center, rotate = 0, scale=0.60] {$F'$};
+	\draw  (16.3,6.7) node[anchor = center, rotate = 0, scale=0.60] {$G'$};
+	\draw  (16.3,9.9) node[anchor = center, rotate = 0, scale=0.60] {$H'$};
+	\draw  (16.3,13.1) node[anchor = center, rotate = 0, scale=0.60] {$I'$};
+	\draw  (16.3,16.3) node[anchor = center, rotate = 0, scale=0.60] {$J'$};
+\end{tikzpicture}\\
+\end{center}
+
+}{exe:pavage_b}{
+
+ La figure {\bfseries \color[HTML]{4d8613}$\mathbf{0}$} a pour image la figure {\bfseries \color{lightgray}$\mathbf{1}$} par la symétrie d'axe $(BH)$.
+
+La figure {\bfseries \color{lightgray}$\mathbf{1}$} a pour image la figure {\bfseries \color{lime}$\mathbf{2}$} par la symétrie d'axe $(CI)$.
+
+La figure {\bfseries \color{lime}$\mathbf{2}$} a pour image la figure {\bfseries \color{magenta}$\mathbf{8}$} par la symétrie dont le centre est le milieu de $[JI]$.
+
+La figure {\bfseries \color{magenta}$\mathbf{8}$} a pour image la figure {\bfseries \color{olive}$\mathbf{14}$} par la symétrie dont le centre est le milieu de $[PO]$.
+
+La figure {\bfseries \color{olive}$\mathbf{14}$} a pour image la figure {\bfseries \color{orange}$\mathbf{15}$} par la symétrie d'axe $(PV)$.
+
+La figure {\bfseries \color{orange}$\mathbf{15}$} a pour image la figure {\bfseries \color{pink}$\mathbf{9}$} par la symétrie dont le centre est le milieu de $[QP]$.
+
+La figure {\bfseries \color{pink}$\mathbf{9}$} a pour image la figure {\bfseries \color{purple}$\mathbf{10}$} par la symétrie dont le centre est le milieu de $[QK]$.
+
+La figure {\bfseries \color{purple}$\mathbf{10}$} a pour image la figure {\bfseries \color{red}$\mathbf{16}$} par la symétrie d'axe $(QR)$.
+
+La figure {\bfseries \color{red}$\mathbf{16}$} a pour image la figure {\bfseries \color{teal}$\mathbf{22}$} par la symétrie d'axe $(WX)$.
+
+La figure {\bfseries \color{teal}$\mathbf{22}$} a pour image la figure {\bfseries \color{violet}$\mathbf{21}$} par la symétrie d'axe $(WC')$.
+
+La figure {\bfseries \color{violet}$\mathbf{21}$} a pour image la figure {\bfseries \color{black}$\mathbf{27}$} par la symétrie d'axe $(B'C')$.
+
+La figure {\bfseries \color{black}$\mathbf{27}$} a pour image la figure {\bfseries \color[HTML]{216D9A}$\mathbf{28}$} par la symétrie d'axe $(C'I')$.
+
+}
+
+\end{document}

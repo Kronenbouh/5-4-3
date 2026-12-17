@@ -1,0 +1,215 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Leçon quatre : nombres relatifs (1)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Les nombres relatifs}
+
+\dfn{}{
+	\begin{itemize}
+		\item Un nombre \textbf{positif} est un nombre supérieur ou égal à 0. 
+		On le note avec un signe $+$ ou sans signe ;
+		\item un nombre \textbf{négatif} est un nombre inférieur ou égal à 0. On le note avec un signe $-$ ;
+		\item les nombres positifs et les nombres négatifs forment l’ensemble des \textbf{nombres relatifs} ;
+		\item un nombre \textbf{strictement positif} est un nombre positif non nul ;
+		\item un nombre \textbf{strictement négatif} est un nombre négatif non nul.
+	\end{itemize}
+}{}
+
+\dfn{Nombres opposés}{
+	Deux nombres sont dits \textbf{opposés} si leur somme est égale à 0.
+}{}
+
+\ex{}{
+	Les nombres 2 et $-2$ sont opposés car $2+(-2) = 2 - 2 = 0$. 
+	On dit que $-2$ est l'opposé de 2 (et que 2 est l'opposé de $-2$).
+}{}
+
+\dfn{Valeur absolue}{
+	La \textbf{valeur absolue} d'un nombre est égale :
+	\begin{itemize}
+		\item au nombre s'il est positif ;
+		\item à son opposé s'il est négatif.
+	\end{itemize}
+	Pour un nombre $a$, on note $\abs{a}$ sa valeur absolue.
+}{val_abs}
+
+\ex{}{
+	La valeur absolue de $-4$ est 4. La valeur absolue de 5 est 5.
+}{}
+
+\nt{
+	La valeur absolue est, en quelque sorte, \og le nombre sans son signe \fg.
+}
+
+\prop{}{
+	\begin{itemize}
+		\item La valeur absolue d’un nombre est toujours positive.
+		\item Deux nombres opposés ont la même valeur absolue.
+	\end{itemize}
+}{}
+
+\section{La droite des nombres réels}
+
+\dfn{Droite graduée}{
+	~\newline \noindent
+	\begin{minipage}{0.49\linewidth}
+		\begin{itemize}
+			\item Une droite graduée est une droite sur laquelle on a choisi une \textbf{origine}, 
+			un \textbf{sens} et une \textbf{unité} de longueur.
+			\item Sur une droite graduée, chaque point est repéré par un nombre relatif, 
+			que l’on appelle \textbf{abscisse} du point.
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+		\begin{center}
+		\begin{tikzpicture}
+			\draw[->] (-2.2,0) -- (3.2,0);
+			\foreach \i in {-1, 0, ..., 2} {
+				\draw[-] (\i, -0.08) -- (\i, 0.08);
+				\node[below] at (\i, 0) {\i};
+			}
+			\draw[->] (0, 0.8) -- (0, 0.3);
+			\node[above] at (0, 0.8) {Origine};
+			\draw[->] (3.2, 0.8) -- (3.2, 0.3);
+			\node[above] at (3.2,0.8) {Sens};
+			\draw[<->] (0, -0.5) -- (1,-0.5);
+			\node[below] at (0.5,-0.5) {Unité de longueur};
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+}{}
+
+\nt{
+	Tous les nombres (réels) peuvent être disposés sur une droite graduée. 
+}
+
+\prop{}{
+	~\newline \noindent
+	\begin{minipage}{0.79\linewidth}
+		\begin{itemize}
+			\item Deux points \textbf{symétriques} par rapport à l’origine de la droite graduée 
+			ont des abscisses opposées.
+			\item a valeur absolue d’un nombre $a$ est égale à la longueur du segment $[OA]$, 
+			où A est le point d’abscisse $a$ et $O$ est l’origine de la droite graduée. 
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.20\linewidth}
+		\begin{center}
+		\begin{tikzpicture}
+			\draw[->] (-1.5,0) -- (0.5,0);
+			\draw[<->] (-0.2, 0.2) -- (-0.8,0.2);
+			\foreach \i in {-1,0} {
+				\draw[-] (\i, -0.08) -- (\i, 0.08);
+			}
+			\node[below] at (0, 0) {0};
+			\node[below] at (-1, 0) {$a$};
+			\node[above] at (0, 0) {$O$};
+			\node[above] at (-1, 0) {$A$};
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+}{}
+
+\ex{}{
+	Sur la droite graduée ci-dessous, les points $A$ et $B$ et $C$ ont pour abscisse respectives $-3, 3$ et $4$.
+	\begin{center}
+	\begin{tikzpicture}
+		\draw[->] (-4.2,0) -- (5.2,0);
+		\foreach \i in {-4, -3, ..., 5} {
+			\draw[-] (\i, -0.08) -- (\i, 0.08);
+			\node[below] at (\i, 0) {\i};
+		}
+		\node[above] at (0, 0) {$O$};
+		\node[above] at (-3, 0) {$A$};
+		\node[above] at (3,0) {$B$};
+		\node[above] at (4,0) {$C$};
+		\draw[<->] (-3, -0.5) -- (0,-0.5);
+		\node[below] at (-1.5,-0.5) {3};
+	\end{tikzpicture}
+	\end{center}
+	On remarque que les points $A$ et $B$ sont symétriques par rapport à l'origine $O$ de la droite, 
+	les abscisses des points $A$ et $B$ sont donc des nombres opposés. \newline \noindent
+	La distance entre l'origine et le point $A$ est $3$, ce qui correspond à la valeur absolue de $-3$.
+}{ex:droite_1}
+
+\dfn{Repère}{
+	\begin{itemize}
+		\item Un \textbf{repère} du plan est formé par deux droites graduées distinctes de même origine ;
+		\item la droite horizonale est appelée l’axe des \textbf{abscisses} ;
+		\item la droite verticale est appelée l’axe des \textbf{ordonnées} ;
+		\item le point d’intersection des axes est appelé \textbf{l'origine} du repère ;
+		\item lorsque les deux axes sont perpendiculaires, on dit que le repère est \textbf{orthogonal}.
+		\item dans un repère du plan, un point est repéré par deux nombres relatifs : ses \textbf{coordonnées}.
+		Le premier est l’abscisse, le second l’ordonnée. On les note \textbf{(abscisse ; ordonnée)}.
+	\end{itemize}
+}{}
+
+\ex{}{
+	Dans la représentation graphique ci-dessous, le point $A$ a pour coordonnées $(2,1)$.
+	\begin{center}
+	\begin{tikzpicture}[domain=0:2]
+		\draw[->] (0,0) -- (3.1,0) node[right] {abscisses};
+		\draw[->] (0,0) -- (0,2.1) node[above] {ordonnées};
+		\draw[-, dashed] (2,0) -- (2,1);
+		\draw[-, dashed] (0,1) -- (2,1);
+		
+		\coordinate (A) at (2,1);
+		\draw[black]
+			($(A)+(-0.15,-0.15)$) -- ($(A)+(0.15,0.15)$)
+			($(A)+(-0.15,0.15)$) -- ($(A)+(0.15,-0.15)$);
+		
+		\draw[black] (1,-0.08) -- (1,0.08);
+		\draw[black] (2,-0.08) -- (2,0.08);
+		\draw[black] (-0.1,1) -- (0.1,1);
+		\node[right] at (A) {A};
+		\node[below] at (1,0) {1};
+		\node[below] at (2,0) {2};
+		\node[left] at (0,1) {1};
+	\end{tikzpicture}
+	\end{center}
+}{}
+
+\section{Comparaison de nombres relatfs}
+
+\prop{}{
+	$a$ et $b$ désignent deux nombres relatifs distincts.
+	Si on place deux points $A$ et $B$ d'abscisses respectives $a$ et $b$, sur une droite graduée,
+	le point que l'on rencontre le premier, en suivante le sens, est celui de plus petite abscisse.
+	\begin{itemize}
+		\item On dit que $a$ est \textbf{strictement inférieur} à $b$ et on note $a < b$ ;
+		\item on dit aussi que $b$ est \textbf{strictement supérieur} à $a$ et on note $b > a$.
+	\end{itemize}
+}{}
+
+\ex{}{
+	$-3 < 4$ comme on peut le constater dans l'exemple \ref{ex:droite_1}.
+}{}
+
+\nomen{
+	Quand un nombre $a$ est plus petit ou égal à un nombre $b$ on dire que $a$ est \textbf{inférieur ou égal} à $b$
+	et on note $a \leq b$. On dit aussi que $b$ est \textbf{supérieur ou égal} à $a$ et on note $b \geq a$.
+}
+
+\prop{}{
+	\begin{itemize}
+		\item Un nombre \textbf{positif} est \textbf{toujours supérieur ou égal} à un nombre \textbf{négatif} ;
+		\item si deux nombres sont \textbf{positifs}, le plus \textbf{grand} est celui qui a la \textbf{plus grande valeur absolue} ;
+		\item si deux nombres sont \textbf{négatifs}, le plus \textbf{grand} est celui qui a la \textbf{plus petite valeur absolue}.
+	\end{itemize}
+}{}
+
+\ex{}{
+	$4 < 8$, en revanche $-8 < -4$ car $\abs{-8} = 8 > \abs{-4} = 4$.
+}{}
+
+\end{document}

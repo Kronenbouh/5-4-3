@@ -1,0 +1,373 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\usepackage{tabularx}
+\usepackage{caption}
+
+\graphicspath{{../Figures/TD/}}
+
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{TD n°4 : fonctions}}
+\fancyhead[R]{\monthyeardate\today}
+
+\section{Automatismes}
+
+\exe{}{
+	On considère le programme de calcul ci-dessous :
+	\begin{enumerate}[label=(\roman*)]
+		\item on choisit un nombre $x$ ;
+		\item on multiplie ce nombre par $\dfrac32$ ;
+		\item on ajoute $-5$ à ce nombre.
+	\end{enumerate}
+	\begin{enumerate}
+		\item Appliquer ce programme de calcul au nombre $2$ puis au nombre $-2$.
+		\item Donner une fonction $f$ telle que, pour tout nombre $x$, son image $f(x)$ soit le résultat du programme de calcul.
+		\item Donner la représentation graphique de la fonction $f$ dans un repère.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{}{
+	On donne ci-dessous la représentation graphique d'une fonction $f$.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -2, 
+			xmax=5, 
+			ymin=-4.1, 
+			ymax=5.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-3, -2, ..., 5},
+			ytick={-4, -3, ..., 5},
+			clip=true,
+			]
+			\addplot[no marks, black, -, thick] expression[domain=-2:5, samples=101]{(x+1)*(x-2)*(x-4)/4}
+			node[pos=0.5, above]{$f$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Lire graphiquement l'image de $x=3$ par la fonction $f$.
+		\item Même questions pour $x=0$.
+		\item Lire graphiquement les éventuels antécédents de $y=0$ par $f$.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{}{
+	La courbe ci-dessous représente la hauteur (relativement au niveau de la mer), en fonction du temps,
+	d'un objet propulsé à grande vitesse depuis une station de lancement. \newline \noindent
+	Sur l'axe des abscisses, on peut lire le temps depuis le lancement (en secondes). \newline \noindent
+	Sur l'axe des ordonnées, on peut lire la hauteur atteinte par l'objet (en mètres).
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -0.2, 
+			xmax=11.2, 
+			ymin=-0.2,
+			ymax=620,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 11},
+			ytick={0, 50, ..., 600},
+			clip=true,
+			x=1cm,
+			y=0.01cm,
+			]
+		\addplot[no marks,black,thick,domain=0:11,samples=101]
+		{-22*x^2+220*x+50}
+		node[pos=0.5,above right] {$f$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item L'objet a-t-il était propulsé depuis une plage ? Depuis la ville de Clermont-Ferrand ? Justifier.
+		\item Quelle est la hauteur maximale atteinte par l'objet ? Justifier.
+		\item Estimer le temps après lequel l'objet retombe au sol.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{}{
+	Un étudiant jette une balle dans les airs et mesure la hauteur de la balle tous les quarts de seconde.
+	Il note ses résultats dans le tableau ci-dessous.
+	\begin{center}
+		\def\arraystretch{1.5}
+		%\setlength\tabcolsep{20pt}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+			Hauteur (cm) & 85 & 145 & 190 & 145 & 85 & 40 & 0 \\ \hline
+			Temps (s) & 0 & 0,25 & 0,5 & 0,75 & 1 & 1,25 & 1,5 \\\hline
+		\end{tabular}
+	\end{center}
+	
+	\begin{enumerate}
+		\item La hauteur est-elle une fonction du temps ? Justifier.
+		\item Le temps est-il une fonction de la hauteur ? Justifier.
+	\end{enumerate}
+}{exe:f1}{
+	\begin{enumerate}
+		\item On peut associer \textbf{une seule} hauteur à chaque temps. La hauteur peut donc être vue comme fonction du temps.
+		\item On ne peut pas associer un unique temps à chaque hauteur. Par exemple, il y a deux temps distincts pour lesquels la hauteur est de $85$cm (0s et 1s).
+		Le temps ne peut donc pas être vu comme fonction de la hauteur.
+	\end{enumerate}
+}
+		
+\exe{}{
+	Considérons la fonction $f$ définie par $f(x)=3x+1$.
+	
+	\begin{enumerate}
+		\item
+		Calculer l'image par $f$ de $0$ ; de $3,1$ ; de $\frac13$ ; de $-1$ ; de $-\frac23$.
+		\item
+		Donner un antécédent de $1$ par $f$.
+		\item
+		Déterminer tous les antécédents de $6$ par $f$.	
+	\end{enumerate}
+}{exe:images-antécédents}{
+	\begin{enumerate}
+	\item
+	L'image de $x$ est donnée par $f(x)$. On calcule donc
+		\begin{align*}
+			f(0) &= 3\cdot0 + 1 = 1 \\
+			f(3,1) &= 3\cdot3,1 + 1 = 10,3 \\
+			f\left(\frac13\right) &= 3\cdot\frac13 + 1 = 1 + 1 = 2 \\
+			f(-1) &= 3\cdot(-1) + 1 = -2 \\
+			f\left(-\frac23\right) &= 3 \cdot \left(- \frac23\right) + 1 = -1.
+		\end{align*}
+	\item
+	La relation
+		\[ f(0) = 1 \]
+	implique que l'image de $0$ est $1$, et qu'un antécédent de $1$ est $0$.
+	On a donc trouvé $0$, antécédent de $1$ par $f$.
+	\item
+	Appelons $x$ un antécédent de $6$ par $f$.
+	Autrement dit, l'image de $x$ est $6$, et donc 
+		\[ f(x) = 6. \]
+	En utilisant l'expression algébrique de $f$, on trouve
+		\begin{align*}
+			f(x) &= 6, \\
+			3\cdot x + 1 &= 6, \\
+			3\cdot x &= 5, \\
+			x &= \dfrac53.
+		\end{align*}
+	Ainsi $x=\frac53$ est le seul antécédent de $6$ par $f$.
+	\end{enumerate}
+
+
+}
+
+\exe{}{
+	Un fonction $f$ admet le tableau de valeurs suivant.
+		\begin{center}
+		\def\arraystretch{1.2}
+		\setlength\tabcolsep{20pt}
+		\begin{tabular}{|c|c|c|c|c|}\hline
+			$x$ & 0 & -2 & 1 & -1 \\ \hline
+			$f(x)$ & 1 & 0 & 0 & 1 \\ \hline
+		\end{tabular}
+		\end{center}
+	Parmis les expressions algébriques suivantes, lesquelles \underline{ne peuvent pas} correspondre à $f(x)$ ?
+		\begin{multicols}{4}
+		\begin{enumerate}[label=\roman*)]
+			\item $1-x$
+			\item $1+\dfrac{x}2$
+			\item $\dfrac{1-x}2$
+			\item $\dfrac{-x^2 - x + 2}2$
+		\end{enumerate}
+		\end{multicols}
+}{exe:f4}{
+	Il s'agit de discriminer les fonctions possibles en utilisant les images du tableau.
+		\begin{enumerate}[label=\roman*)]
+			\item $1-x$ vaut bien $1$ en $x=0$, mais l'expression vaut $3$ en $x=-2$, donc ce n'est pas l'expression de $f$.
+			\item  $1+\dfrac{x}2$ vaut bien $1$ en $x=0$ et $0$ en $x=-2$, mais elle vaut $1$ en $x=1$, ce n'est donc pas l'expression de $f$.
+			\item $\dfrac{1-x}2$ vaut $\frac12$ en $x=0$, ce n'est donc pas l'expression de $f$.
+			\item $f(x) = \dfrac{-x^2 - x + 2}2$ est la seule expression possible, qu'on vérifiera en calculant les images de $0, -2, 1,$ et $-1$.
+			
+			Attention aux parenthèses lors de la substitution d'une valeur négative ainsi qu'à l'ordre des opérations.
+			Par exemple, en $x=-2$,
+				\[ \dfrac{-x^2 - x + 2}2 = \dfrac{-(-2)^2 - (-2) + 2}2 = \dfrac{-(4)+2+2}2 = 0. \]
+		\end{enumerate}
+
+	Cet exercice deviendra vite évident après avoir terminé l'étude des fonctions affines. 
+	Comme les courbes représentatives des trois premières expressions sont des droites non constantes, toutes leurs images ont un unique antécédent.
+	Or ici $0$ et $1$ ont deux antécédents.
+}
+
+
+
+\exe{}{
+	Remplir le tableau d'images suivant.
+		\begin{center}
+		\def\arraystretch{1.2}
+		\setlength\tabcolsep{20pt}
+		\begin{tabular}{|c|c|c|c|c|}\hline
+			$x$ & 0 & -2 & 1 & -1 \\ \hline
+			$f(x)$ & 1 & 3 & 0 & \\ \hline
+			$g(x)$ & 1 & 0 &  & -2 \\ \hline
+			$f(x)+2g(x)$ &  & & 2 & 1 \\ \hline
+		\end{tabular}
+		\end{center}
+}{exe:fonctions-QCM-trous}{
+	\begin{center}
+	\def\arraystretch{1.2}
+	\setlength\tabcolsep{20pt}
+	\begin{tabular}{|c|c|c|c|c|}\hline
+		$x$ & 0 & -2 & 1 & -1 \\ \hline
+		$f(x)$ & 1 & 3 & 0 & 5 \\ \hline
+		$g(x)$ & 1 & 0 & 1 & -2 \\ \hline
+		$f(x)+2g(x)$ & 3 & 3 & 2 & 1 \\ \hline
+	\end{tabular}
+	\end{center}
+}
+
+
+\section{Approfondissements}
+
+\exe{}{
+	On donne ci-dessous la représentation graphique d'une fonction $f$.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.5, 
+			xmax=5.5, 
+			ymin=-1.2,
+			ymax=1.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-1, -0, ..., 1},
+			clip=true,
+			]
+			\addplot[no marks, black, -, thick] expression[domain=-5.5:5.5, samples=101]
+			{sin(x*180)}
+			node[pos=0.5,above right] {$f$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Donner les antécédents de $y=0$ par $f$.
+		\item Que dire du comportement de la fonction ? Aucune justification n'est attendue.
+		\item On suppose que la fonction est prolongée en dehors de ce que l'on peut observer sur cette représentation.
+		Donner les images des nombres entiers par $f$ puis les images des fractions $\dfrac{4n+1}2$ et $\dfrac{4n+3}2$
+		pour $n$ un nombre entier.
+	\end{enumerate}	
+}{}{
+
+}
+
+\exe{}{
+	\begin{enumerate}
+		\item On considère deux nombres $a$ et $b$ quelconques. 
+		Donner les conditions sur $a$ et $b$ pour que le produit $a \times b$ soit nul.
+		\item On considère la fonction $f$ définie par $f(x) = x^2 -5x +6$. Montrer qu'on peut écrire $f(x) = (x-2)(x-3)$.
+		\item Donner les antécédents de $0$ par $f$.
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{}{
+	\begin{enumerate}
+		\item
+		Montrer que le rayon $R$ d'un cercle est fonction de son périmètre $P$ et écrire la fonction $\text{Rayon}(P)$ associée.
+		\item
+		Montrer que l'aire $A$ d'un cercle est fonction de son rayon $R$ et écrire la fonction $\text{Aire}(R)$ associée.
+		\item
+		En déduire que l'aire $A$ d'un cercle est fonction de son périmètre $P$ et écrire la fonction $\text{Aire}(P)$ associée.
+	\end{enumerate}
+}{exe:f2}{
+	\begin{enumerate}
+		\item
+		De la relation 
+			\[ P = 2\pi \cdot R, \]
+		on déduit que 
+			\[ R = \dfrac{1}{2\pi} \cdot P. \]
+		Remarquons qu'on a inversé le membre de gauche et le membre de droite pour extraire la forme d'une fonction : une valeur de $P$ donne une unique valeur de $R$.
+		
+		Ainsi on peut voir $R$ comme une fonction de $P$. On note alors $R=R(P)$, qui vérifie
+		\[ R(P) = \dfrac{1}{2\pi} \cdot P. \]
+		
+		\item 
+		La formule de l'aire
+			\[ A = \pi \cdot R^2 \]
+		exprime directement l'aire comme fonction du rayon : à chaque rayon possible, on peut calculer une unique aire.
+		On note alors
+			\[ A(R) =  \pi \cdot R^2. \]
+		\item
+		On souhaite exprimer l'aire $A$ comme fonction du périmètre $P$.
+		Or d'après les questions précédentes, l'aire $A$ est fonction du rayon $R$, et le rayon $R$ est lui-même fonction du périmètre $P$.
+		
+		Ainsi, une valeur de $P$ donne une unique valeur de $R$ qui donne une unique valeur de $A$.
+		En suivant le raisonnement, on peut composer les fonctions trouvées ci-dessus en considérant $A(R(P))$.
+		Pour ne pas surcharger les notations, appelons plutôt $\text{Aire}$ la fonction prenant un périmètre.
+			\begin{align*}
+			 \text{Aire}(P) &= A\bigl(R(P)\bigr) \\ &=A\left(\dfrac{1}{2\pi} \cdot P\right) \\ &= \pi \left( \dfrac{1}{2\pi} \cdot P \right)^2 \\ &= \dfrac{\pi}{4\pi^2} \cdot P^2 = \dfrac{1}{4\pi} \cdot P^2.
+			 \end{align*}
+	\end{enumerate}
+}
+
+\exe{}{
+	\begin{enumerate}
+		\item On considère deux grandeurs $A$ et $B$ proportionnelles. 
+		On représente, dans un repère, la grandeur $B$ en fonction de la grandeur $A$.
+		Décrire précisément la représentation obtenue.
+		\item On considère la fonction $f(x) = 3x + 5$. 
+		La grandeur $f(x)$ est-elle proportionnelle à la grandeur $x$~?
+		Si oui, donner le coefficient de proportionnalité associé. 
+		\item On considère la fonction $g$ définie par $g(x) = 4x$.
+		La grandeur $g(x)$ est-elle proportionnelle à la grandeur $x$~?
+		Si oui, donner le coefficient de proportionnalité associé. \newline \noindent
+		\textit{Indication : une représentation graphique est une justification acceptable.}
+	\end{enumerate}
+}{}{
+
+}
+
+\exe{}{
+	On considère la fonction $f$ définie par $f(x) = x^2 - 6x + 16$.
+	\begin{enumerate}
+		\item Montrer qu'on peut aussi écrire $f(x) = 7 + (x-3)^2$
+		\item Conclure que, pour tout nombre $x$, $f(x)$ est supérieur ou égal à 7.
+		\item Trouver un $x^\star$ réel vérifiant $f(x^\star) = 7$.
+	\end{enumerate}
+	On dira alors que $f$ atteint son minimum en $x^\star$, car $f(x) \geq f(x^\star)$ pour tout nombre $x$.
+}{exe:canonique0}{
+	\begin{enumerate}
+		\item 
+		On part toujours de la forme factorisée.
+		Par double distributivité,
+			\begin{align*}
+				7 + (x-3)^2 &= 7 + (x-3)(x-3) \\
+							&= 7 + x^2 - 3x - 3x + 9 \\
+							&= x^2 - 6x + 16 = f(x)
+			\end{align*}
+		\item
+		Le carré étant toujours positif, $(x-3)^2$ est toujours positif, et donc $f(x) = 7 + (x-3)^2$ est toujours plus grand que 7.
+		\item
+		En prenant $x^\star = 3$, on a bien $f(x^\star) = 7 + (3-3)^2 = 7$.
+	\end{enumerate}
+}
+
+
+%\newpage
+%\fancyhead[C]{\textbf{Solutions}}
+%\shipoutAnswer
+
+\end{document}

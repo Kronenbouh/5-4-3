@@ -1,0 +1,358 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{\hspace{1cm} DS n°2a : statistiques et probabilités}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{3}{
+	On donne la série statistique suivante :
+	\begin{center}
+		5 ; 13 ; 10 ; 14 ; 5 ; 8 ; 10 ; 5 ; 13 ; 6 ; 7 ; 18 ; 14 ; 10
+	\end{center}
+	
+	\begin{enumerate}
+		\item Donner l'effectif total.
+		\item Donner l'effectif de la valeur \og 10 \fg{}.
+		\item Calculer la moyenne de la série (sous forme de fraction ou arrondie à 1 chiffre après la virgule).
+	\end{enumerate}
+}{exe:serie_a}{
+
+}
+
+\exe{2}{
+	\begin{minipage}{0.38\linewidth}
+		La répartition des langues vivantes choisies par les 600 élèves d'un collège est donnée dans le diagramme ci-contre.
+		Choisir parmi les tableaux ci-dessous lequel correspondont à ce diagramme. Justifier. 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.60\linewidth}
+		\begin{tikzpicture}[scale=0.8]
+			\pie[text = inside, hide number]{
+				20/Allemand, 30/Espagnol, 40/Italien, 10/Anglais
+			}
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 120 & 180 & 240 & 50 \\
+		\hline
+	\end{tabular}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 120 & 180 & 240 & 60 \\
+		\hline
+	\end{tabular}
+
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 150 & 150 & 250 & 50 \\
+		\hline
+	\end{tabular}
+}{exe:circ_a}{
+
+}
+
+\exe{2}{
+	Lucas a 11 de moyenne en mathématiques. Il a eu 8 devoirs surveillés de même coefficient.
+	Il ne se souvient que de 7 de ses notes : 15, 9, 5, 18, 6, 18, 9. \newline \noindent
+	Calculer sa 8ème note.
+}{exe:inconnue_a}{
+	15+9+5+18+6+18+9=80. Or, si sa moyenne est de 11 sur 8 devoirs, la somme de ses notes est égale à $8 \times 11 = 88$. 
+	Sa huitième note est donc égale à $88 - 80 = 8$.
+}
+
+\exe{4}{
+	Khézia possède une large bibliothèque composée de :
+	\begin{itemize}
+		\item 250 livres policiers ;
+		\item 230 livres de littérature anglaise ;
+		\item 100 livres de science-fiction ;
+		\item 620 livres de littérature française.
+	\end{itemize}
+	\begin{enumerate}
+		\item Donner le nombre total de livres que possède Khézia.
+		\item Donner l'effectif de la catégorie \og littérature française \fg.
+		\item Donner la fréquence de cette catégorie.
+		\item Khézia choisit un livre au hasard dans sa bibliothèque, 
+		quelle est la probabilité qu'elle tire un livre de \og littérature anglaise \fg.
+	\end{enumerate}
+}{exe:livres_a}{
+
+}
+
+\newpage
+
+\exe{2}{
+
+	Les ventes de confitures (en kilogrammes) au marché des Salins sont données ci-dessous.
+	\pgfplotstableread[row sep=\\,col sep=&]{
+		Parfum & Ventes \\
+		Fraise & 2.25 \\
+		Framboise & 3.75 \\
+		Pêche & 2.0 \\
+		Abricot & 2.0 \\
+		Mirabelle & 0.25 \\
+		Cassis & 3.5 \\
+		Figue & 0.25 \\
+	}\mydata
+	    
+
+	\begin{tikzpicture}[font=\tiny, scale=1.5]
+		\begin{axis}[
+			ybar,
+			/pgf/number format/use comma,
+			symbolic x coords={Fraise,Framboise,Pêche,Abricot,Mirabelle,Cassis,Figue},
+			xtick=data,
+			ytick={0,0.5,1,1.5,2,2.5,3,3.5,4},
+			ylabel={Ventes (kg)},
+			xlabel={Parfum},
+			minor tick num=1,
+			ymajorgrids,
+			yminorgrids
+		]
+		\addplot table[x=Parfum,y=Ventes]{\mydata};
+		\end{axis}
+	\end{tikzpicture}
+	
+	\begin{enumerate}
+		\item Donner les 3 parfums de confiture les plus vendus au marché ainsi que la masse (en kg) correspondante.
+		\item Est-il vrai que les ventes de confiture à la fraise représentent \textbf{plus de 25 \%} des ventes totales ? Justifier.
+	\end{enumerate}
+
+}{exe:histo_a}{
+
+}
+
+\exe{3}{
+	Calculer chacune des probabilités suivantes :
+	\begin{enumerate}[label=(\roman*)]
+		\item la probabilité de choisir un nombre plus grand que 10, en tirant un nombre au hasard entre 0 et 25.
+		\item la probabilité d'obtenir un nombre multiple de 3 en lançant un dé équilibré à 12 faces.
+		\item la probabilité d'obtenir deux fois de suite face en lançant deux fois de suite une pièce équilibrée
+	\end{enumerate}
+}{exe:proba_a}{
+
+}
+
+\exe{4}{
+	On lance une pièce équilibrée.
+	Si l'on tombe sur pile, on tire une boule dans une urne contenant 4 boules rouges et 2 boules vertes.
+	Sinon, on tire une boule dans une urne contenant 3 boules noires et 1 boule rouge.
+	\begin{enumerate}
+		\item Dessiner l'arbre de probabilité correspondant à cette expérience aléatoire.
+		\item Donner la probabilité que l'on tire une boule verte.
+		\item Donner la probabilité que l'on tire une boule rouge.
+		\item Donner la probabilité que l'on tire une boule noire.
+	\end{enumerate}
+}{exe:urnes_a}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{\hspace{1cm} DS n°2b : statistiques et probabilités}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{3}{
+	On donne la série statistique suivante :
+	\begin{center}
+		20 ; 2 ; 3 ; 19 ; 15 ; 15 ; 10 ; 19 ; 1 ; 8 ; 9 ; 7 ; 4 ; 1
+	\end{center}
+	
+	\begin{enumerate}
+		\item Donner l'effectif total.
+		\item Donner l'effectif de la valeur \og 15 \fg{}.
+		\item Calculer la moyenne de la série (sous forme de fraction ou arrondie à 1 chiffre après la virgule).
+	\end{enumerate}
+}{exe:serie_b}{
+
+}
+
+\exe{2}{
+	\begin{minipage}{0.38\linewidth}
+		La répartition des langues vivantes choisies par les 600 élèves d'un collège est donnée dans le diagramme ci-contre.
+		Choisir parmi les tableaux ci-dessous lequel correspondont à ce diagramme. Justifier. 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.60\linewidth}
+		\begin{tikzpicture}[scale=0.8]
+			\pie[text = inside, hide number]{
+				20/Allemand, 10/Espagnol, 20/Italien, 50/Anglais
+			}
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 130 & 60 & 110 & 300 \\
+		\hline
+	\end{tabular}
+	
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 130 & 60 & 120 & 300 \\
+		\hline
+	\end{tabular}
+
+	\begin{tabular}{|*{5}{c|}}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais \\
+		\hline
+		Effectif & 120 & 60 & 120 & 300 \\
+		\hline
+	\end{tabular}
+}{exe:circ_b}{
+
+}
+
+\exe{2}{
+	Lucas a 13 de moyenne en mathématiques. Il a eu 8 devoirs surveillés de même coefficient.
+	Il ne se souvient que de 7 de ses notes : 10, 13, 17, 16, 6, 18, 8. \newline \noindent
+	Calculer sa 8ème note.
+}{exe:inconnue_b}{
+	10 + 13 + 17 + 16 + 6 + 18 + 8 = 88. 
+	Or, si sa moyenne est de 13 sur 8 devoirs, la somme de ses notes est égale à $8 \times 13 = 104$. 
+	Sa huitième note est donc égale à $104 - 88 = 16$.
+}
+
+\exe{4}{
+	Khézia possède une large bibliothèque composée de :
+	\begin{itemize}
+		\item 240 livres policiers ;
+		\item 440 livres de littérature anglaise ;
+		\item 360 livres de science-fiction ;
+		\item 160 livres de littérature française
+	\end{itemize}
+	\begin{enumerate}
+		\item Donner le nombre total de livres que possède Khézia.
+		\item Donner l'effectif de la catégorie \og littérature française \fg.
+		\item Donner la fréquence de cette catégorie.
+		\item Khézia choisit un livre au hasard dans sa bibliothèque, 
+		quelle est la probabilité qu'elle tire un livre de \og littérature anglaise \fg.
+	\end{enumerate}
+}{exe:livres_b}{
+
+}
+
+\newpage
+
+\exe{2}{
+
+	Les ventes de confitures (en kilogrammes) au marché des Salins sont données ci-dessous.
+	\pgfplotstableread[row sep=\\,col sep=&]{
+		Parfum & Ventes \\
+		Fraise & 1.75 \\
+		Framboise & 1.5 \\
+		Pêche & 3.5 \\
+		Abricot & 4.75 \\
+		Mirabelle & 3.0 \\
+		Cassis & 1.25 \\
+		Figue & 0.25 \\
+	}\mydata
+	    
+
+	\begin{tikzpicture}[font=\tiny, scale=1.5]
+		\begin{axis}[
+			ybar,
+			/pgf/number format/use comma,
+			symbolic x coords={Fraise,Framboise,Pêche,Abricot,Mirabelle,Cassis,Figue},
+			xtick=data,
+			ytick={0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6},
+			ylabel={Ventes (kg)},
+			xlabel={Parfum},
+			minor tick num=1,
+			ymajorgrids,
+			yminorgrids
+		]
+		\addplot table[x=Parfum,y=Ventes]{\mydata};
+		\end{axis}
+	\end{tikzpicture}
+	
+	\begin{enumerate}
+		\item Donner les 3 parfums de confiture les plus vendus au marché ainsi que la masse (en kg) correspondante.
+		\item Est-il vrai que les ventes de confiture à l'abricot représentent \textbf{plus de 25 \%} des ventes totales ? Justifier.
+	\end{enumerate}
+
+}{exe:histo_b}{
+
+}
+
+\exe{3}{
+	Calculer chacune des probabilités suivantes :
+	\begin{enumerate}[label=(\roman*)]
+		\item la probabilité de choisir un nombre plus grand que 15, en tirant un nombre au hasard entre 0 et 35.
+		\item la probabilité d'obtenir un nombre multiple de 4 en lançant un dé équilibré à 12 faces.
+		\item la probabilité d'obtenir deux fois de suite pile en lançant deux fois de suite une pièce équilibrée
+	\end{enumerate}
+}{exe:proba_b}{
+
+}
+
+\exe{4}{
+	On lance une pièce équilibrée.
+	Si l'on tombe sur pile, on tire une boule dans une urne contenant 4 boules vertes et 2 boules rouges.
+	Sinon, on tire une boule dans une urne contenant 3 boules noires et 1 boule verte.
+	\begin{enumerate}
+		\item Dessiner l'arbre de probabilité correspondant à cette expérience aléatoire.
+		\item Donner la probabilité que l'on tire une boule verte.
+		\item Donner la probabilité que l'on tire une boule rouge.
+		\item Donner la probabilité que l'on tire une boule noire.
+	\end{enumerate}
+}{exe:urnes_b}{
+
+}
+
+\end{document}

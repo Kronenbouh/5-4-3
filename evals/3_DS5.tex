@@ -1,0 +1,226 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\hspace{0.5cm} \textbf{DS n°5 : fonctions}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+%	\item 
+%	\textbf{Les exercices \ref{exe:transla_a} et \ref{exe:serie_a}} peuvent être faits entièrement sur la feuille d'évaluation. 
+%	Écrire son nom avant de rendre le sujet pour qu'il soit 	corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	On donne le programme de calcul ci-dessous :
+	\begin{enumerate}[label=(\roman*)]
+		\item on choisit un nombre $x$ ;
+		\item on multiplie ce nombre par 3 ;
+		\item on ajoute -2 à ce nombre.
+	\end{enumerate}
+	\begin{enumerate}
+		\item Donner une fonction $f$ telle que, pour tout nombre $x$, son image $f(x)$ soit le résultat du programme de calcul.
+		\item Calculer l'image de $x=3$ par cette fonction.
+		\item Donner les éventuels antécédents de $y=3$ par cette fonction.
+		\item Donner une représentation graphique de cette fonction. \newline \noindent
+		\textit{On prendra garde à choisir une échelle adaptée pour le repère orthonormé}.
+	\end{enumerate}
+}{exe:1}{
+	\begin{enumerate}
+		\begin{minipage}{0.49\linewidth}
+			\item $f(x)=3x-2$.
+			\item $f(3)=3\times3-2=7$.
+			\item On cherche $x$ tel que $f(x)=3 \iff 3x-2=3 \iff 3x=5 \iff x=\dfrac53$.
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.49\linewidth}
+		\item 
+			\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[
+					xmin = -4.2, 
+					xmax=4.2, 
+					ymin=-14.2, 
+					ymax=10.2,
+					axis x line=middle,
+					axis y line=middle, 
+					axis line style=->,
+					grid=both,
+					grid style = {opacity=.5},
+					xtick={-4, -3, ..., 4},
+					ytick={-14, -12, ..., 10},
+					clip=true,
+					y=0.25cm,
+					x=1cm
+					]
+					\addplot[no marks, black, -, thick, variable=\x,domain=-4:4, samples=101] (\x, {3*\x-2)})
+					node[pos=0.3, above]{$f$};
+			\end{axis}
+			\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{enumerate}
+}
+
+
+\exe{4}{
+	On donne ci-dessous la représentation graphique d'une fonction $f$.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.2, 
+			xmax=5.2, 
+			ymin=-1.2, 
+			ymax=6.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-1, 0, ..., 6},
+			clip=true,
+			y=1cm,
+			x=1cm
+			]
+			\addplot[no marks, black, -, thick, variable=\x,domain=-5:5, samples=101] (\x, {1/50*(\x-2)*(x-3)*(x+2)*(x+4)})
+			node[pos=0.4, above]{$f$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Donner une estimation de l'image de $0$ par $f$.
+		\item Donner une estimation des éventuels antécédents de $0$ par $f$.
+		\item Estimer la plus \textbf{basse} valeur prise par la fonction pour tout nombe $x$.
+		\item En extrapolant le comportement de la fonction à partir de cette représentation, 
+		pensez-vous qu'il existe un nombre $x$ tel que son image par $f$ soit supérieure à 1~000 ? 
+		Et supérieure à 1~000~000 ? Expliquer.
+	\end{enumerate}
+}{exe:2}{
+
+}
+
+\exe{4}{
+	Des scientifiques étudient l'évolution du nombres de petits rongeurs dans un quartier résidentiel de Clermont.
+	L'évolution du nombre de rongeurs (en milers) en fonction du temps (en semaines) est représentée par le graphe au verso.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			trig format plots=rad,
+			xmin = -0.2, 
+			xmax=13.2, 
+			ymin=-0.2, 
+			ymax=7.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 12},
+			ytick={0, 1, ..., 7},
+			clip=true,
+			y=1cm,
+			x=1cm
+			]
+			\addplot[no marks, black, -, thick, variable=\x,domain=0:12, samples=500] (\x, {(5/\x})
+			node[pos=0.5, above]{$f$};
+			\addplot[no marks, dashed, black, -, thick, variable=\x,domain=12:13.2, samples=100] (\x, {(5/\x});
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Donner une estimation du nombre de rongeurs après une semaine.
+		\item Estimer le nombre de semaines nécessaires pour que le nombre de rongeurs soit inférieur ou égal à 1~000.
+		\item A quel moment de l'expérience la décroissance de la population du nombre de rongeurs est la plus rapide ? Expliquer.
+		\item En supposant que l'expérience se poursuive durant plusieurs années
+		donner une estimation du nombre de rongeurs après 10 ans.
+		Proposer une explication à ce phénomène.
+	\end{enumerate}
+}{exe:3}{
+
+}
+
+\exe{4}{
+	On considère le rectangle $ABCD$, représenté ci-contre.
+	La longueur du côté $AB$ est une variable représentée par $x$.
+	La longueur du côté $AD$ est fixée à 3. \newline \noindent
+
+	\begin{minipage}{0.49\linewidth}
+		\begin{enumerate}[leftmargin=0pt]
+			\item Calculer l'aire du rectangle si $x=5$.
+			\item L'aire du rectangle est-elle une fonction de $x$ ? 
+			Si oui, donner l'expression d'une fonction $A$ permettant de calculer l'aire du rectangle en fonction de $x$.
+			\item Même question pour le périmètre, on notera la fonction $P$.
+			\item Même question pour la longueur $BD$, on notera la fonction $f$.
+		\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+		\begin{center}
+		\begin{tikzpicture}
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (5,0);
+				\coordinate (D) at (0,3);
+				\coordinate (C) at (5,3);
+				
+				\node[left] at ($(A)+(0,-0.2)$) {$A$};
+				\node[right] at (B) {$B$};
+				\node[left] at ($(D)+(0,+0.2)$) {$D$};
+				\node[right] at (C) {$C$};
+				
+				\draw[<->] (0,-0.2) -- (5,-0.2);
+				\draw[<->] (-0.2,0) -- (-0.2,3);
+				\node[below] at (2.5,-0.2) {$x$};
+				\node[left] at (-0.2, 1.5) {3};
+				
+				\draw (A) -- (B) -- (C) -- (D) --cycle;		
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+}{exe:4}{
+
+}
+
+\exe{4}{
+	On donne la fonction $f$ définie par $f(x)=x^2 -1$.
+	\begin{enumerate}
+		\item Calculer l'image de $x=0$ par cette $f$.
+		\item Justifier que $f(x) = (x-1)(x+1)$. \newline \noindent
+		\textit{On rappelle que vérifier l'égalité pour des valeurs de $x$ arbitraires 
+		ne suffit pas à justifier que l'égalité est valable pour tout $x$}.
+		\item En déduire les éventuels antécédents de $y=0$ par $f$.
+		\item L'affirmation suivante est-elle vraie ou fausse ? Justifier. \newline \noindent
+		\og L'image d'un nombre $x$ quelconque par la fonction $f$ est nécessairement supérieure ou égale à -1 \fg.
+	\end{enumerate}
+}{exe:5}{
+	\begin{enumerate}
+		\item $f(0)=-1$.
+		\item Par double distributivité, $f(x) = x^2 + x - x - 1 = x^2 - 1$.
+		\item $x^2-1 = 0 \iff (x-1)(x+1) = 0 \iff (x=1) \text{ ou } (x=-1)$
+		(un produit est nul si au moins un de ses facteurs est nul).
+		\item On sait que $x^2 \geq 0$, donc $f(x) = x^2 - 1 \geq 0 - 1 = -1$.
+	\end{enumerate}
+}
+
+%\newpage
+%\fancyhead[C]{\textbf{Solutions}}
+%\shipoutAnswer
+
+
+\end{document}

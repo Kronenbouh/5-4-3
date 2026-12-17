@@ -1,0 +1,139 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{Leçon trois : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\textit{Ce document est largement inspiré du cours dispensé par M. Brige.}
+
+\section{Les isométries}
+
+\dfn{Isométrie}{
+	Une isométrie est une transformation d’une figure du plan qui conserve les longueurs, les mesures d’aires et d’angles, 
+	l’alignement et le parallélisme.
+}{}
+
+Les différentes isométries étudiées au collège sont l'objet de la présente section.
+
+\dfn{Symétrie axiale}{
+	Deux points $A$ et $A'$ sont symétriques par rapport à un axe $(d)$ si :
+	\begin{minipage}{0.48\textwidth}
+		\begin{enumerate}[label=(\roman*)]
+			\item (d) et (AA') sont perpendiculaires
+			\item (d) passe par le milieu de [AA']
+		\end{enumerate}
+		Autrement dit si (d) est la médiatrice de [AA'].
+		On dit alors que $A'$ est le symétrique de $A$ par rapport à $(d)$. 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		\includegraphics[width=0.65\textwidth]{sym_axe}
+	\end{minipage}
+}{}
+
+\nt{
+	Cette symétrie correspond intuitivement à un pliage, voir la figure ci-dessous. \newline
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{sym_axe2}
+	\end{center}
+	
+}
+
+\dfn{Symétrie centrale}{
+	Deux points $A$ et $A'$ sont symétriques par rapport à un point $O$ si $O$ est le milieu du segment $[AA']$. \\
+	\begin{minipage}{0.68\textwidth}
+		On dit alors que $A'$ est le symétrique de $A$ par rapport à $O$.	
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.28\textwidth}
+		\includegraphics[width=1\textwidth]{sym_centre}
+	\end{minipage}
+}{}
+
+\nt{
+	La symétrie centrale correspond intuitivement à un demi-tour. \newline
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{sym_centre2}
+	\end{center}
+}
+
+\dfn{Translation}{
+	Transformer un point $A$ par translation consiste à la faire glisser de façons rectiligne, 
+	sans la déformer ni la retourner selon trois paramètres :
+	\begin{enumerate}[label=(\roman*)]
+		\item un sens ;
+		\item une direction ;
+		\item une longueur.
+	\end{enumerate}
+	
+	L’objet mathématique défini par ces trois paramètres est appelé un vecteur, 
+	noté $\vec{AA'}$, avec $A'$ l'image de $A$ par la translation, il est défini par :
+	\begin{enumerate}[label=(\roman*)]
+		\item son sens, \og de $A$ vers $A’$ \fg, 
+		\item sa direction, celle de la droite $(AA’)$, 
+		\item sa longueur, celle du segment $[AA’]$.
+	\end{enumerate}
+	\includegraphics[width=0.7\textwidth]{transla} \newline
+	Dans la figure ci-dessus, l’image du triangle $ABC$ par la translation de vecteur $\vec{AA'}$ est le triangle $A’B’C$’.
+}{}
+
+\prop{}{
+	Dire que $B$ a pour image $B’$ par la translation qui envoie $A$ sur $A’$ revient à dire que $AA’B’B$ est un parallélogramme.
+}{}
+ 
+\dfn{Rotation}{
+	\begin{itemize}
+		\item Transformer une figure par rotation revient à la faire pivoter d'un angle donné autour d'un point, son centre. 
+		Le sens inverse des aiguilles d'une montre est appelé sens direct.
+		\item Dans le sens direct, le point $A'$ est l'image du point $A$ par la rotation de centre $O$ et d'angle $\alpha$ 
+		lorsque $OA=OA'$, l'angle $\widehat{AOA'}$ mesure $\alpha^{\degree}$ et on tourne de $A$ vers $A'$ dans le sens direct.
+	\end{itemize}
+}{}
+
+\meth{}{
+	Pour réaliser \og à la main \fg{} une rotation, on peut suivre la procédure ci-dessous.
+	\begin{center}
+		\includegraphics[width=0.8\textwidth]{rotation_howto}	
+	\end{center}
+}{}
+
+\section{Frises, pavages, rosaces}
+
+\dfn{Frise}{
+	Une frise est constituée d'un motif qui est reproduit dans une seule direction par translation.
+}{}
+
+\ex{}{
+	\begin{center}
+		\includegraphics[width=0.75\textwidth]{frise}	
+	\end{center}
+}{}
+
+\dfn{Pavage}{
+	Un pavage est constitué d'un motif qui est reproduit dans deux directions par des translations et qui recouvre le plan 
+	sans trou ni superposition.
+}{}
+
+\ex{}{
+	\begin{center}
+		\includegraphics[width=0.65\textwidth]{pavage}	
+	\end{center}
+}{}
+
+\dfn{Rosace}{
+	Une rosace est constituée d’un motif reproduit plusieurs fois par rotation.
+}{}
+
+\ex{}{
+	\begin{center}
+		\includegraphics[width=0.7\textwidth]{rosace}	
+	\end{center}
+}{}
+
+\end{document}

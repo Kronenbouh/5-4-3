@@ -1,0 +1,202 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{Leçon cinq : fonctions}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Images et antécédents}
+
+\dfn{Fonction, image}{
+	On appelle \og fonction \fg{} un objet mathématiques qui, à un nombre $x$, fait correspondre un \textbf{unique} nombre
+	appelé \textbf{l'image} de $x$.
+}{}
+
+\ex{}{
+	On considère par exemple la fonction $x \mapsto 2 \times x$, c'est-à-dire la fonction qui, à un nombre, associe le double de ce nombre.
+	Alors, l'image de 2 est 4, l'image de 3 est 6, etc.
+}{}
+
+\nomen{
+	En général, on désigne une fonction par une lettre, le plus couramment \og f \fg. 
+	Dans ce cas, l'image de $x$ par $f$ est noté $f(x)$ et on lit \og $f$ de $x$ \fg.
+}
+
+\ex{}{
+	On définit la fonction $f : x \mapsto x^2$, c'est-à-dire la fonction qui, à un nombre $x$, associe ce nombre au carré.
+	L'image de $9$ est $f(9)=9^2=81$.
+	Repartant de la définition de $f$, on connait une écriture générale de l'image de tout nombre $x$ à savoir $f(x)=x^2$.
+}{}
+
+\nt{
+	Il ne faut pas définir l'objet $f$, qui est une fonction, avec $f(x)$, qui est un nombre.
+	On retiendra que : 
+	\begin{enumerate}[label=(\roman*)]
+		\item $x$ est une \textbf{variable} (c'est-à-dire un \textbf{nombre} non nécessairement connu) ;
+		\item $f$ est une fonction, c'est-à-dire un objet qui transforme un nombre en un autre nombre ;
+		\item $f(x)$ est un nombre image, c'est-à-dire un nombre dépendant d'un autre.
+	\end{enumerate}
+	La fonction $f$ transforme le nombre $x$ en le nombre image $f(x)$.
+}
+
+\dfn{Antécédent}{
+	Si un nombre $x$ a pour image un nombre $y$ par la fonction $f$, 
+	alors on dit que $x$ est un \textbf{antécédent} de $y$ par $f$.
+}{}
+
+\ex{}{
+	On considère la fonction $f : x \mapsto 2 \times x$. 
+	Un antécédent du nombre 6 par la foncion $f$ est un nombre $x$ tel que $f(x) = 2 \times x = 6$. 
+	En résolvant cette équation, on trouve $x = 3$. 
+}{}
+
+\nt{
+	Attention, \textbf{l'antécédent d'un nombre par une fonction n'est pas nécessairement unique !}
+	Si on considère la fonction $g : x \mapsto x^2$, le nombre $4$ possède deux antécédents par $g$.
+	En effet, on vérifie facilement que $g(2) = 2^2 = 4$, mais il ne faut pas oublier que $g(-2) = (-2)^2 = 4$
+	c'est une conséquence de la règle des signes. \newline \noindent
+	Inversement, un nombre ne peut avoir aucun antécédent par une fonction, 
+	c'est le cas par exemple du nombre $-1$ pour la fonction $g$, en effet un nombre au carré est toujours négatif, 
+	il n'existe donc pas de nombre (réel) $x$ tel que $x^2=-1$.
+}
+
+\section{Représentation graphique}
+
+\nomen{
+	Dans un repère, on appelle \textbf{axe des abscisses} l'axe horizontal et \text{axe des ordonnées} l'axe vertical.
+	Ainsi, lorsqu'on place un point dans le plan, ce dernier est repéré par deux coordonnées :
+	\begin{enumerate}
+		\item son abscisse qui correspond à sa position par rapport à l'axe des abscisses ;
+		\item son ordonnée qui correspond à sa position par rapport à l'axe des ordonnées.
+	\end{enumerate}
+}
+
+\ex{}{
+	Dans la représentation graphique ci-dessous, le point $A$ a pour coordonnées $(2,1)$.
+	\begin{center}
+	\begin{tikzpicture}[domain=0:2]
+		\draw[->] (0,0) -- (3.1,0) node[right] {abscisses};
+		\draw[->] (0,0) -- (0,2.1) node[above] {ordonnées};
+		\draw[-, dashed] (2,0) -- (2,1);
+		\draw[-, dashed] (0,1) -- (2,1);
+		
+		\coordinate (A) at (2,1);
+		\draw[black]
+			($(A)+(-0.15,-0.15)$) -- ($(A)+(0.15,0.15)$)
+			($(A)+(-0.15,0.15)$) -- ($(A)+(0.15,-0.15)$);
+		
+		\draw[black] (1,-0.1) -- (1,0.1);
+		\draw[black] (2,-0.1) -- (2,0.1);
+		\draw[black] (-0.1,1) -- (0.1,1);
+		\node[right] at (A) {A};
+		\node[below] at (1,0) {1};
+		\node[below] at (2,0) {2};
+		\node[left] at (0,1) {1};
+	\end{tikzpicture}
+	\end{center}
+}{}
+
+\dfn{}{
+	La représentation graphique d'une fonction $f$ dans un repère est l'ensemble des points de coordonnées $(x ; f(x))$, 
+	c'est-à-dire l'ensemble des points repérés par un nombre en abscisse (axe horizontal) et par son image en ordonnée (axe vertical).
+	La représentation graphique d'une fonction est appelée la \og courbe représentative \fg{} de cette fonction.
+}{}
+
+\meth{}{
+	Pour tracer la représentation graphique d'une fonction on procède comme suit :
+	\begin{enumerate}
+		\item on calcule l'image de plusieurs nombres, que l'on prend par exemple espacés de façon régulière autour de $0$ ;
+		\item on place ensuite les points $(x ; f(x))$ trouvé dans un repère ;
+		\item on trace une courbe lisse et continue passant par ces points.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	\begin{minipage}{0.49\linewidth}
+		On veut tracer la courbe représentative de la fonction $f : x \mapsto x^2 /2$.
+		On dresse le tableau ci-dessous :
+		\begin{center}
+			\begin{tabular}{|c|*{7}{c|}}
+			\hline
+			$x$ & -3 & -2 & -1 & 0 & 1 & 2 & 3 \\
+			\hline
+			$f(x)$ & 4.5 & 2 & 0.5 & 0 & 0.5 & 2 & 4.5 \\
+			\hline
+			\end{tabular}
+		\end{center}
+		La représentation graphique correspondante est donnée ci-contre.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+	\begin{tikzpicture}[domain=-3:3]
+		\draw[very thin,color=gray] (-3,0) grid (3,4.5);
+		\draw[->] (-3.1,0) -- (3.2,0) node[right] {$x$};
+		 \draw[->] (0,0) -- (0,4.7) node[above] {$f(x)$};
+		
+		  \draw[color=red]    plot (\x,0.5*\x*\x)             node[right] {$f(x) =x^2/2$};
+		  \coordinate (A) at (-3,4.5);
+		  \coordinate (B) at (-2,2);
+		  \coordinate (C) at (-1,0.5);
+		  \coordinate (D) at (0,0);
+		\coordinate (E) at (1,0.5);
+		\coordinate (F) at (2,2);
+		\coordinate (G) at (3,4.5);
+		\foreach \P in {A,B,...,G}
+		{
+			\draw[red] 			
+			($(\P)+(-0.15,-0.15)$) -- ($(\P)+(0.15,0.15)$)
+			($(\P)+(-0.15,0.15)$) -- ($(\P)+(0.15,-0.15)$);
+		}
+	\end{tikzpicture}
+	\end{minipage}
+}{}
+
+\meth{}{
+	Lorsqu'on dipose de la représentation graphique d'une fonction $f$, on peut \textbf{lire graphiquement} (donc estimer),
+	l'image ou l'antécédent d'un nombre donné.
+	\begin{itemize}
+		\item Pour trouver l'image d'un nombre $x$ par la fonction $f$, 
+		on se place en $x$ en \textbf{abscisse} et on trace une ligne droite verticale vers la courbe. 
+		On reporte ensuite le point d'intersection trouvé sur l'axe des ordonnées de façon orthogonale (perpendiculaire).
+		\item Pour trouver les éventuels antécédents d'un nombre $y$ par la fonction $f$, 
+		on se place en $y$ en \textbf{ordonnée} et on trace une ligne droite horizontale vers la courbe. 
+		On reporte ensuite les évebtuels points d'intersections trouvés sur l'axe des abscisses
+		de façon orthogonale.
+	\end{itemize}
+}{}
+
+\ex{}{
+	Grâce la représentation graphique de la fonction $f$ ci-dessous, on sait que l'image de $-1$ par $f$ est 3. \newline \noindent
+	De même, on sait que 2 possède deux antécédents par $f$ : $0$ et environ $-1.5$.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -2.5, 
+			xmax=2.3, 
+			ymin=-4.1, 
+			ymax=4.6,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-3, -2, ..., 2},
+			ytick={-4, -3, ..., 4},
+			clip=true,
+			]
+			\addplot[no marks, red, -, thick] expression[domain=-2.5:2.3, samples=101]{(x-1)*(x-2)*(x+2)/2}
+			node[pos=.5, above]{$f$};
+			\draw[dashed] (axis cs:-1,0) -- (axis cs:-1,3);
+			\draw[dashed] (axis cs:-1,3) -- (axis cs:0,3);
+			\draw[dashed] (axis cs:-1.5616,0) -- (axis cs:-1.5615,2);
+			\draw[dashed] (axis cs:-1.5616,2) -- (axis cs:0,2);
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+}{}
+
+\end{document}

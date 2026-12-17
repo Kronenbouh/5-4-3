@@ -1,0 +1,326 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Leçon cinq : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Reconnaître une situation de proportionnalité}
+
+\dfn{}{
+	Deux grandeurs sont proportionnelles si les valeurs de l'une s'obtiennent en multipliant les valeurs de l'autre par un même nombre 
+	appelé coefficient de proportionnalité.
+}{}
+
+\meth{}{
+	Pour déterminer si deux grandeurs représentées dans un tableau sont proportionnelles, 
+	on peut calculer les quotients des valeurs prises par ces grandeurs et les comparer.
+	Si tous les quotients sont égaux, alors les grandeurs sont proportionnelles.
+}{}
+
+\ex{}{
+On s'intéresse à deux situations représentées dans deux tableaux. \newline
+
+\begin{minipage}{0.43\textwidth}
+	\begin{center}
+		\begin{tabular}{c | c | c | c}
+		Grandeur 1 & 13 & 15 & 20 \\
+		\hline
+		Grandeur 2 & 67,6 & 78 & 104
+		\end{tabular}
+		
+		\[ \dfrac{67,6}{13} = \dfrac{78}{15} = \dfrac{104}{20} = 5,2 \]
+		
+		C'est donc une situation de proportionnalité.
+	\end{center}
+\end{minipage}
+\hfill
+\vline
+\hfill
+\begin{minipage}{0.48\textwidth}
+	\begin{center}
+		\begin{tabular}{c | c | c}
+		Grandeur 1 & 5 & 12 \\
+		\hline
+		Grandeur 2 & 8 & 21
+		\end{tabular}
+		
+		\[ \dfrac85 = 1,6 \qquad \text{et} \qquad \dfrac{21}{12} = 1,75 \]
+	
+		Ce n'est donc pas une situation de proportionnalité.
+	\end{center}
+\end{minipage}
+
+}{}
+
+\section{Exploiter une situation de proportionnalité}
+
+\meth{coefficient de proportionnalité}{
+	Pour compléter un tableau de proportionnalité, on peut utiliser le coefficient de proportionnalité 
+	pour passer d’une ligne à l’autre.
+}{}{
+
+}
+
+\ex{}{
+	Au marché, des pommes sont vendues à 2 \euro{} par kilogramme (kg).
+	Pour passer de la première ligne à la seconde ligne du tableau ci-dessous 
+	on effectue une multiplication par 2. \newline \noindent
+	Inversement, si l'on souhaite passer de la seconde ligne à la première,
+	on effectue une division par 2.
+	
+	\begin{center}
+	\begin{tikzpicture}
+	  \node (row1) at (0,0.5) {
+	    \begin{tabular}{c c c c c}
+	      Masse (kg) & 1 & 2 & 3 & 4  \\
+	      \hline
+	    \end{tabular}
+	  };
+	
+	  \node (row2) at (0,0) {
+	    \begin{tabular}{c c c c c}
+	      Prix (\euro) ~~ & 2 & 4 & 6 & 8
+	    \end{tabular}
+	  };
+	\foreach \i in {0, 1, ..., 3} {
+		\draw (0.6*\i-0.1, 0.7) -- (0.6*\i-0.1 ,-0.20);
+	} 
+	  \draw[->, thick]
+	    (row1.east)
+	      to[out=0, in=0, looseness=1.5]
+	      node[right] {$\times 2$}
+	    (row2.east);
+	   \draw[->, thick]
+	    (row2.west)
+	      to[bend left]
+	      node[left] {$\div 2$}
+	    (row1.west);
+	\end{tikzpicture}	
+	\end{center}
+	 
+}{}
+
+\meth{passage à l'unité}{
+	Lorsque deux grandeurs sont proportionnelles, si on revient à l'unité pour une grandeur, 
+	la valeur de la deuxième grandeur donne directement le coefficient de proportionnalité.
+}{}
+
+\ex{}{
+	100 grammes de sucre contiennent 400 kilocalories. Il y a donc 4 kilocalories dans 1 gramme de sucre.
+	Le coefficient de proportionnalité entre la grandeur sucre (en grammes) et la grandeur kilocalorie est donc égal à 4.
+}{}
+
+\meth{liens entre les colonnes}{
+	Pour obtenir les valeurs contenues dans une colonne d'un tableau de proportionnalité, on peut :
+	\begin{enumerate}[label=(\roman*)]
+		\item multiplier ou diviser les valeurs d’une autre colonne par un même nombre (non nul) ;
+		\item additionner ou soustraire entre eux les valeurs d’autres colonnes.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	On sait que pour réaliser de la pâte à pancakes pour 2 personnes, il nous faut 150 grammes (g) de farine.
+	On en déduit qu'il faudra 75 grammes de farine pour une personne 
+	et 300 grammes de farine pour 4 personne (règle (i)). 
+	De même, pour réaliser la pâte pour 3 personnes, 
+	on aura besoin de $150+75 = 225$ grammes de farine (règle (ii)). 
+	On résume l'information dans le tableau ci-dessous :
+	\begin{center}
+	\begin{tabular}{|l|*{4}{c|}}
+		\hline
+		Personnes & 1 & 2 & 3 & 4 \\
+		\hline
+		Farine (g) & 75 & 150 & 225 & 300 \\
+		\hline
+	\end{tabular}
+	\end{center}
+	On a obtenu la colonne n°1 en divisant les nombres de la colonne n°2 par 2.
+	On a obtenu la colonne n°4 en multipliant les nombres de la colonne n°2 par 2.
+	Enfin, on a obtenu la colonne n°3 en additionnant les nombres des colonnes n°1 et 2.
+}{}
+
+\meth{quatrième proportionnel}{
+
+Dans une situation de proportionnalité, lorsque trois valeurs $a, b$ et $c$ sont connues et que l'on cherche 
+une quatrième valeur $x$, comme illustré dans la table ci-dessous :
+
+\begin{tikzpicture}
+  \node (row1) at (0,0.5) {
+    \begin{tabular}{c c}
+      $a$ & $c$ \\
+      \hline
+    \end{tabular}
+  };
+
+  \node (row2) at (0,0) {
+    \begin{tabular}{c c}
+      $b$ & $x$
+    \end{tabular}
+  };
+
+  \draw (0, 0.70) -- (0,-0.20);
+  \draw[->, thick]
+    (row1.east)
+      to[out=0, in=0, looseness=1.5]
+      node[right] {$\times \dfrac{b}{a}$}
+    (row2.east);
+\end{tikzpicture}
+
+\noindent
+On peut utiliser la règle de trois ou l'égalité des produits en croix.
+
+\begin{itemize}
+	\item
+	Règle de trois : $ x = c \times \dfrac{b}{a} $.
+	\item
+	Egalité des produits en croix : $x \times a = c \times b \text{ donc } x = \dfrac{c \times b}{a}$.
+\end{itemize}
+
+}{}
+
+\ex{}{
+	Sur une carte, 4 cm représentent 9 km dans la réalité. On se demande combien 7 cm représentent en réalité.
+	
+	\begin{tikzpicture}
+	  \node (row1) at (0,0.5) {
+	    \begin{tabular}{c c c}
+	      Carte (cm) & $4$ & $7$ \\
+	      \hline
+	    \end{tabular}
+	  };
+	
+	  \node (row2) at (0,0) {
+	    \begin{tabular}{c c c}
+	      Réel (km)~~ & $9$ & $x$
+	    \end{tabular}
+	  };
+	
+	  \draw (0.5, 0.70) -- (0.5,-0.20);
+	  \draw (1.10, 0.70) -- (1.10,-0.20);
+	  \draw[->, thick]
+	    (row1.east)
+	      to[out=0, in=0, looseness=1.5]
+	      node[right] {$\times \dfrac{9}{4}$}
+	    (row2.east);
+	\end{tikzpicture}
+	
+	\noindent
+	\textbf{Règle de trois :} $x = 7 \times \dfrac94 = \dfrac{63}4 = 15,75$ km. \\
+	\noindent
+	\textbf{Egalité des produits en croix} : $x \times 4 = 7 \times 9 \text{ donc } x = \dfrac{7 \times 9}{4} = 15,75$ km.
+}{}
+
+\section{Représenter des grandeurs}
+
+\meth{}{
+	Pour représenter graphiquement deux grandeurs $A$ et $B$ dépendantes l'une de l'autre, on place dans un repère les points 
+	de coordonnées $(a \sep b)$ où $a$ et $b$ sont les valeurs prises par les grandeurs $A$ et $B$ respectivement.
+	On trace ensuite une courbe lisse et continue passant par ces points.
+}{}
+
+\ex{}{
+	~\\
+	\begin{minipage}{0.59\linewidth}
+		On veut représenter graphiquement la longueur du côté d'un carré et l'aire du carré. 
+		On dresse d'abord le tableau des valeurs prises par ces grandeurs :
+		\begin{center}
+			\begin{tabular}{|c|*{4}{c|}}
+			\hline
+			côté & 0 & 1 & 2 & 3 \\
+			\hline
+			aire & 0 & 1 & 4 & 9 \\
+			\hline
+			\end{tabular}
+		\end{center}
+		La représentation graphique correspondante est donnée ci contre.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.39\linewidth}
+	\begin{tikzpicture}[scale=0.65,domain=0:3, x=1cm, y=0.5cm]
+			\begin{axis}[
+			xmin = 0, 
+			xmax=3.2, 
+			ymin=0, 
+			ymax=9.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 3},
+			ytick={0, 1, ..., 9},
+			clip=true,
+			]
+			\addplot[mark=x, mark size=4pt, mark repeat=100, red, -, thick] expression[domain=0:3, samples=301]{x^2};
+		\end{axis}
+	\end{tikzpicture}
+	\end{minipage}
+}{}
+
+\prop{}{
+Deux grandeurs sont proportionnelles si, et seulement si, 
+leur représentation dans un repère orthogonal est une droite passant par l'origine.
+}{}
+
+\ex{}{
+~\\
+\begin{minipage}{0.48\textwidth}
+	\begin{tikzpicture}[domain=0:3.33, x=1cm, y =1cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (4,4);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (4.3,0) node[right] {temps (h)};
+	    \draw[->] (0,0) -- (0,4.3) node[above] {distance (km)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,3,4}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,5,...,40}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,1.2*\x);
+	  % \x r means to convert '\x' from degrees to _r_adians:
+	\end{tikzpicture} \newline
+	A vitesse constante, le nombre de kilomètres parcourus par un cycliste est proportionnel au temps.
+\end{minipage}
+\hfill
+\vrule
+\hfill
+\begin{minipage}{0.48\textwidth}
+	\begin{tikzpicture}[domain=0:2, x=1cm, y =0.5cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.25cm, gray!30] (0,0) grid (4,8);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (4.3,0) node[right] {temps (h)};
+	    \draw[->] (0,0) -- (0,8.3) node[above] {bactéries};
+	
+	    % x ticks
+	    \foreach \x in {1,2,3,4}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {2,4,8}
+	        \draw (0.1,\y) -- (-0.1,\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,2*2^\x);
+	  % \x r means to convert '\x' from degrees to _r_adians:
+	\end{tikzpicture} \newline
+	La croissance d'une colonie de bactéries n'est pas proportionnelle au temps.
+\end{minipage}
+
+}{}
+
+\end{document}

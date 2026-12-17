@@ -1,0 +1,1988 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°2a : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{3}{ 
+          À l'épicerie, Élodie utilise le graphique ci-dessous pour indiquer le prix de ses oranges en fonction du poids d'oranges.
+
+\begin{tikzpicture}[baseline]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1.5) rectangle (13,11.8);	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,10);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,10);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,10);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,10);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,10);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,10);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,10);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,10);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,10);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,10);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,10);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,10);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,10);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,10);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,10);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,10);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,10);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,10);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,10);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,10);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,10);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,10);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,10);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,10);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,10);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,10);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,10);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,10);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,10);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,10);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,10);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,10);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,10);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,10);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,10);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,10);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,10);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,10);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,10);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,10);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,10);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,10);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,10);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,10);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,10);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,10);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,10);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,10);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,10);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,10);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,10);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,10);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,10);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,10);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,10);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,10);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,10);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,10);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,10);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,10);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,10);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,10);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,10);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,10);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,10);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,10);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,10);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,10.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,10);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,10);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,10);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,10);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,10);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,10);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,10);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,10);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,10);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,10);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,10);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,10);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,10);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,10);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,10);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,10);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,10);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,10);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,10);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,10);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,10);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,10);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,10);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,10);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,10);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,10);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,10);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,10);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,10);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,10);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,10);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,10);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,10);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,10);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,10);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,10);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,10);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,10);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,10);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,10);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,10);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,10);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,10);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,10);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,10);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,10);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,10);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,10);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,10);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,10);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,10);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,10);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,10);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,10);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,10);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,10);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,10);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,10);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,10);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,10);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,10);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,10);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,10);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,10);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,10);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,10);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,10);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,10.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color={black},line width = 1.5] (0,0)--(0.2,0.16)--(0.4,0.32)--(0.6,0.48)--(0.8,0.64)--(1,0.8)--(1.2,0.96)--(1.4,1.12)--(1.6,1.28)--(1.8,1.44)--(2,1.6)--(2.2,1.76)--(2.4,1.92)--(2.6,2.08)--(2.8,2.24)--(3,2.4)--(3.2,2.56)--(3.4,2.72)--(3.6,2.88)--(3.8,3.04)--(4,3.2)--(4.2,3.36)--(4.4,3.52)--(4.6,3.68)--(4.8,3.84)--(5,4)--(5.2,4.16)--(5.4,4.32)--(5.6,4.48)--(5.8,4.64)--(6,4.8)--(6.2,4.96)--(6.4,5.12)--(6.6,5.28)--(6.8,5.44)--(7,5.6)--(7.2,5.76)--(7.4,5.92)--(7.6,6.08)--(7.8,6.24)--(8,6.4)--(8.2,6.56)--(8.4,6.72)--(8.6,6.88)--(8.8,7.04)--(9,7.2)--(9.2,7.36)--(9.4,7.52)--(9.6,7.68)--(9.8,7.84)--(10,8)--(10.2,8.16)--(10.4,8.32)--(10.6,8.48)--(10.8,8.64)--(11,8.8);
+\end{tikzpicture}\\
+          \textbf {a)}  Justifier que c'est une situation de proportionnalité à l'aide du graphique.
+
+           \textbf {b)}  Quel est le prix de $10$ kg d'  oranges ?
+
+            \textbf {c)}  Quel est le prix de $6$ kg d'  oranges ?
+}{exe:graph_a}{
+
+         \textbf {a)}  Ce graphique est une droite qui passe par l'origine.
+
+          {\color[HTML]{F15929}C'est donc bien le graphique d'une situation de proportionnalité.}
+
+          \textbf {b)}  Par lecture graphique, en utilisant les pointillés rouges du graphe ci-dessous, {\color[HTML]{F15929}10 kg d'  oranges coûtent 8\,\euro{}.}
+
+          \begin{tikzpicture}[baseline]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (13,13);	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,10);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,10);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,10);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,10);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,10);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,10);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,10);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,10);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,10);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,10);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,10);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,10);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,10);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,10);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,10);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,10);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,10);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,10);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,10);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,10);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,10);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,10);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,10);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,10);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,10);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,10);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,10);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,10);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,10);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,10);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,10);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,10);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,10);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,10);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,10);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,10);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,10);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,10);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,10);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,10);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,10);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,10);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,10);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,10);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,10);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,10);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,10);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,10);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,10);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,10);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,10);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,10);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,10);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,10);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,10);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,10);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,10);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,10);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,10);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,10);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,10);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,10);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,10);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,10);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,10);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,10);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,10);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,10.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,10);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,10);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,10);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,10);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,10);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,10);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,10);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,10);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,10);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,10);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,10);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,10);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,10);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,10);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,10);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,10);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,10);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,10);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,10);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,10);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,10);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,10);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,10);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,10);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,10);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,10);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,10);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,10);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,10);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,10);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,10);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,10);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,10);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,10);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,10);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,10);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,10);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,10);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,10);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,10);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,10);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,10);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,10);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,10);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,10);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,10);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,10);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,10);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,10);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,10);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,10);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,10);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,10);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,10);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,10);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,10);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,10);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,10);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,10);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,10);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,10);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,10);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,10);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,10);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,10);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,10);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,10);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,10.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color={black},line width = 1.5] (0,0)--(0.2,0.16)--(0.4,0.32)--(0.6,0.48)--(0.8,0.64)--(1,0.8)--(1.2,0.96)--(1.4,1.12)--(1.6,1.28)--(1.8,1.44)--(2,1.6)--(2.2,1.76)--(2.4,1.92)--(2.6,2.08)--(2.8,2.24)--(3,2.4)--(3.2,2.56)--(3.4,2.72)--(3.6,2.88)--(3.8,3.04)--(4,3.2)--(4.2,3.36)--(4.4,3.52)--(4.6,3.68)--(4.8,3.84)--(5,4)--(5.2,4.16)--(5.4,4.32)--(5.6,4.48)--(5.8,4.64)--(6,4.8)--(6.2,4.96)--(6.4,5.12)--(6.6,5.28)--(6.8,5.44)--(7,5.6)--(7.2,5.76)--(7.4,5.92)--(7.6,6.08)--(7.8,6.24)--(8,6.4)--(8.2,6.56)--(8.4,6.72)--(8.6,6.88)--(8.8,7.04)--(9,7.2)--(9.2,7.36)--(9.4,7.52)--(9.6,7.68)--(9.8,7.84)--(10,8)--(10.2,8.16)--(10.4,8.32)--(10.6,8.48)--(10.8,8.64)--(11,8.8);
+	\draw[color ={red},line width = 2, dashed ,-{Stealth[width=4mm]}] (10,0)--(10,8);
+	\draw[color ={red},line width = 2, dashed ,-{Stealth[width=4mm]}] (10,8)--(0,8);
+	\draw[color ={rgb,255:red,33;green,109;blue,154},line width = 2, dashed ,-{Stealth[width=4mm]}] (6,0)--(6,4.8);
+	\draw[color ={rgb,255:red,33;green,109;blue,154},line width = 2, dashed ,-{Stealth[width=4mm]}] (6,4.8)--(0,4.8);
+\end{tikzpicture}\\
+        \textbf {c)}  Pour $6$ kg d'  oranges, la lecture graphique est moins facile, nous allons détailler deux méthodes.\medskip
+
+         \textbf{Première méthode par lecture graphique :}
+
+          Il faut prendre en compte que chaque petit carreau représente $0,20$\,\euro{}~et utiliser les pointillés bleus.\medskip
+
+           \textbf{Seconde méthode en calculant une quatrième proportionnelle :}
+
+         $10$ kg d'  oranges coûtent $8$\,\euro{}
+        donc $6$ kg d'  oranges coûtent : 
+
+ $(8$\,\euro{}~$\div 10$ oranges $)\times (6$ oranges)  $= 4,80$\,\euro{}\medskip
+
+        {\color[HTML]{F15929}Quelle que soit la méthode utilisée, 6 kg d'  oranges coûtent 4,80\,\euro{}.}
+        
+}
+
+% @see : https://coopmaths.fr/alea?uuid=a6b5b&id=4P10-2&n=3&d=10&s=4&alea=lGoV&cd=1&cols=1
+\exe{3}{
+
+Déterminer la quatrième proportionnelle dans les tableaux suivants.
+
+\begin{enumerate}[itemsep=1em]
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$2$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$3,8$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$7,3$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+\end{tikzpicture}\\
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$-2$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$4$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$5$};
+\end{tikzpicture}\\
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$-2$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$-5$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$7$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+\end{tikzpicture}\\
+\end{enumerate}
+}{exe:4prop_a}{
+
+\begin{enumerate}[itemsep=1em]
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{7,3}{?}=\dfrac{2}{3,8}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$2\times ? = 3,8\times 7,3$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par 2}.
+
+$\dfrac{2\times ?}{2}= \dfrac{3,8\times 7,3}{2}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{13,87}}$
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{?}{5}=\dfrac{-2}{4}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$4\times ? = -2\times 5$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par 4}.
+
+$\dfrac{4\times ?}{4}= \dfrac{-2\times 5}{4}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{-2,5}}$
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{7}{?}=\dfrac{-2}{-5}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$-2\times ? = -5\times 7$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par -2}.
+
+$\dfrac{-2\times ?}{-2}= \dfrac{-5\times 7}{-2}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{17,5}}$
+\end{enumerate}
+}
+
+\exe{4}{
+
+\begin{enumerate}
+	\item Calculer  $18\,\%$ de $81$. 
+	\item Calculer  $65\,\%$ de $40$. 
+	\item Calculer  $57\,\%$ de $39$. 
+	\item Calculer  $59\,\%$ de $64$. 
+\end{enumerate}
+}{exe:pourcent_a}{
+
+\begin{enumerate}
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $18\,\%$  de $81$ est égal à $0,18\times 81=14,58$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $65\,\%$  de $40$ est égal à $0,65\times 40=26$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $57\,\%$  de $39$ est égal à $0,57\times 39=22,23$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $59\,\%$  de $64$ est égal à $0,59\times 64=37,76$.
+\end{enumerate}
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+
+\newpage
+
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°2b : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+% @see : https://coopmaths.fr/alea?uuid=c668a&id=4P10-1&n=1&d=10&alea=TAX1&cd=1&cols=1
+\exe{3}{ 
+          À l'épicerie, Tania utilise le graphique ci-dessous pour indiquer le prix de ses oranges en fonction du poids d'oranges.
+
+          \begin{tikzpicture}[baseline]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1.5) rectangle (13,16.2);	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,15);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (0,11)--(11,11);
+	\draw[color ={black},opacity = 0.5] (0,12)--(11,12);
+	\draw[color ={black},opacity = 0.5] (0,13)--(11,13);
+	\draw[color ={black},opacity = 0.5] (0,14)--(11,14);
+	\draw[color ={black},opacity = 0.5] (0,15)--(11,15);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,15);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,15);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,15);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,15);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,15);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,15);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,15);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,15);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,15);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,15);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,10.2)--(11,10.2);
+	\draw[color ={gray},opacity = 0.3] (0,10.4)--(11,10.4);
+	\draw[color ={gray},opacity = 0.3] (0,10.6)--(11,10.6);
+	\draw[color ={gray},opacity = 0.3] (0,10.8)--(11,10.8);
+	\draw[color ={gray},opacity = 0.3] (0,11)--(11,11);
+	\draw[color ={gray},opacity = 0.3] (0,11.2)--(11,11.2);
+	\draw[color ={gray},opacity = 0.3] (0,11.4)--(11,11.4);
+	\draw[color ={gray},opacity = 0.3] (0,11.6)--(11,11.6);
+	\draw[color ={gray},opacity = 0.3] (0,11.8)--(11,11.8);
+	\draw[color ={gray},opacity = 0.3] (0,12)--(11,12);
+	\draw[color ={gray},opacity = 0.3] (0,12.2)--(11,12.2);
+	\draw[color ={gray},opacity = 0.3] (0,12.4)--(11,12.4);
+	\draw[color ={gray},opacity = 0.3] (0,12.6)--(11,12.6);
+	\draw[color ={gray},opacity = 0.3] (0,12.8)--(11,12.8);
+	\draw[color ={gray},opacity = 0.3] (0,13)--(11,13);
+	\draw[color ={gray},opacity = 0.3] (0,13.2)--(11,13.2);
+	\draw[color ={gray},opacity = 0.3] (0,13.4)--(11,13.4);
+	\draw[color ={gray},opacity = 0.3] (0,13.6)--(11,13.6);
+	\draw[color ={gray},opacity = 0.3] (0,13.8)--(11,13.8);
+	\draw[color ={gray},opacity = 0.3] (0,14)--(11,14);
+	\draw[color ={gray},opacity = 0.3] (0,14.2)--(11,14.2);
+	\draw[color ={gray},opacity = 0.3] (0,14.4)--(11,14.4);
+	\draw[color ={gray},opacity = 0.3] (0,14.6)--(11,14.6);
+	\draw[color ={gray},opacity = 0.3] (0,14.8)--(11,14.8);
+	\draw[color ={gray},opacity = 0.3] (0,15)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,15);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,15);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,15);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,15);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,15);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,15);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,15);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,15);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,15);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,15);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,15);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,15);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,15);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,15);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,15);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,15);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,15);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,15);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,15);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,15);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,15);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,15);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,15);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,15);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,15);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,15);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,15);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,15);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,15);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,15);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,15);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,15);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,15);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,15);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,15);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,15);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,15);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,15);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,15);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,15);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,15);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,15);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,15);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,15);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,15);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,15);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,15);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,15);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,15);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,15);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,15);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,15);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,15);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,15);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,15);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,15);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[color ={black},line width = 1.2] (-0.13,10)--(0.13,10);
+	\draw[color ={black},line width = 1.2] (-0.13,11)--(0.13,11);
+	\draw[color ={black},line width = 1.2] (-0.13,12)--(0.13,12);
+	\draw[color ={black},line width = 1.2] (-0.13,13)--(0.13,13);
+	\draw[color ={black},line width = 1.2] (-0.13,14)--(0.13,14);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (-0.5,10.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,11.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$11$};
+	\draw[opacity=0.8] (-0.5,12.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$12$};
+	\draw[opacity=0.8] (-0.5,13.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$13$};
+	\draw[opacity=0.8] (-0.5,14.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$14$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,15.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,15);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (0,11)--(11,11);
+	\draw[color ={black},opacity = 0.5] (0,12)--(11,12);
+	\draw[color ={black},opacity = 0.5] (0,13)--(11,13);
+	\draw[color ={black},opacity = 0.5] (0,14)--(11,14);
+	\draw[color ={black},opacity = 0.5] (0,15)--(11,15);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,15);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,15);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,15);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,15);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,15);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,15);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,15);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,15);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,15);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,15);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,10.2)--(11,10.2);
+	\draw[color ={gray},opacity = 0.3] (0,10.4)--(11,10.4);
+	\draw[color ={gray},opacity = 0.3] (0,10.6)--(11,10.6);
+	\draw[color ={gray},opacity = 0.3] (0,10.8)--(11,10.8);
+	\draw[color ={gray},opacity = 0.3] (0,11)--(11,11);
+	\draw[color ={gray},opacity = 0.3] (0,11.2)--(11,11.2);
+	\draw[color ={gray},opacity = 0.3] (0,11.4)--(11,11.4);
+	\draw[color ={gray},opacity = 0.3] (0,11.6)--(11,11.6);
+	\draw[color ={gray},opacity = 0.3] (0,11.8)--(11,11.8);
+	\draw[color ={gray},opacity = 0.3] (0,12)--(11,12);
+	\draw[color ={gray},opacity = 0.3] (0,12.2)--(11,12.2);
+	\draw[color ={gray},opacity = 0.3] (0,12.4)--(11,12.4);
+	\draw[color ={gray},opacity = 0.3] (0,12.6)--(11,12.6);
+	\draw[color ={gray},opacity = 0.3] (0,12.8)--(11,12.8);
+	\draw[color ={gray},opacity = 0.3] (0,13)--(11,13);
+	\draw[color ={gray},opacity = 0.3] (0,13.2)--(11,13.2);
+	\draw[color ={gray},opacity = 0.3] (0,13.4)--(11,13.4);
+	\draw[color ={gray},opacity = 0.3] (0,13.6)--(11,13.6);
+	\draw[color ={gray},opacity = 0.3] (0,13.8)--(11,13.8);
+	\draw[color ={gray},opacity = 0.3] (0,14)--(11,14);
+	\draw[color ={gray},opacity = 0.3] (0,14.2)--(11,14.2);
+	\draw[color ={gray},opacity = 0.3] (0,14.4)--(11,14.4);
+	\draw[color ={gray},opacity = 0.3] (0,14.6)--(11,14.6);
+	\draw[color ={gray},opacity = 0.3] (0,14.8)--(11,14.8);
+	\draw[color ={gray},opacity = 0.3] (0,15)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,15);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,15);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,15);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,15);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,15);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,15);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,15);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,15);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,15);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,15);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,15);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,15);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,15);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,15);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,15);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,15);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,15);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,15);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,15);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,15);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,15);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,15);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,15);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,15);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,15);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,15);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,15);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,15);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,15);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,15);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,15);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,15);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,15);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,15);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,15);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,15);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,15);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,15);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,15);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,15);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,15);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,15);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,15);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,15);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,15);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,15);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,15);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,15);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,15);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,15);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,15);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,15);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,15);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,15);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,15);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,15);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[color ={black},line width = 1.2] (-0.13,10)--(0.13,10);
+	\draw[color ={black},line width = 1.2] (-0.13,11)--(0.13,11);
+	\draw[color ={black},line width = 1.2] (-0.13,12)--(0.13,12);
+	\draw[color ={black},line width = 1.2] (-0.13,13)--(0.13,13);
+	\draw[color ={black},line width = 1.2] (-0.13,14)--(0.13,14);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (-0.5,10.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,11.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$11$};
+	\draw[opacity=0.8] (-0.5,12.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$12$};
+	\draw[opacity=0.8] (-0.5,13.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$13$};
+	\draw[opacity=0.8] (-0.5,14.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$14$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,15.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color={black},line width = 1.5] (0,0)--(0.2,0.24)--(0.4,0.48)--(0.6,0.72)--(0.8,0.96)--(1,1.2)--(1.2,1.44)--(1.4,1.68)--(1.6,1.92)--(1.8,2.16)--(2,2.4)--(2.2,2.64)--(2.4,2.88)--(2.6,3.12)--(2.8,3.36)--(3,3.6)--(3.2,3.84)--(3.4,4.08)--(3.6,4.32)--(3.8,4.56)--(4,4.8)--(4.2,5.04)--(4.4,5.28)--(4.6,5.52)--(4.8,5.76)--(5,6)--(5.2,6.24)--(5.4,6.48)--(5.6,6.72)--(5.8,6.96)--(6,7.2)--(6.2,7.44)--(6.4,7.68)--(6.6,7.92)--(6.8,8.16)--(7,8.4)--(7.2,8.64)--(7.4,8.88)--(7.6,9.12)--(7.8,9.36)--(8,9.6)--(8.2,9.84)--(8.4,10.08)--(8.6,10.32)--(8.8,10.56)--(9,10.8)--(9.2,11.04)--(9.4,11.28)--(9.6,11.52)--(9.8,11.76)--(10,12)--(10.2,12.24)--(10.4,12.48)--(10.6,12.72)--(10.8,12.96)--(11,13.2);
+\end{tikzpicture}\\
+          \textbf {a)}  Justifier que c'est une situation de proportionnalité à l'aide du graphique.
+
+           \textbf {b)}  Quel est le prix de $10$ kg d'  oranges ?
+
+            \textbf {c)}  Quel est le prix de $7$ kg d'  oranges ?
+}{exe:graph_b}{
+ 
+         \textbf {a)}  Ce graphique est une droite qui passe par l'origine.
+
+          {\color[HTML]{F15929}C'est donc bien le graphique d'une situation de proportionnalité.}
+
+          \textbf {b)}  Par lecture graphique, en utilisant les pointillés rouges du graphe ci-dessous, {\color[HTML]{F15929}10 kg d'  oranges coûtent 12\,\euro{}.}
+
+          \begin{tikzpicture}[baseline]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (13,17);	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,15);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (0,11)--(11,11);
+	\draw[color ={black},opacity = 0.5] (0,12)--(11,12);
+	\draw[color ={black},opacity = 0.5] (0,13)--(11,13);
+	\draw[color ={black},opacity = 0.5] (0,14)--(11,14);
+	\draw[color ={black},opacity = 0.5] (0,15)--(11,15);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,15);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,15);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,15);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,15);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,15);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,15);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,15);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,15);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,15);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,15);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,10.2)--(11,10.2);
+	\draw[color ={gray},opacity = 0.3] (0,10.4)--(11,10.4);
+	\draw[color ={gray},opacity = 0.3] (0,10.6)--(11,10.6);
+	\draw[color ={gray},opacity = 0.3] (0,10.8)--(11,10.8);
+	\draw[color ={gray},opacity = 0.3] (0,11)--(11,11);
+	\draw[color ={gray},opacity = 0.3] (0,11.2)--(11,11.2);
+	\draw[color ={gray},opacity = 0.3] (0,11.4)--(11,11.4);
+	\draw[color ={gray},opacity = 0.3] (0,11.6)--(11,11.6);
+	\draw[color ={gray},opacity = 0.3] (0,11.8)--(11,11.8);
+	\draw[color ={gray},opacity = 0.3] (0,12)--(11,12);
+	\draw[color ={gray},opacity = 0.3] (0,12.2)--(11,12.2);
+	\draw[color ={gray},opacity = 0.3] (0,12.4)--(11,12.4);
+	\draw[color ={gray},opacity = 0.3] (0,12.6)--(11,12.6);
+	\draw[color ={gray},opacity = 0.3] (0,12.8)--(11,12.8);
+	\draw[color ={gray},opacity = 0.3] (0,13)--(11,13);
+	\draw[color ={gray},opacity = 0.3] (0,13.2)--(11,13.2);
+	\draw[color ={gray},opacity = 0.3] (0,13.4)--(11,13.4);
+	\draw[color ={gray},opacity = 0.3] (0,13.6)--(11,13.6);
+	\draw[color ={gray},opacity = 0.3] (0,13.8)--(11,13.8);
+	\draw[color ={gray},opacity = 0.3] (0,14)--(11,14);
+	\draw[color ={gray},opacity = 0.3] (0,14.2)--(11,14.2);
+	\draw[color ={gray},opacity = 0.3] (0,14.4)--(11,14.4);
+	\draw[color ={gray},opacity = 0.3] (0,14.6)--(11,14.6);
+	\draw[color ={gray},opacity = 0.3] (0,14.8)--(11,14.8);
+	\draw[color ={gray},opacity = 0.3] (0,15)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,15);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,15);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,15);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,15);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,15);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,15);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,15);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,15);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,15);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,15);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,15);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,15);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,15);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,15);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,15);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,15);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,15);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,15);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,15);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,15);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,15);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,15);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,15);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,15);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,15);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,15);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,15);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,15);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,15);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,15);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,15);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,15);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,15);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,15);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,15);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,15);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,15);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,15);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,15);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,15);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,15);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,15);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,15);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,15);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,15);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,15);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,15);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,15);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,15);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,15);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,15);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,15);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,15);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,15);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,15);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,15);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[color ={black},line width = 1.2] (-0.13,10)--(0.13,10);
+	\draw[color ={black},line width = 1.2] (-0.13,11)--(0.13,11);
+	\draw[color ={black},line width = 1.2] (-0.13,12)--(0.13,12);
+	\draw[color ={black},line width = 1.2] (-0.13,13)--(0.13,13);
+	\draw[color ={black},line width = 1.2] (-0.13,14)--(0.13,14);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (-0.5,10.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,11.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$11$};
+	\draw[opacity=0.8] (-0.5,12.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$12$};
+	\draw[opacity=0.8] (-0.5,13.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$13$};
+	\draw[opacity=0.8] (-0.5,14.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$14$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,15.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(11,0);
+	\draw[color ={black},line width = 1.2,-{Stealth[width=4mm]}] (0,0)--(0,15);
+	\draw[color ={black},opacity = 0.5] (0,1)--(11,1);
+	\draw[color ={black},opacity = 0.5] (0,2)--(11,2);
+	\draw[color ={black},opacity = 0.5] (0,3)--(11,3);
+	\draw[color ={black},opacity = 0.5] (0,4)--(11,4);
+	\draw[color ={black},opacity = 0.5] (0,5)--(11,5);
+	\draw[color ={black},opacity = 0.5] (0,6)--(11,6);
+	\draw[color ={black},opacity = 0.5] (0,7)--(11,7);
+	\draw[color ={black},opacity = 0.5] (0,8)--(11,8);
+	\draw[color ={black},opacity = 0.5] (0,9)--(11,9);
+	\draw[color ={black},opacity = 0.5] (0,10)--(11,10);
+	\draw[color ={black},opacity = 0.5] (0,11)--(11,11);
+	\draw[color ={black},opacity = 0.5] (0,12)--(11,12);
+	\draw[color ={black},opacity = 0.5] (0,13)--(11,13);
+	\draw[color ={black},opacity = 0.5] (0,14)--(11,14);
+	\draw[color ={black},opacity = 0.5] (0,15)--(11,15);
+	\draw[color ={black},opacity = 0.5] (1,0)--(1,15);
+	\draw[color ={black},opacity = 0.5] (2,0)--(2,15);
+	\draw[color ={black},opacity = 0.5] (3,0)--(3,15);
+	\draw[color ={black},opacity = 0.5] (4,0)--(4,15);
+	\draw[color ={black},opacity = 0.5] (5,0)--(5,15);
+	\draw[color ={black},opacity = 0.5] (6,0)--(6,15);
+	\draw[color ={black},opacity = 0.5] (7,0)--(7,15);
+	\draw[color ={black},opacity = 0.5] (8,0)--(8,15);
+	\draw[color ={black},opacity = 0.5] (9,0)--(9,15);
+	\draw[color ={black},opacity = 0.5] (10,0)--(10,15);
+	\draw[color ={black},opacity = 0.5] (11,0)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(11,0);
+	\draw[color ={gray},opacity = 0.3] (0,0.2)--(11,0.2);
+	\draw[color ={gray},opacity = 0.3] (0,0.4)--(11,0.4);
+	\draw[color ={gray},opacity = 0.3] (0,0.6)--(11,0.6);
+	\draw[color ={gray},opacity = 0.3] (0,0.8)--(11,0.8);
+	\draw[color ={gray},opacity = 0.3] (0,1)--(11,1);
+	\draw[color ={gray},opacity = 0.3] (0,1.2)--(11,1.2);
+	\draw[color ={gray},opacity = 0.3] (0,1.4)--(11,1.4);
+	\draw[color ={gray},opacity = 0.3] (0,1.6)--(11,1.6);
+	\draw[color ={gray},opacity = 0.3] (0,1.8)--(11,1.8);
+	\draw[color ={gray},opacity = 0.3] (0,2)--(11,2);
+	\draw[color ={gray},opacity = 0.3] (0,2.2)--(11,2.2);
+	\draw[color ={gray},opacity = 0.3] (0,2.4)--(11,2.4);
+	\draw[color ={gray},opacity = 0.3] (0,2.6)--(11,2.6);
+	\draw[color ={gray},opacity = 0.3] (0,2.8)--(11,2.8);
+	\draw[color ={gray},opacity = 0.3] (0,3)--(11,3);
+	\draw[color ={gray},opacity = 0.3] (0,3.2)--(11,3.2);
+	\draw[color ={gray},opacity = 0.3] (0,3.4)--(11,3.4);
+	\draw[color ={gray},opacity = 0.3] (0,3.6)--(11,3.6);
+	\draw[color ={gray},opacity = 0.3] (0,3.8)--(11,3.8);
+	\draw[color ={gray},opacity = 0.3] (0,4)--(11,4);
+	\draw[color ={gray},opacity = 0.3] (0,4.2)--(11,4.2);
+	\draw[color ={gray},opacity = 0.3] (0,4.4)--(11,4.4);
+	\draw[color ={gray},opacity = 0.3] (0,4.6)--(11,4.6);
+	\draw[color ={gray},opacity = 0.3] (0,4.8)--(11,4.8);
+	\draw[color ={gray},opacity = 0.3] (0,5)--(11,5);
+	\draw[color ={gray},opacity = 0.3] (0,5.2)--(11,5.2);
+	\draw[color ={gray},opacity = 0.3] (0,5.4)--(11,5.4);
+	\draw[color ={gray},opacity = 0.3] (0,5.6)--(11,5.6);
+	\draw[color ={gray},opacity = 0.3] (0,5.8)--(11,5.8);
+	\draw[color ={gray},opacity = 0.3] (0,6)--(11,6);
+	\draw[color ={gray},opacity = 0.3] (0,6.2)--(11,6.2);
+	\draw[color ={gray},opacity = 0.3] (0,6.4)--(11,6.4);
+	\draw[color ={gray},opacity = 0.3] (0,6.6)--(11,6.6);
+	\draw[color ={gray},opacity = 0.3] (0,6.8)--(11,6.8);
+	\draw[color ={gray},opacity = 0.3] (0,7)--(11,7);
+	\draw[color ={gray},opacity = 0.3] (0,7.2)--(11,7.2);
+	\draw[color ={gray},opacity = 0.3] (0,7.4)--(11,7.4);
+	\draw[color ={gray},opacity = 0.3] (0,7.6)--(11,7.6);
+	\draw[color ={gray},opacity = 0.3] (0,7.8)--(11,7.8);
+	\draw[color ={gray},opacity = 0.3] (0,8)--(11,8);
+	\draw[color ={gray},opacity = 0.3] (0,8.2)--(11,8.2);
+	\draw[color ={gray},opacity = 0.3] (0,8.4)--(11,8.4);
+	\draw[color ={gray},opacity = 0.3] (0,8.6)--(11,8.6);
+	\draw[color ={gray},opacity = 0.3] (0,8.8)--(11,8.8);
+	\draw[color ={gray},opacity = 0.3] (0,9)--(11,9);
+	\draw[color ={gray},opacity = 0.3] (0,9.2)--(11,9.2);
+	\draw[color ={gray},opacity = 0.3] (0,9.4)--(11,9.4);
+	\draw[color ={gray},opacity = 0.3] (0,9.6)--(11,9.6);
+	\draw[color ={gray},opacity = 0.3] (0,9.8)--(11,9.8);
+	\draw[color ={gray},opacity = 0.3] (0,10)--(11,10);
+	\draw[color ={gray},opacity = 0.3] (0,10.2)--(11,10.2);
+	\draw[color ={gray},opacity = 0.3] (0,10.4)--(11,10.4);
+	\draw[color ={gray},opacity = 0.3] (0,10.6)--(11,10.6);
+	\draw[color ={gray},opacity = 0.3] (0,10.8)--(11,10.8);
+	\draw[color ={gray},opacity = 0.3] (0,11)--(11,11);
+	\draw[color ={gray},opacity = 0.3] (0,11.2)--(11,11.2);
+	\draw[color ={gray},opacity = 0.3] (0,11.4)--(11,11.4);
+	\draw[color ={gray},opacity = 0.3] (0,11.6)--(11,11.6);
+	\draw[color ={gray},opacity = 0.3] (0,11.8)--(11,11.8);
+	\draw[color ={gray},opacity = 0.3] (0,12)--(11,12);
+	\draw[color ={gray},opacity = 0.3] (0,12.2)--(11,12.2);
+	\draw[color ={gray},opacity = 0.3] (0,12.4)--(11,12.4);
+	\draw[color ={gray},opacity = 0.3] (0,12.6)--(11,12.6);
+	\draw[color ={gray},opacity = 0.3] (0,12.8)--(11,12.8);
+	\draw[color ={gray},opacity = 0.3] (0,13)--(11,13);
+	\draw[color ={gray},opacity = 0.3] (0,13.2)--(11,13.2);
+	\draw[color ={gray},opacity = 0.3] (0,13.4)--(11,13.4);
+	\draw[color ={gray},opacity = 0.3] (0,13.6)--(11,13.6);
+	\draw[color ={gray},opacity = 0.3] (0,13.8)--(11,13.8);
+	\draw[color ={gray},opacity = 0.3] (0,14)--(11,14);
+	\draw[color ={gray},opacity = 0.3] (0,14.2)--(11,14.2);
+	\draw[color ={gray},opacity = 0.3] (0,14.4)--(11,14.4);
+	\draw[color ={gray},opacity = 0.3] (0,14.6)--(11,14.6);
+	\draw[color ={gray},opacity = 0.3] (0,14.8)--(11,14.8);
+	\draw[color ={gray},opacity = 0.3] (0,15)--(11,15);
+	\draw[color ={gray},opacity = 0.3] (0,0)--(0,15);
+	\draw[color ={gray},opacity = 0.3] (0.2,0)--(0.2,15);
+	\draw[color ={gray},opacity = 0.3] (0.4,0)--(0.4,15);
+	\draw[color ={gray},opacity = 0.3] (0.6,0)--(0.6,15);
+	\draw[color ={gray},opacity = 0.3] (0.8,0)--(0.8,15);
+	\draw[color ={gray},opacity = 0.3] (1,0)--(1,15);
+	\draw[color ={gray},opacity = 0.3] (1.2,0)--(1.2,15);
+	\draw[color ={gray},opacity = 0.3] (1.4,0)--(1.4,15);
+	\draw[color ={gray},opacity = 0.3] (1.6,0)--(1.6,15);
+	\draw[color ={gray},opacity = 0.3] (1.8,0)--(1.8,15);
+	\draw[color ={gray},opacity = 0.3] (2,0)--(2,15);
+	\draw[color ={gray},opacity = 0.3] (2.2,0)--(2.2,15);
+	\draw[color ={gray},opacity = 0.3] (2.4,0)--(2.4,15);
+	\draw[color ={gray},opacity = 0.3] (2.6,0)--(2.6,15);
+	\draw[color ={gray},opacity = 0.3] (2.8,0)--(2.8,15);
+	\draw[color ={gray},opacity = 0.3] (3,0)--(3,15);
+	\draw[color ={gray},opacity = 0.3] (3.2,0)--(3.2,15);
+	\draw[color ={gray},opacity = 0.3] (3.4,0)--(3.4,15);
+	\draw[color ={gray},opacity = 0.3] (3.6,0)--(3.6,15);
+	\draw[color ={gray},opacity = 0.3] (3.8,0)--(3.8,15);
+	\draw[color ={gray},opacity = 0.3] (4,0)--(4,15);
+	\draw[color ={gray},opacity = 0.3] (4.2,0)--(4.2,15);
+	\draw[color ={gray},opacity = 0.3] (4.4,0)--(4.4,15);
+	\draw[color ={gray},opacity = 0.3] (4.6,0)--(4.6,15);
+	\draw[color ={gray},opacity = 0.3] (4.8,0)--(4.8,15);
+	\draw[color ={gray},opacity = 0.3] (5,0)--(5,15);
+	\draw[color ={gray},opacity = 0.3] (5.2,0)--(5.2,15);
+	\draw[color ={gray},opacity = 0.3] (5.4,0)--(5.4,15);
+	\draw[color ={gray},opacity = 0.3] (5.6,0)--(5.6,15);
+	\draw[color ={gray},opacity = 0.3] (5.8,0)--(5.8,15);
+	\draw[color ={gray},opacity = 0.3] (6,0)--(6,15);
+	\draw[color ={gray},opacity = 0.3] (6.2,0)--(6.2,15);
+	\draw[color ={gray},opacity = 0.3] (6.4,0)--(6.4,15);
+	\draw[color ={gray},opacity = 0.3] (6.6,0)--(6.6,15);
+	\draw[color ={gray},opacity = 0.3] (6.8,0)--(6.8,15);
+	\draw[color ={gray},opacity = 0.3] (7,0)--(7,15);
+	\draw[color ={gray},opacity = 0.3] (7.2,0)--(7.2,15);
+	\draw[color ={gray},opacity = 0.3] (7.4,0)--(7.4,15);
+	\draw[color ={gray},opacity = 0.3] (7.6,0)--(7.6,15);
+	\draw[color ={gray},opacity = 0.3] (7.8,0)--(7.8,15);
+	\draw[color ={gray},opacity = 0.3] (8,0)--(8,15);
+	\draw[color ={gray},opacity = 0.3] (8.2,0)--(8.2,15);
+	\draw[color ={gray},opacity = 0.3] (8.4,0)--(8.4,15);
+	\draw[color ={gray},opacity = 0.3] (8.6,0)--(8.6,15);
+	\draw[color ={gray},opacity = 0.3] (8.8,0)--(8.8,15);
+	\draw[color ={gray},opacity = 0.3] (9,0)--(9,15);
+	\draw[color ={gray},opacity = 0.3] (9.2,0)--(9.2,15);
+	\draw[color ={gray},opacity = 0.3] (9.4,0)--(9.4,15);
+	\draw[color ={gray},opacity = 0.3] (9.6,0)--(9.6,15);
+	\draw[color ={gray},opacity = 0.3] (9.8,0)--(9.8,15);
+	\draw[color ={gray},opacity = 0.3] (10,0)--(10,15);
+	\draw[color ={gray},opacity = 0.3] (10.2,0)--(10.2,15);
+	\draw[color ={gray},opacity = 0.3] (10.4,0)--(10.4,15);
+	\draw[color ={gray},opacity = 0.3] (10.6,0)--(10.6,15);
+	\draw[color ={gray},opacity = 0.3] (10.8,0)--(10.8,15);
+	\draw[color ={gray},opacity = 0.3] (11,0)--(11,15);
+	\draw[color ={black},line width = 1.2] (1,-0.13)--(1,0.13);
+	\draw[color ={black},line width = 1.2] (2,-0.13)--(2,0.13);
+	\draw[color ={black},line width = 1.2] (3,-0.13)--(3,0.13);
+	\draw[color ={black},line width = 1.2] (4,-0.13)--(4,0.13);
+	\draw[color ={black},line width = 1.2] (5,-0.13)--(5,0.13);
+	\draw[color ={black},line width = 1.2] (6,-0.13)--(6,0.13);
+	\draw[color ={black},line width = 1.2] (7,-0.13)--(7,0.13);
+	\draw[color ={black},line width = 1.2] (8,-0.13)--(8,0.13);
+	\draw[color ={black},line width = 1.2] (9,-0.13)--(9,0.13);
+	\draw[color ={black},line width = 1.2] (10,-0.13)--(10,0.13);
+	\draw[color ={black},line width = 1.2] (-0.13,1)--(0.13,1);
+	\draw[color ={black},line width = 1.2] (-0.13,2)--(0.13,2);
+	\draw[color ={black},line width = 1.2] (-0.13,3)--(0.13,3);
+	\draw[color ={black},line width = 1.2] (-0.13,4)--(0.13,4);
+	\draw[color ={black},line width = 1.2] (-0.13,5)--(0.13,5);
+	\draw[color ={black},line width = 1.2] (-0.13,6)--(0.13,6);
+	\draw[color ={black},line width = 1.2] (-0.13,7)--(0.13,7);
+	\draw[color ={black},line width = 1.2] (-0.13,8)--(0.13,8);
+	\draw[color ={black},line width = 1.2] (-0.13,9)--(0.13,9);
+	\draw[color ={black},line width = 1.2] (-0.13,10)--(0.13,10);
+	\draw[color ={black},line width = 1.2] (-0.13,11)--(0.13,11);
+	\draw[color ={black},line width = 1.2] (-0.13,12)--(0.13,12);
+	\draw[color ={black},line width = 1.2] (-0.13,13)--(0.13,13);
+	\draw[color ={black},line width = 1.2] (-0.13,14)--(0.13,14);
+	\draw[opacity=0.8] (1,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (2,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (3,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (4,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (5,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (6,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (7,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (8,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (9,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (10,-0.4) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,1.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$1$};
+	\draw[opacity=0.8] (-0.5,2.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$2$};
+	\draw[opacity=0.8] (-0.5,3.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$3$};
+	\draw[opacity=0.8] (-0.5,4.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$4$};
+	\draw[opacity=0.8] (-0.5,5.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$5$};
+	\draw[opacity=0.8] (-0.5,6.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$6$};
+	\draw[opacity=0.8] (-0.5,7.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$7$};
+	\draw[opacity=0.8] (-0.5,8.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$8$};
+	\draw[opacity=0.8] (-0.5,9.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$9$};
+	\draw[opacity=0.8] (-0.5,10.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$10$};
+	\draw[opacity=0.8] (-0.5,11.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$11$};
+	\draw[opacity=0.8] (-0.5,12.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$12$};
+	\draw[opacity=0.8] (-0.5,13.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$13$};
+	\draw[opacity=0.8] (-0.5,14.1) node[anchor = center, rotate=0] {\scriptsize \color{black}$14$};
+	\draw [color={black}] (10.7,-0.5) node[anchor = west,scale=1, rotate = 0] {poids en kg};
+	\draw [color={black}] (0.2,15.5) node[anchor = west,scale=1, rotate = 0] {prix en\,\euro{}};
+	\draw[color={black},line width = 1.5] (0,0)--(0.2,0.24)--(0.4,0.48)--(0.6,0.72)--(0.8,0.96)--(1,1.2)--(1.2,1.44)--(1.4,1.68)--(1.6,1.92)--(1.8,2.16)--(2,2.4)--(2.2,2.64)--(2.4,2.88)--(2.6,3.12)--(2.8,3.36)--(3,3.6)--(3.2,3.84)--(3.4,4.08)--(3.6,4.32)--(3.8,4.56)--(4,4.8)--(4.2,5.04)--(4.4,5.28)--(4.6,5.52)--(4.8,5.76)--(5,6)--(5.2,6.24)--(5.4,6.48)--(5.6,6.72)--(5.8,6.96)--(6,7.2)--(6.2,7.44)--(6.4,7.68)--(6.6,7.92)--(6.8,8.16)--(7,8.4)--(7.2,8.64)--(7.4,8.88)--(7.6,9.12)--(7.8,9.36)--(8,9.6)--(8.2,9.84)--(8.4,10.08)--(8.6,10.32)--(8.8,10.56)--(9,10.8)--(9.2,11.04)--(9.4,11.28)--(9.6,11.52)--(9.8,11.76)--(10,12)--(10.2,12.24)--(10.4,12.48)--(10.6,12.72)--(10.8,12.96)--(11,13.2);
+	\draw[color ={red},line width = 2, dashed ,-{Stealth[width=4mm]}] (10,0)--(10,12);
+	\draw[color ={red},line width = 2, dashed ,-{Stealth[width=4mm]}] (10,12)--(0,12);
+	\draw[color ={rgb,255:red,33;green,109;blue,154},line width = 2, dashed ,-{Stealth[width=4mm]}] (7,0)--(7,8.4);
+	\draw[color ={rgb,255:red,33;green,109;blue,154},line width = 2, dashed ,-{Stealth[width=4mm]}] (7,8.4)--(0,8.4);
+\end{tikzpicture}\\
+        \textbf {c)}  Pour $7$ kg d'  oranges, la lecture graphique est moins facile, nous allons détailler deux méthodes.\medskip
+
+         \textbf{Première méthode par lecture graphique :}
+
+          Il faut prendre en compte que chaque petit carreau représente $0,20$\,\euro{}~et utiliser les pointillés bleus.\medskip
+
+           \textbf{Seconde méthode en calculant une quatrième proportionnelle :}
+
+         $10$ kg d'  oranges coûtent $12$\,\euro{}
+        donc $7$ kg d'  oranges coûtent : 
+
+ $(12$\,\euro{}~$\div 10$ oranges $)\times (7$ oranges)  $= 8,40$\,\euro{}\medskip
+
+        {\color[HTML]{F15929}Quelle que soit la méthode utilisée, 7 kg d'  oranges coûtent 8,40\,\euro{}.}
+        
+}
+
+% @see : https://coopmaths.fr/alea?uuid=a6b5b&id=4P10-2&n=2&d=10&s=1&alea=BaUU&cd=1&cols=1
+\exe{3}{
+
+\begin{enumerate}[itemsep=1em]
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$9$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$5$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$3$};
+\end{tikzpicture}\\
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$1$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$8,1$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$3,8$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+\end{tikzpicture}\\
+	\item \begin{tikzpicture}[baseline,scale = 0.6]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1.5,-0.5) rectangle (10.5,4.5);	\draw[color={black}] (0,0)--(10,0)--(10,4)--(0,4)--cycle;
+	\draw[color ={black}] (0,2)--(10,2);
+	\draw[color ={black}] (5,0)--(5,4);
+	\draw[opacity=1] (7.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$6$};
+	\draw[opacity=1] (7.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$5$};
+	\draw[color ={black}] (10,0)--(10,4);
+	\draw[opacity=1] (2.5,2.8) node[anchor = center, rotate=0] {\normalsize \color{black}$?$};
+	\draw[opacity=1] (2.5,0.8) node[anchor = center, rotate=0] {\normalsize \color{black}$7$};
+\end{tikzpicture}\\
+\end{enumerate}
+}{exe:4prop_b}{
+
+\begin{enumerate}[itemsep=1em]
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{?}{3}=\dfrac{9}{5}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$5\times ? = 9\times 3$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par 5}.
+
+$\dfrac{5\times ?}{5}= \dfrac{9\times 3}{5}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{5,4}}$
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{3,8}{?}=\dfrac{1}{8,1}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$1\times ? = 8,1\times 3,8$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par 1}.
+
+$\dfrac{1\times ?}{1}= \dfrac{8,1\times 3,8}{1}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{30,78}}$
+	\item Le tableau ci-dessus est un tableau de proportionnalité, pour déterminer la quatrième proportionnelle, il suffit par exemple de résoudre l'équation suivante : 
+
+$\dfrac{?}{7}=\dfrac{6}{5}$
+
+{\bfseries \color[HTML]{216D9A}Les produits en croix sont égaux.}
+
+$5\times ? = 6\times 7$
+
+{\bfseries \color[HTML]{216D9A}On divise les deux membres par 5}.
+
+$\dfrac{5\times ?}{5}= \dfrac{6\times 7}{5}$
+
+{\bfseries \color[HTML]{216D9A}On simplifie et on calcule.}
+
+$?={\color[HTML]{F15929}\boldsymbol{8,4}}$
+
+\end{enumerate}
+}
+
+% @see : https://coopmaths.fr/alea?uuid=a66ad&id=2I11-4&n=4&d=10&alea=fgjV&cd=1&cols=1
+\exe{4}{
+
+\begin{enumerate}
+	\item Calculer  $15\,\%$ de $48$. 
+	\item Calculer  $69\,\%$ de $100$. 
+	\item Calculer  $6\,\%$ de $94$. 
+	\item Calculer  $61\,\%$ de $29$. 
+\end{enumerate}
+}{exe:pourcent_b}{
+
+\begin{enumerate}
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $15\,\%$  de $48$ est égal à $0,15\times 48=5,28$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $69\,\%$  de $100$ est égal à $0,69\times 100=69$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $6\,\%$  de $94$ est égal à $0,06\times 94=5,64$.
+	\item Calculer $p\,\%$ d'un nombre, c'est multiplier ce nombre par $\dfrac{p}{100}$.
+
+    Ainsi, $61\,\%$  de $29$ est égal à $0,61\times 29=17,69$.
+\end{enumerate}
+}
+
+\end{document}

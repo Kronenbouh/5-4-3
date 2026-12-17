@@ -1,0 +1,272 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Leçon deux : statistiques et probabilités}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Série statistique}
+
+\dfn{}{
+	Dans une série de données :
+	\begin{itemize}
+		\item \textbf{l'effectif} d'une valeur est le nombre de fois où cette valeur apparaît dans la série ;
+		\item \textbf{l'effectif total} est la somme des effectifs de toutes les valeurs de la série ;
+		\item \textbf{la fréquence} d'une valeur est le quotient de son effectif par l'effectif total :
+		\[ \text{fréquence} = \dfrac{\text{effectif de la valeur}}{\text{effectif total}} . \]
+	\end{itemize}
+}{}
+
+\ex{}{
+	On a demandé à chaque élève d'une classe de $5^{e}$ combien elle avait de frères et de soeurs.
+	On a compilé les données dans le tableau ci-dessous : \newline
+	\begin{center}
+	\begin{tabular}{|*{6}{c|}}
+		\hline
+		Nombre de frères et soeurs & 0 & 1 & 2 & 3 & Total \\
+		\hline
+		Effectif & 5 & 9 & 7 & 4 & 25 \\
+		\hline
+		Fréquence & 0,2 & 0,36 & 0,28 & 0,16 & 1 \\
+		\hline
+	\end{tabular}
+	\end{center}
+	On constate, par exemple :
+	\begin{itemize}
+		\item que l'effectif de la valeur \og 2 \fg{} est 7 ;
+		\item que l'effectif total est 25 ;
+		\item que la fréquence de la valeur 3 est $0,16 = 16 / 100$, ce qui signifie que 16 \% des élèves ont 3 frères et soeurs.
+	\end{itemize}
+}{}
+
+\prop{}{
+	Dans une série de données :
+	\begin{enumerate}[label=(\roman*)]
+		\item les fréquences sont comprises entre 0 et 1 (avec égalité possible) ;
+		\item les fréquences sont proportionnelles aux effectifs ;
+		\item la somme de toutes les fréquences est égale à 1.
+	\end{enumerate}
+}{}
+
+\dfn{Moyenne}{
+	La \textbf{moyenne} d'une série de données numériques est égale au quotient de la somme de toutes les données par 
+	l'effectif total.
+	\[ \textbf{moyenne} = \dfrac{\text{somme des données}}{\text{effectif total}} . \]
+}{}
+
+\ex{}{
+	On reprend l'exemple précédent, la moyenne de de la série est :
+	\[ \text{moyenne} = \dfrac{0 \times 5 + 1 \times 9 + 2 \times 7 + 3 \times 4}{25} = \dfrac{35}{25} = 1,4 . \]
+	Ce qui signifie que, en moyenne, chaque élève a 1,4 frère et soeur.  \newline \noindent
+	On remarquera que pour calculer la moyenne on a multiplié les nombres de frères et soeurs par les effectifs correspondants.	
+}{}
+
+\section{Représentation graphique de données}
+
+\dfn{Diagramme en barres}{
+	Un \textbf{diagramme en barres} est un diagramme dans lequel les hauteurs des barres sont proportionnelles aux effectifs des
+	catégories. Il permet de
+	 comparer visuellement des effectifs ou des proportions.
+}{}
+
+\ex{}{
+
+	Le professeur de mathématiques a relevé les notes de ses élèves au dernier contrôle et a réalisé la figure ci-dessous :
+	% see : https://tex.stackexchange.com/questions/156964/guide-to-draw-charts-basic-pie-bar-from-data
+	\pgfplotstableread[row sep=\\,col sep=&]{
+	    Note & Effectif \\
+	    7 & 2 \\
+	    8 & 3 \\
+	    9 & 1 \\
+	    10 & 4 \\
+	    11 & 5 \\
+	    12 & 3 \\
+	    13 & 3 \\
+	    14 & 6 \\
+	    15 & 2 \\
+	    16 & 1 \\
+	    }\mydata
+	    
+	    \begin{minipage}{0.55\textwidth}
+		    \begin{tikzpicture}
+		    \begin{axis}[
+		            ybar,
+		            symbolic x coords={7,8,9,10,11,12,13,14,15,16},
+		            xtick=data,
+		            ytick={1,2,3,4,5,6},
+		            ylabel={Effectif},
+		            xlabel={Note},
+		            ymajorgrids
+		        ]
+		        \addplot table[x=Note,y=Effectif]{\mydata};
+		    \end{axis}
+		\end{tikzpicture}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.44\textwidth}
+		Chaque note est représentée par une barre dont la hauteur indique le nombre d'élèves ayant reçu cette note.
+	\end{minipage}
+	}{}
+	
+\dfn{Diagramme circulaire}{
+	Un \textbf{diagramme circulaire} est un diagramme dans lequel les mesures des angles des secteurs sont proportionnelles 
+	aux effectifs des catégories. Il permet de visualiser une répartition.
+}{}
+
+
+\ex{}{
+	Le tableau ci-dessous donne la seconde langue vivante des 420 élèves d'un collège.
+	
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		Langue & Allemand & Espagnol & Italien & Anglais & Total \\
+		\hline
+		Effectif & 63 & 210 & 42 & 105 & 420 \\
+		\hline
+		Pourcentage & 15 & 50 & 10 & 25 & 100 \\
+		\hline
+		Angle (degrés) & 54 & 180 & 36 & 90 & 360 \\
+		\hline
+		\end{tabular}
+	\end{center}
+	
+	\begin{minipage}{0.48\textwidth}
+		Le pourcentage d'élève patiquant chaque LV2 a été calculé, 100 \% des élèves correspond à la totalité du diagramme,
+		soit un angle de 360°.
+		Ainsi, pour calculer l'angle de portion du diagramme correspondant à chaque langue vivante, 
+		il suffit de multiplier chaque pourcentage par 3,6.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		\begin{tikzpicture}
+			\pie[text = inside]	{
+				15/Allemand, 50/Espagnol, 10/Italien, 25/Anglais
+			}
+		\end{tikzpicture}
+	\end{minipage}
+}{}
+
+	
+\section{Modéliser une expérience aléatoire}
+
+\dfn{}{
+	Une \textbf{expérience aléatoire} est une expérience dans laquelle intervient le hasard : on ne peut pas prévoir son résultat
+	à l'avance. \newline \noindent
+	Les différents résultats possibles d'une expérience aléatoire sont appelés des issues.
+}{}
+
+\ex{}{
+	On lance un dé à 6 faces. On ne peut pas (raisonnablement) prévoir le résutat du lancer.
+	C'est donc une expérience aléatoire.
+	Ses issues sont : $ \set{1,2,3,4,5,6}$, soit le nombre que l'on observera sur la face orientée vers le haut.
+}{}
+
+\dfn{}{
+	On dit que l'on modélise une expérience aléatoire lorsqu'on associe, à chacune de ses issues, une probabilité.
+	Une probabilité est toujours un nombre compris entre 0 et 1.
+}{}
+
+\prop{}{
+	Pour une expérience aléatoire donnée, la \textbf{somme des probabilités} de toutes les issues est toujours égale à 1.
+}{}
+
+\ex{}{
+	Dans l'exemple précédent, on suppose que le dé est parfaitement équilibré
+	et donc, que toutes ses faces ont la même probabilité de se stabiliser vers le haut.
+	Ainsi, on associe la probabilité $\dfrac16$ à chaque issue.
+	On vérifie bien que $6 \times \dfrac16 = 1$.
+}{}
+
+\dfn{}{
+	Lorsque toutes les issues d'une expérience aléatoire ont la même probabilité, 
+	on dit que les issues sont \textbf{équiprobables} 
+	(ou que l'on se trouve dans une situation d'équiprobabilité). 
+}{}
+
+\ex{}{
+	L'expérience décrite dans l'exemple précédent est une situation d'équiprobabilité.
+}{}
+
+\prop{}{
+	Dans une situation d'équiprobabilité, la probabilité d'une issue est donnée par la formule suivante :
+	\[ \text{probabilité d'une issue} = \dfrac1{\text{nombre d'issues}} . \]
+}{}
+
+\ex{}{
+	On lance une pièce de monnaie, il y a deux issues possibles : la pièce retombe sur pile ou face.
+	Si la pièce est équilibrée et donc, que ces deux issues sont équiprobables, leur probabilité est de $\dfrac12$.
+}{}
+
+\section{Calcul de probabilités}
+
+\dfn{Evènement}{
+	On appelle \textbf{évènement} un ensemble d'issues. 
+	Un évènement est en général décrit par une phrase ou par la liste des issues qui le réalisent.
+	La réalisation d'un évènement dépend de l'issue obtenue lors de l'expérience aléatoire.
+}{}
+
+\ex{}{
+	On lance un dé à 6 faces et on considère l'évènement $A =$ \og le résultat obtenu est pair \fg. 
+	On peut aussi décrire cet évènement par l'ensemble des issues $A=\set{2,4,6}$.
+	L'évènement sera réalisé si l'on obtient 2, 4 ou 6 en lançant le dé.
+}{}
+
+\prop{}{
+	Dans une situation d'équiprobabilité, la probabilité d'un évènement $A$ est donnée par la formule :
+	\[ P(A) = \dfrac{\text{nombre d'issues qui réalisent }A}{\text{nombre total d'issues}} , \]
+	où $P(A)$ désigne la probabilité de $A$ (c'est-à-dire un nombre entre 0 et 1).
+}{}
+
+\ex{}{
+	On reprend l'exemple précédent, 3 issues sur un total de 6 réalisent $A$, on a donc :
+	\[ P(A) = \dfrac36 = \dfrac12 . \]
+}{}
+
+\meth{}{
+	Pour trouver toutes les issues d'une expérience aléatoire à deux étapes, 
+	on peut utiliser un \textbf{arbre} ou un \textbf{tableau à double entrée}.
+}{}
+
+\ex{}{
+	On lance deux fois successvement une pièce équilibrée et on regarde si elle tombe sur face (F) ou pile (P).
+	
+	\begin{minipage}{0.45\linewidth}
+	\begin{tikzpicture}[scale=0.6]
+	\node {}[grow=right, level distance=4cm, sibling distance=2cm]
+		child {node {\small $F$}[level distance=4cm, sibling distance=1cm]
+			child {node{\small $F$}			
+			}
+			child {node{\small $P$}
+			}
+		}
+		child {node {\small $P$}[level distance=4cm, sibling distance=1cm]
+			child {node{\small $F$}
+			}
+			child {node{\small $P$}
+			}
+		} ;
+	\end{tikzpicture}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.54\linewidth}
+	\begin{tabular}{| c | c | c |}
+		\hline
+		\backslashbox{Lancer 1}{Lancer 2} & $F$ & $P$ \\
+		\hline
+		$F$ & $(F ; F)$ & $(F ; P)$ \\
+		\hline
+		$P$ & $(P ; F)$ & $(P ; P)$ \\
+		\hline	
+	\end{tabular}
+	\end{minipage}
+	
+	Cette expérience aléatoire comporte 4 issues équiprobables.
+	L'issue \og obtenir deux fois pile \fg{} que l'on a notée $(P ;  P)$ a une probabilité de $\dfrac14$. 
+}{}
+
+\end{document}

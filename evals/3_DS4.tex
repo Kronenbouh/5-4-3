@@ -1,0 +1,222 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+\usepackage{mathrsfs}
+\usetikzlibrary{shapes.geometric, calc}
+\usepackage{xstring}
+\usepackage[table,svgnames]{xcolor}
+
+% see : https://tex.stackexchange.com/questions/21559/macro-to-access-a-specific-member-of-a-list
+\newcommand*{\GetListMember}[2]{%
+    \edef\dotheloop{%
+    \noexpand\foreach \noexpand\a [count=\noexpand\i] in {#1} {%
+        \noexpand\IfEq{\noexpand\i}{#2}{\noexpand\a\noexpand\breakforeach}{}%
+    }}%
+    \dotheloop
+    \par%
+}%
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\hspace{0.5cm} \textbf{DS n°4a : nombres relatifs}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+%	\item 
+%	\textbf{Les exercices \ref{exe:transla_a} et \ref{exe:serie_a}} peuvent être faits entièrement sur la feuille d'évaluation. 
+%	Écrire son nom avant de rendre le sujet pour qu'il soit 	corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Calculer :
+	\begin{align*}
+		A & = 7 + 9 + (-9) + 17 + (-7) + 1 + (-16) + (-9) \\
+		B & = 14 + 13 + (-14) + (-4) + (-23) + 9 + 3 + 22
+	\end{align*}
+}{exe:sum_a}{
+
+}
+
+\exe{1}{
+	Donner \textbf{le signe} des quotients ci-dessous :
+	\begin{align*}
+		A & = \dfrac{ (-11) \times 7 \times 7 \times (-7) \times 4 \times 5 \times (-11) \times (-13) \times (-14) \times (-14)}
+		{ (-10) \times (-7) \times (-15) \times 2 \times 10 \times 5 \times (-11) \times (-15) \times (-14) \times 6} \\[5pt]
+		B & = \dfrac{ (-3) \times (-14) \times (-13) \times (-12) \times (-12) \times 11 \times (-9) \times 9 \times (-14) \times 14}
+		{ (-1) \times 9 \times (-14) \times 8 \times (-3) \times 15 \times 13 \times 11 \times (-1) \times 2}
+	\end{align*}
+}{exe:sign_a}{
+
+}
+
+\exe{4}{
+	Ecrire les nombres ci-dessous en écriture scientifique :
+	\begin{align*}
+		A & = 1~100~000 &
+		B & = 2~600~000~000~000 \\
+		C & = 408~000~000 &
+		D & = 3~630~000~000~000
+	\end{align*}
+}{exe:scient1_a}{
+
+}
+
+\exe{4}{
+	Ecrire les nombres ci-dessous en écriture scientifique :
+	\begin{align*}
+		A & = -0,004~29 &
+		B & = -0,000~000~000~97 \\
+		C & = 0,000~000~000~221 &
+		D & = 0,000~300~02
+	\end{align*}
+}{exe:scient2_a}{
+
+}
+
+\exe{4}{
+	Pour chaque affirmation ci-dessous, dire si elle est vraie ou fausse. Justifier (une réponse sans justification ne rapport pas de point).
+	\begin{enumerate}[label=(\alph*)]
+		\item la somme de deux nombres négatifs est positive ;
+		\item $(-2)^7$ est positif car $2$ est un nombre pair ;
+		\item $1,7 \times 10^{-3} = - 1~700$ ;
+		\item $10^3 + 10^5 = 10^{5+3} = 10^8$.
+	\end{enumerate}
+}{exe:vf_a}{
+
+}
+
+\exe{5}{
+	Lola possède une pelouse de $2~km^2$ qu'elle doit tondre entièrement.
+	Devant l'ampleur de la tâche, elle décide de tondre la moitié de sa pelouse le premier jour
+	puis, chaque jour suivant, de tondre uniquement la moitié de ce qui n'a pas été tondu.
+	\begin{enumerate}
+		\item Sachant que $1~km = 1~000~m$, convertisser $2~km^2$ en $m^2$. \newline \noindent
+		\textit{Dans la suite de l'exercice, on donnera les réponses en \textbf{$m^2$}.}
+		\item Quelle surface Lola aura-t-elle tondu le premier jour ? Quelle surface lui reste-t-il à tondre ? 
+		\item Quelle surface totale Lola aura-t-elle tondu en deux jours ? Quelle surface lui reste-t-il à tondre ?
+		\item Sachant que $2^{10} = 1~024 \approx 1~000$, donner une estimation de $2^{20}$.
+		\item Estimer, après combien de jours, il restera \textbf{moins de $1~m^2$} à tondre.
+	\end{enumerate}
+}{exe:lola_a}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{\hspace{0.5cm} DS n°4b : nombres relatifs}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+%	\item 
+%	\textbf{Les exercices \ref{exe:transla_b} et \ref{exe:serie_b}} peuvent être faits entièrement sur la feuille d'évaluation. 
+%	Écrire son nom avant de rendre le sujet pour qu'il soit 	corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Calculer :
+	\begin{align*}
+		A & = (-4) + (-1) + (-17) + (-2) + (-11) + (-11) + 6 + 20 \\
+		B & = (-8) + (-13) + 10 + 13 + 17 + (-14) + (-14) + (-18)
+	\end{align*}
+}{exe:sum_b}{
+
+}
+
+\exe{1}{
+	Donner \textbf{le signe} des quotients ci-dessous :
+	\begin{align*}
+		A & = \dfrac{ 11 \times 2 \times (-12) \times (-4) \times 3 \times 11 \times (-14) \times 7 \times 9 \times (-15)}
+		{ (-14) \times 4 \times 1 \times 10 \times 2 \times (-11) \times 7 \times (-5) \times (-7) \times (-9)} \\[5pt]
+		B & = \dfrac{ (-2) \times (-8) \times 8 \times (-14) \times 3 \times 10 \times (-2) \times (-12) \times (-13) \times (-9)}
+		{ (-11) \times 2 \times (-15) \times (-2) \times 8 \times (-9) \times 6 \times (-15) \times (-3) \times (-9)} 
+	\end{align*}
+}{exe:sign_b}{
+
+}
+
+\exe{4}{
+	Ecrire les nombres ci-dessous en écriture scientifique :
+	\begin{align*}
+		A & = -5~000~000 &
+		B & = 15~500~000~000 \\
+		C & = -15~000~000~000 &
+		D & = -4~420~000~000
+	\end{align*}
+}{exe:scient1_b}{
+
+}
+
+\exe{4}{
+	Ecrire les nombres ci-dessous en écriture scientifique :
+	\begin{align*}
+		A & = -0,000~000~014~9 &
+		B & = -0,000~000~251 \\
+		C & = 0,000~000~042 &
+		D & = -0,000~400~08
+	\end{align*}
+}{exe:scient2_b}{
+
+}
+
+\exe{4}{
+	Pour chaque affirmation ci-dessous, dire si elle est vraie ou fausse. Justifier (une réponse sans justification ne rapport pas de point).
+	\begin{enumerate}[label=(\alph*)]
+		\item la somme de deux nombres négatifs est positive ;
+		\item $10^4 + 10^6 = 10^{4+6} = 10^{10}$.
+		\item $2,4 \times 10^{-2} = - 240$ ;
+		\item $(-4)^3$ est positif car $4$ est un nombre pair ;
+	\end{enumerate}
+}{exe:vf_b}{
+
+}
+
+\exe{5}{
+	Lola possède une pelouse de $4~km^2$ qu'elle doit tondre entièrement.
+	Devant l'ampleur de la tâche, elle décide de tondre la moitié de sa pelouse le premier jour
+	puis, chaque jour suivant, de tondre uniquement la moitié de ce qui n'a pas été tondu.
+	\begin{enumerate}
+		\item Sachant que $1~km = 1~000~m$, convertisser $4~km^2$ en $m^2$. \newline \noindent
+		\textit{Dans la suite de l'exercice, on donnera les réponses en \textbf{$m^2$}.}
+		\item Quelle surface Lola aura-t-elle tondu le premier jour ? Quelle surface lui reste-t-il à tondre ? 
+		\item Quelle surface totale Lola aura-t-elle tondu en deux jours ? Quelle surface lui reste-t-il à tondre ?
+		\item Sachant que $2^{10} = 1~024 \approx 1~000$, donner une estimation de $2^{20}$.
+		\item Estimer, après combien de jours, il restera \textbf{moins de $1~m^2$} à tondre.
+	\end{enumerate}
+}{exe:lola_b}{
+
+}
+
+
+%\newpage
+%\fancyhead[C]{\textbf{Solutions}}
+%\shipoutAnswer
+
+
+\end{document}

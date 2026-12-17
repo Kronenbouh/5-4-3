@@ -1,0 +1,1032 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+\usepackage{mathrsfs}
+\usetikzlibrary{shapes.geometric, calc}
+\usepackage{xstring}
+\usepackage[table,svgnames]{xcolor}
+
+% see : https://tex.stackexchange.com/questions/21559/macro-to-access-a-specific-member-of-a-list
+\newcommand*{\GetListMember}[2]{%
+    \edef\dotheloop{%
+    \noexpand\foreach \noexpand\a [count=\noexpand\i] in {#1} {%
+        \noexpand\IfEq{\noexpand\i}{#2}{\noexpand\a\noexpand\breakforeach}{}%
+    }}%
+    \dotheloop
+    \par%
+}%
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\hspace{0.5cm} \textbf{DS n°4a : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	\textbf{Les exercices \ref{exe:transla_a}, \ref{exe:sym_a} et \ref{exe:nuage_a}} peuvent être faits entièrement 
+	sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'ils soient corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{3}{
+	Tranformer la figure ci-dessous par la translation de vecteur $\vec{GH}$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,2) grid (17,16);
+		\coordinate (A) at (1,13);
+		\coordinate (B) at (3,10);
+		\coordinate (C) at (5,14);
+		\coordinate (D) at (3,3);
+		\coordinate (E) at (1,3);
+		\coordinate (F) at (2,5);
+		\coordinate (G) at (7,6);
+		\coordinate (H) at (11,7);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[->] (G) -- (H);
+		\node[left] at (G) {G};
+		\node[right] at (H) {H};
+	\end{tikzpicture}	
+	\end{center}
+}{exe:transla_a}{
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,2) grid (17,16);
+		\coordinate (A) at (1,13);
+		\coordinate (B) at (3,10);
+		\coordinate (C) at (5,14);
+		\coordinate (D) at (3,3);
+		\coordinate (E) at (1,3);
+		\coordinate (F) at (2,5);
+		\coordinate (G) at (7,6);
+		\coordinate (H) at (11,7);
+		\coordinate (I) at (5,14);
+		\coordinate (J) at (7,11);
+		\coordinate (K) at (9,15);
+		\coordinate (L) at (7,4);
+		\coordinate (M) at (5,4);
+		\coordinate (N) at (6,6);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\foreach \P [remember=\P as \lastP (initially I)] in {I,...,N,I}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[->] (G) -- (H);
+		\node[left] at (G) {G};
+		\node[right] at (H) {H};
+	\end{tikzpicture}	
+	\end{center}
+}
+
+\exe{6}{
+	Tranformer la figure ci-dessous par la symétrie d'axe $(d)$ puis par la symétrie de centre $O$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (-1,1) grid (16,17);
+		\coordinate (A) at (0,11);
+		\coordinate (B) at (2,10);
+		\coordinate (C) at (3,13);
+		\coordinate (D) at (2,2);
+		\coordinate (E) at (1,4);
+		\coordinate (F) at (0,4);
+		\coordinate (I) at (3,17);
+		\coordinate (J) at (6,1);
+		\coordinate (O) at (6,8);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[black] (I)--(J);
+		\node[right] at (5.8,3) {(d)};
+		
+		% Marque et label pour O
+		\draw[black]
+		($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+		($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		
+		\node[above] at (O) {O};
+	\end{tikzpicture}	
+	\end{center}
+}{exe:sym_a}{
+
+}
+
+
+\exe{4}{
+	On considère l'octogone \textbf{régulier} (i.e. tous ses côtés sont égaux) ci-dessous.
+	\begin{minipage}{0.49\linewidth}
+		% see : https://tex.stackexchange.com/questions/684351/tikz-numbering-vertices-of-regular-a-sided-polygon
+		\begin{tikzpicture}[line cap=round]
+			\def\r{80pt} %radius of circumscribed circle
+			\def\rn{90pt}
+			\pgfmathtruncatemacro\a{8} % number of polygon vertices
+			\def\alph{A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}      
+			
+			\node[left] at (0,0) {O};
+			
+			\foreach \i in {1, 2, ..., \a}{
+			    \coordinate (p\i) at ({-\r*cos(\i*(360/\a) + (90-360/\a))},{\r*sin(\i*(360/\a) + (90-360/\a))});
+			    \draw[fill=black] (p\i) circle (1pt);       
+			    \node at (
+				   {-\rn*cos(\i*(360/\a) + (90-360/\a)},
+				   {+\rn*sin(\i*(360/\a) + (90-360/\a))}
+			   ){\GetListMember{\alph}{\i}};
+			}
+			
+			\foreach \i in {1, 2, ..., \a}{		
+				\draw[black] (0,0) -- (p\i);
+			}
+			
+			%Polygon Edges
+			\pgfmathtruncatemacro\b{\a-1} %used to iterate till \a-1
+			\foreach \i in {1, 2, ..., \b} {
+			    \pgfmathsetmacro{\j}{\i+1}
+			    \draw[thick,black] (p\i) -- (p\j);
+			}   
+			\draw[thick,black] (p\a) -- (p1);
+		            
+		\end{tikzpicture}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+		\begin{enumerate}
+			\item Donner le centre, le sens et l'angle de la rotation qui transforme $A$ en $C$. Justifier.
+			\item Quelle est l'image du segment $[DE]$ par cette rotation ?
+			\item De quel segment le segment $[OG]$ est-il l'image par cette rotation ?
+			(On cherche un segment tel que, son image par la rotation, soit le segment $[OG]$).
+			\item Quelle est l'image du point $O$ par cette rotation ?
+		\end{enumerate}
+	\end{minipage}
+}{exe:octo_a}{
+	\begin{enumerate}
+		\item Rotation de centre $O$, d'angle 90 \degree{} dans le sens indirect. 
+		L'angle est connu car les 8 triangles composant l'octogone sont égaux, les angles au sommet $O$ sont donc
+		tous égaux à $360 \div 8 = 45 \degree$.
+		\item $[FG]$.
+		\item $[OE]$.
+		\item Le point$O$ est fixe. Son image est $O$.
+	\end{enumerate}
+}
+
+% @see : https://coopmaths.fr/alea?uuid=cf7ce&id=4G10&n=1&d=10&s=4-7-8&alea=WFsr&cd=1&cols=1
+\exe{4}{
+
+	\begin{enumerate}
+	\item Donner le numéro de l'image du point $95$ par la translation qui transforme $L$ en $R$.
+
+	\item Donner le numéro du symétrique du point $0$ par rapport à la droite $(d_4)$.
+
+	\item Donner le numéro de l'image du point $63$ par la symétrie de centre $O$.
+	
+	\item Donner le numéro de l'antécédent du point $32$ par la translation qui transforme $L$ en $R$.
+	(i.e. le point dont l'image est $32$ par cette translation).
+	\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[baseline,every node/.style={scale=0.6},scale = 0.7]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-4.5,-4.5) rectangle (5.8,5.3);	\draw[color ={gray},line width = 0.625] (-4.13,-3.88)--(-3.88,-4.13);\draw[color ={gray},line width = 0.625] (-4.13,-4.13)--(-3.88,-3.88);
+	\draw  (-4.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {0};
+	\draw[color ={gray},line width = 0.625] (-3.13,-3.88)--(-2.88,-4.13);\draw[color ={gray},line width = 0.625] (-3.13,-4.13)--(-2.88,-3.88);
+	\draw  (-3.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {1};
+	\draw[color ={gray},line width = 0.625] (-2.13,-3.88)--(-1.88,-4.13);\draw[color ={gray},line width = 0.625] (-2.13,-4.13)--(-1.88,-3.88);
+	\draw  (-2.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {2};
+	\draw[color ={gray},line width = 0.625] (-1.13,-3.88)--(-0.88,-4.13);\draw[color ={gray},line width = 0.625] (-1.13,-4.13)--(-0.88,-3.88);
+	\draw  (-1.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {3};
+	\draw[color ={gray},line width = 0.625] (-0.13,-3.88)--(0.13,-4.13);\draw[color ={gray},line width = 0.625] (-0.13,-4.13)--(0.13,-3.88);
+	\draw  (-0.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {4};
+	\draw[color ={gray},line width = 0.625] (0.88,-3.88)--(1.13,-4.13);\draw[color ={gray},line width = 0.625] (0.88,-4.13)--(1.13,-3.88);
+	\draw  (0.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {5};
+	\draw[color ={gray},line width = 0.625] (1.88,-3.88)--(2.13,-4.13);\draw[color ={gray},line width = 0.625] (1.88,-4.13)--(2.13,-3.88);
+	\draw  (1.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {6};
+	\draw[color ={gray},line width = 0.625] (2.88,-3.88)--(3.13,-4.13);\draw[color ={gray},line width = 0.625] (2.88,-4.13)--(3.13,-3.88);
+	\draw  (2.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {7};
+	\draw[color ={gray},line width = 0.625] (3.88,-3.88)--(4.13,-4.13);\draw[color ={gray},line width = 0.625] (3.88,-4.13)--(4.13,-3.88);
+	\draw  (3.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {8};
+	\draw[color ={gray},line width = 0.625] (4.88,-3.88)--(5.13,-4.13);\draw[color ={gray},line width = 0.625] (4.88,-4.13)--(5.13,-3.88);
+	\draw  (4.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {9};
+	\draw[color ={gray},line width = 0.625] (-4.13,-2.88)--(-3.88,-3.13);\draw[color ={gray},line width = 0.625] (-4.13,-3.13)--(-3.88,-2.88);
+	\draw  (-4.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {10};
+	\draw[color ={gray},line width = 0.625] (-3.13,-2.88)--(-2.88,-3.13);\draw[color ={gray},line width = 0.625] (-3.13,-3.13)--(-2.88,-2.88);
+	\draw  (-3.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {11};
+	\draw[color ={gray},line width = 0.625] (-2.13,-2.88)--(-1.88,-3.13);\draw[color ={gray},line width = 0.625] (-2.13,-3.13)--(-1.88,-2.88);
+	\draw  (-2.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {12};
+	\draw[color ={gray},line width = 0.625] (-1.13,-2.88)--(-0.88,-3.13);\draw[color ={gray},line width = 0.625] (-1.13,-3.13)--(-0.88,-2.88);
+	\draw  (-1.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {13};
+	\draw[color ={gray},line width = 0.625] (-0.13,-2.88)--(0.13,-3.13);\draw[color ={gray},line width = 0.625] (-0.13,-3.13)--(0.13,-2.88);
+	\draw  (-0.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {14};
+	\draw[color ={gray},line width = 0.625] (0.88,-2.88)--(1.13,-3.13);\draw[color ={gray},line width = 0.625] (0.88,-3.13)--(1.13,-2.88);
+	\draw  (0.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {15};
+	\draw[color ={gray},line width = 0.625] (1.88,-2.88)--(2.13,-3.13);\draw[color ={gray},line width = 0.625] (1.88,-3.13)--(2.13,-2.88);
+	\draw  (1.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {16};
+	\draw[color ={gray},line width = 0.625] (2.88,-2.88)--(3.13,-3.13);\draw[color ={gray},line width = 0.625] (2.88,-3.13)--(3.13,-2.88);
+	\draw  (2.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {17};
+	\draw[color ={gray},line width = 0.625] (3.88,-2.88)--(4.13,-3.13);\draw[color ={gray},line width = 0.625] (3.88,-3.13)--(4.13,-2.88);
+	\draw  (3.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {18};
+	\draw[color ={gray},line width = 0.625] (4.88,-2.88)--(5.13,-3.13);\draw[color ={gray},line width = 0.625] (4.88,-3.13)--(5.13,-2.88);
+	\draw  (4.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {19};
+	\draw[color ={gray},line width = 0.625] (-4.13,-1.88)--(-3.88,-2.13);\draw[color ={gray},line width = 0.625] (-4.13,-2.13)--(-3.88,-1.88);
+	\draw  (-4.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {20};
+	\draw[color ={gray},line width = 0.625] (-3.13,-1.88)--(-2.88,-2.13);\draw[color ={gray},line width = 0.625] (-3.13,-2.13)--(-2.88,-1.88);
+	\draw  (-3.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {21};
+	\draw[color ={gray},line width = 0.625] (-2.13,-1.88)--(-1.88,-2.13);\draw[color ={gray},line width = 0.625] (-2.13,-2.13)--(-1.88,-1.88);
+	\draw  (-2.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {22};
+	\draw[color ={gray},line width = 0.625] (-1.13,-1.88)--(-0.88,-2.13);\draw[color ={gray},line width = 0.625] (-1.13,-2.13)--(-0.88,-1.88);
+	\draw  (-1.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {23};
+	\draw[color ={gray},line width = 0.625] (-0.13,-1.88)--(0.13,-2.13);\draw[color ={gray},line width = 0.625] (-0.13,-2.13)--(0.13,-1.88);
+	\draw  (-0.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {24};
+	\draw[color ={gray},line width = 0.625] (0.88,-1.88)--(1.13,-2.13);\draw[color ={gray},line width = 0.625] (0.88,-2.13)--(1.13,-1.88);
+	\draw  (0.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {25};
+	\draw[color ={gray},line width = 0.625] (1.88,-1.88)--(2.13,-2.13);\draw[color ={gray},line width = 0.625] (1.88,-2.13)--(2.13,-1.88);
+	\draw  (1.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {26};
+	\draw[color ={gray},line width = 0.625] (2.88,-1.88)--(3.13,-2.13);\draw[color ={gray},line width = 0.625] (2.88,-2.13)--(3.13,-1.88);
+	\draw  (2.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {27};
+	\draw[color ={gray},line width = 0.625] (3.88,-1.88)--(4.13,-2.13);\draw[color ={gray},line width = 0.625] (3.88,-2.13)--(4.13,-1.88);
+	\draw  (3.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {28};
+	\draw[color ={gray},line width = 0.625] (4.88,-1.88)--(5.13,-2.13);\draw[color ={gray},line width = 0.625] (4.88,-2.13)--(5.13,-1.88);
+	\draw  (4.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {29};
+	\draw[color ={gray},line width = 0.625] (-4.13,-0.88)--(-3.88,-1.13);\draw[color ={gray},line width = 0.625] (-4.13,-1.13)--(-3.88,-0.88);
+	\draw  (-4.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {30};
+	\draw[color ={gray},line width = 0.625] (-3.13,-0.88)--(-2.88,-1.13);\draw[color ={gray},line width = 0.625] (-3.13,-1.13)--(-2.88,-0.88);
+	\draw  (-3.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {31};
+	\draw[color ={gray},line width = 0.625] (-2.13,-0.88)--(-1.88,-1.13);\draw[color ={gray},line width = 0.625] (-2.13,-1.13)--(-1.88,-0.88);
+	\draw  (-2.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {32};
+	\draw[color ={gray},line width = 0.625] (-1.13,-0.88)--(-0.88,-1.13);\draw[color ={gray},line width = 0.625] (-1.13,-1.13)--(-0.88,-0.88);
+	\draw  (-1.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {33};
+	\draw[color ={gray},line width = 0.625] (-0.13,-0.88)--(0.13,-1.13);\draw[color ={gray},line width = 0.625] (-0.13,-1.13)--(0.13,-0.88);
+	\draw  (-0.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {34};
+	\draw[color ={gray},line width = 0.625] (0.88,-0.88)--(1.13,-1.13);\draw[color ={gray},line width = 0.625] (0.88,-1.13)--(1.13,-0.88);
+	\draw  (0.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {35};
+	\draw[color ={gray},line width = 0.625] (1.88,-0.88)--(2.13,-1.13);\draw[color ={gray},line width = 0.625] (1.88,-1.13)--(2.13,-0.88);
+	\draw  (1.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {36};
+	\draw[color ={gray},line width = 0.625] (2.88,-0.88)--(3.13,-1.13);\draw[color ={gray},line width = 0.625] (2.88,-1.13)--(3.13,-0.88);
+	\draw  (2.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {37};
+	\draw[color ={gray},line width = 0.625] (3.88,-0.88)--(4.13,-1.13);\draw[color ={gray},line width = 0.625] (3.88,-1.13)--(4.13,-0.88);
+	\draw  (3.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {38};
+	\draw[color ={gray},line width = 0.625] (4.88,-0.88)--(5.13,-1.13);\draw[color ={gray},line width = 0.625] (4.88,-1.13)--(5.13,-0.88);
+	\draw  (4.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {39};
+	\draw[color ={gray},line width = 0.625] (-4.13,0.13)--(-3.88,-0.13);\draw[color ={gray},line width = 0.625] (-4.13,-0.13)--(-3.88,0.13);
+	\draw  (-4.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {40};
+	\draw[color ={gray},line width = 0.625] (-3.13,0.13)--(-2.88,-0.13);\draw[color ={gray},line width = 0.625] (-3.13,-0.13)--(-2.88,0.13);
+	\draw  (-3.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {41};
+	\draw[color ={gray},line width = 0.625] (-2.13,0.13)--(-1.88,-0.13);\draw[color ={gray},line width = 0.625] (-2.13,-0.13)--(-1.88,0.13);
+	\draw  (-2.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {42};
+	\draw[color ={gray},line width = 0.625] (-1.13,0.13)--(-0.88,-0.13);\draw[color ={gray},line width = 0.625] (-1.13,-0.13)--(-0.88,0.13);
+	\draw  (-1.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {43};
+	\draw[color ={gray},line width = 0.625] (-0.13,0.13)--(0.13,-0.13);\draw[color ={gray},line width = 0.625] (-0.13,-0.13)--(0.13,0.13);
+	\draw  (-0.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {44};
+	\draw[color ={gray},line width = 0.625] (0.88,0.13)--(1.13,-0.13);\draw[color ={gray},line width = 0.625] (0.88,-0.13)--(1.13,0.13);
+	\draw  (0.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {45};
+	\draw[color ={gray},line width = 0.625] (1.88,0.13)--(2.13,-0.13);\draw[color ={gray},line width = 0.625] (1.88,-0.13)--(2.13,0.13);
+	\draw  (1.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {46};
+	\draw[color ={gray},line width = 0.625] (2.88,0.13)--(3.13,-0.13);\draw[color ={gray},line width = 0.625] (2.88,-0.13)--(3.13,0.13);
+	\draw  (2.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {47};
+	\draw[color ={gray},line width = 0.625] (3.88,0.13)--(4.13,-0.13);\draw[color ={gray},line width = 0.625] (3.88,-0.13)--(4.13,0.13);
+	\draw  (3.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {48};
+	\draw[color ={gray},line width = 0.625] (4.88,0.13)--(5.13,-0.13);\draw[color ={gray},line width = 0.625] (4.88,-0.13)--(5.13,0.13);
+	\draw  (4.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {49};
+	\draw[color ={gray},line width = 0.625] (-4.13,1.13)--(-3.88,0.88);\draw[color ={gray},line width = 0.625] (-4.13,0.88)--(-3.88,1.13);
+	\draw  (-4.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {50};
+	\draw[color ={gray},line width = 0.625] (-3.13,1.13)--(-2.88,0.88);\draw[color ={gray},line width = 0.625] (-3.13,0.88)--(-2.88,1.13);
+	\draw  (-3.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {51};
+	\draw[color ={gray},line width = 0.625] (-2.13,1.13)--(-1.88,0.88);\draw[color ={gray},line width = 0.625] (-2.13,0.88)--(-1.88,1.13);
+	\draw  (-2.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {52};
+	\draw[color ={gray},line width = 0.625] (-1.13,1.13)--(-0.88,0.88);\draw[color ={gray},line width = 0.625] (-1.13,0.88)--(-0.88,1.13);
+	\draw  (-1.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {53};
+	\draw[color ={gray},line width = 0.625] (-0.13,1.13)--(0.13,0.88);\draw[color ={gray},line width = 0.625] (-0.13,0.88)--(0.13,1.13);
+	\draw  (-0.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {54};
+	\draw[color ={gray},line width = 0.625] (0.88,1.13)--(1.13,0.88);\draw[color ={gray},line width = 0.625] (0.88,0.88)--(1.13,1.13);
+	\draw  (0.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {55};
+	\draw[color ={gray},line width = 0.625] (1.88,1.13)--(2.13,0.88);\draw[color ={gray},line width = 0.625] (1.88,0.88)--(2.13,1.13);
+	\draw  (1.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {56};
+	\draw[color ={gray},line width = 0.625] (2.88,1.13)--(3.13,0.88);\draw[color ={gray},line width = 0.625] (2.88,0.88)--(3.13,1.13);
+	\draw  (2.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {57};
+	\draw[color ={gray},line width = 0.625] (3.88,1.13)--(4.13,0.88);\draw[color ={gray},line width = 0.625] (3.88,0.88)--(4.13,1.13);
+	\draw  (3.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {58};
+	\draw[color ={gray},line width = 0.625] (4.88,1.13)--(5.13,0.88);\draw[color ={gray},line width = 0.625] (4.88,0.88)--(5.13,1.13);
+	\draw  (4.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {59};
+	\draw[color ={gray},line width = 0.625] (-4.13,2.13)--(-3.88,1.88);\draw[color ={gray},line width = 0.625] (-4.13,1.88)--(-3.88,2.13);
+	\draw  (-4.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {60};
+	\draw[color ={gray},line width = 0.625] (-3.13,2.13)--(-2.88,1.88);\draw[color ={gray},line width = 0.625] (-3.13,1.88)--(-2.88,2.13);
+	\draw  (-3.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {61};
+	\draw[color ={gray},line width = 0.625] (-2.13,2.13)--(-1.88,1.88);\draw[color ={gray},line width = 0.625] (-2.13,1.88)--(-1.88,2.13);
+	\draw  (-2.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {62};
+	\draw[color ={gray},line width = 0.625] (-1.13,2.13)--(-0.88,1.88);\draw[color ={gray},line width = 0.625] (-1.13,1.88)--(-0.88,2.13);
+	\draw  (-1.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {63};
+	\draw[color ={gray},line width = 0.625] (-0.13,2.13)--(0.13,1.88);\draw[color ={gray},line width = 0.625] (-0.13,1.88)--(0.13,2.13);
+	\draw  (-0.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {64};
+	\draw[color ={gray},line width = 0.625] (0.88,2.13)--(1.13,1.88);\draw[color ={gray},line width = 0.625] (0.88,1.88)--(1.13,2.13);
+	\draw  (0.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {65};
+	\draw[color ={gray},line width = 0.625] (1.88,2.13)--(2.13,1.88);\draw[color ={gray},line width = 0.625] (1.88,1.88)--(2.13,2.13);
+	\draw  (1.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {66};
+	\draw[color ={gray},line width = 0.625] (2.88,2.13)--(3.13,1.88);\draw[color ={gray},line width = 0.625] (2.88,1.88)--(3.13,2.13);
+	\draw  (2.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {67};
+	\draw[color ={gray},line width = 0.625] (3.88,2.13)--(4.13,1.88);\draw[color ={gray},line width = 0.625] (3.88,1.88)--(4.13,2.13);
+	\draw  (3.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {68};
+	\draw[color ={gray},line width = 0.625] (4.88,2.13)--(5.13,1.88);\draw[color ={gray},line width = 0.625] (4.88,1.88)--(5.13,2.13);
+	\draw  (4.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {69};
+	\draw[color ={gray},line width = 0.625] (-4.13,3.13)--(-3.88,2.88);\draw[color ={gray},line width = 0.625] (-4.13,2.88)--(-3.88,3.13);
+	\draw  (-4.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {70};
+	\draw[color ={gray},line width = 0.625] (-3.13,3.13)--(-2.88,2.88);\draw[color ={gray},line width = 0.625] (-3.13,2.88)--(-2.88,3.13);
+	\draw  (-3.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {71};
+	\draw[color ={gray},line width = 0.625] (-2.13,3.13)--(-1.88,2.88);\draw[color ={gray},line width = 0.625] (-2.13,2.88)--(-1.88,3.13);
+	\draw  (-2.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {72};
+	\draw[color ={gray},line width = 0.625] (-1.13,3.13)--(-0.88,2.88);\draw[color ={gray},line width = 0.625] (-1.13,2.88)--(-0.88,3.13);
+	\draw  (-1.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {73};
+	\draw[color ={gray},line width = 0.625] (-0.13,3.13)--(0.13,2.88);\draw[color ={gray},line width = 0.625] (-0.13,2.88)--(0.13,3.13);
+	\draw  (-0.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {74};
+	\draw[color ={gray},line width = 0.625] (0.88,3.13)--(1.13,2.88);\draw[color ={gray},line width = 0.625] (0.88,2.88)--(1.13,3.13);
+	\draw  (0.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {75};
+	\draw[color ={gray},line width = 0.625] (1.88,3.13)--(2.13,2.88);\draw[color ={gray},line width = 0.625] (1.88,2.88)--(2.13,3.13);
+	\draw  (1.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {76};
+	\draw[color ={gray},line width = 0.625] (2.88,3.13)--(3.13,2.88);\draw[color ={gray},line width = 0.625] (2.88,2.88)--(3.13,3.13);
+	\draw  (2.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {77};
+	\draw[color ={gray},line width = 0.625] (3.88,3.13)--(4.13,2.88);\draw[color ={gray},line width = 0.625] (3.88,2.88)--(4.13,3.13);
+	\draw  (3.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {78};
+	\draw[color ={gray},line width = 0.625] (4.88,3.13)--(5.13,2.88);\draw[color ={gray},line width = 0.625] (4.88,2.88)--(5.13,3.13);
+	\draw  (4.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {79};
+	\draw[color ={gray},line width = 0.625] (-4.13,4.13)--(-3.88,3.88);\draw[color ={gray},line width = 0.625] (-4.13,3.88)--(-3.88,4.13);
+	\draw  (-4.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {80};
+	\draw[color ={gray},line width = 0.625] (-3.13,4.13)--(-2.88,3.88);\draw[color ={gray},line width = 0.625] (-3.13,3.88)--(-2.88,4.13);
+	\draw  (-3.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {81};
+	\draw[color ={gray},line width = 0.625] (-2.13,4.13)--(-1.88,3.88);\draw[color ={gray},line width = 0.625] (-2.13,3.88)--(-1.88,4.13);
+	\draw  (-2.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {82};
+	\draw[color ={gray},line width = 0.625] (-1.13,4.13)--(-0.88,3.88);\draw[color ={gray},line width = 0.625] (-1.13,3.88)--(-0.88,4.13);
+	\draw  (-1.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {83};
+	\draw[color ={gray},line width = 0.625] (-0.13,4.13)--(0.13,3.88);\draw[color ={gray},line width = 0.625] (-0.13,3.88)--(0.13,4.13);
+	\draw  (-0.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {84};
+	\draw[color ={gray},line width = 0.625] (0.88,4.13)--(1.13,3.88);\draw[color ={gray},line width = 0.625] (0.88,3.88)--(1.13,4.13);
+	\draw  (0.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {85};
+	\draw[color ={gray},line width = 0.625] (1.88,4.13)--(2.13,3.88);\draw[color ={gray},line width = 0.625] (1.88,3.88)--(2.13,4.13);
+	\draw  (1.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {86};
+	\draw[color ={gray},line width = 0.625] (2.88,4.13)--(3.13,3.88);\draw[color ={gray},line width = 0.625] (2.88,3.88)--(3.13,4.13);
+	\draw  (2.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {87};
+	\draw[color ={gray},line width = 0.625] (3.88,4.13)--(4.13,3.88);\draw[color ={gray},line width = 0.625] (3.88,3.88)--(4.13,4.13);
+	\draw  (3.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {88};
+	\draw[color ={gray},line width = 0.625] (4.88,4.13)--(5.13,3.88);\draw[color ={gray},line width = 0.625] (4.88,3.88)--(5.13,4.13);
+	\draw  (4.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {89};
+	\draw[color ={gray},line width = 0.625] (-4.13,5.13)--(-3.88,4.88);\draw[color ={gray},line width = 0.625] (-4.13,4.88)--(-3.88,5.13);
+	\draw  (-4.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {90};
+	\draw[color ={gray},line width = 0.625] (-3.13,5.13)--(-2.88,4.88);\draw[color ={gray},line width = 0.625] (-3.13,4.88)--(-2.88,5.13);
+	\draw  (-3.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {91};
+	\draw[color ={gray},line width = 0.625] (-2.13,5.13)--(-1.88,4.88);\draw[color ={gray},line width = 0.625] (-2.13,4.88)--(-1.88,5.13);
+	\draw  (-2.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {92};
+	\draw[color ={gray},line width = 0.625] (-1.13,5.13)--(-0.88,4.88);\draw[color ={gray},line width = 0.625] (-1.13,4.88)--(-0.88,5.13);
+	\draw  (-1.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {93};
+	\draw[color ={gray},line width = 0.625] (-0.13,5.13)--(0.13,4.88);\draw[color ={gray},line width = 0.625] (-0.13,4.88)--(0.13,5.13);
+	\draw  (-0.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {94};
+	\draw[color ={gray},line width = 0.625] (0.88,5.13)--(1.13,4.88);\draw[color ={gray},line width = 0.625] (0.88,4.88)--(1.13,5.13);
+	\draw  (0.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {95};
+	\draw[color ={gray},line width = 0.625] (1.88,5.13)--(2.13,4.88);\draw[color ={gray},line width = 0.625] (1.88,4.88)--(2.13,5.13);
+	\draw  (1.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {96};
+	\draw[color ={gray},line width = 0.625] (2.88,5.13)--(3.13,4.88);\draw[color ={gray},line width = 0.625] (2.88,4.88)--(3.13,5.13);
+	\draw  (2.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {97};
+	\draw[color ={gray},line width = 0.625] (3.88,5.13)--(4.13,4.88);\draw[color ={gray},line width = 0.625] (3.88,4.88)--(4.13,5.13);
+	\draw  (3.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {98};
+	\draw[color ={gray},line width = 0.625] (4.88,5.13)--(5.13,4.88);\draw[color ={gray},line width = 0.625] (4.88,4.88)--(5.13,5.13);
+	\draw  (4.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {99};
+	\draw[color ={black},line width = 1.25] (0.81,5.19)--(1.19,4.81);\draw[color ={black},line width = 1.25] (0.81,4.81)--(1.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-0.81)--(2.19,-1.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-1.19)--(2.19,-0.81);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-1.19,-2.81)--(-0.81,-3.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (-1.19,-3.19)--(-0.81,-2.81);
+	\draw (2.225772496747986,-0.7742275032520141) node[anchor = center] {\normalsize {$L$}};
+	\draw (-0.7742275032520141,-2.774227503252014) node[anchor = center] {\normalsize {$R$}};
+	\draw[color={black},line width = 2,opacity = 0.5] (0,-50)--(0,51);
+	\draw[color ={black},line width = 1.25] (-4.19,-3.81)--(-3.81,-4.19);\draw[color ={black},line width = 1.25] (-4.19,-4.19)--(-3.81,-3.81);
+	\draw (0.2,4.5) node[anchor = center] {\large \color{rgb,255:red,77;green,134;blue,19}{$(d_4)$}};
+	\draw[color ={black},line width = 1.25] (-1.19,2.19)--(-0.81,1.81);\draw[color ={black},line width = 1.25] (-1.19,1.81)--(-0.81,2.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize {$O$}};
+\end{tikzpicture}
+\end{center}
+
+}{exe:mix_a}{
+	\begin{enumerate}
+		\item 
+		\item 
+		\item
+		\item
+	\end{enumerate}
+}
+
+% @see : https://coopmaths.fr/alea?uuid=2a611&id=5G3A-8&n=1&d=10&s2=1&alea=mofq&cd=1&cols=1
+\exe{3}{
+	\begin{minipage}{0.45\linewidth}
+	Voici une grille contenant des points et un centre de symétrie. 
+	Ajouter un minimum de points afin que chacun des points ait son symétrique par rapport à O.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.54\linewidth}
+\begin{tikzpicture}[baseline,scale = 0.5]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (11,11);		 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,10) circle (0.05);
+	\draw[color ={black},line width = 2,opacity = 0.8] (5,5.2)--(5,4.8);\draw[color ={black},line width = 2,opacity = 0.8] (4.8,5)--(5.2,5);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,6.19)--(9.19,5.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,5.81)--(9.19,6.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,4.19)--(1.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,3.81)--(1.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,0.19)--(9.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,-0.19)--(9.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,10.19)--(1.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,9.81)--(1.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,7.19)--(1.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,6.81)--(1.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,3.19)--(9.19,2.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,2.81)--(9.19,3.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,5.19)--(10.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,4.81)--(10.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,4.19)--(5.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,3.81)--(5.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,0.19)--(2.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-0.19)--(2.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,8.19)--(7.19,7.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,7.81)--(7.19,8.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,9.19)--(2.19,8.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,8.81)--(2.19,9.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,7.19)--(5.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,6.81)--(5.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,7.19)--(3.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,6.81)--(3.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,10.19)--(3.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,9.81)--(3.19,10.19);
+	\draw [color={black}] (5,5.5) node[anchor = center,scale=1, rotate = 0] {O};
+\end{tikzpicture}
+\end{minipage}
+}{exe:nuage_a}{
+
+ \begin{tikzpicture}[baseline,scale = 0.5]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (11,11);		 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,10) circle (0.05);
+	\draw[color ={black},line width = 2,opacity = 0.8] (5,5.2)--(5,4.8);\draw[color ={black},line width = 2,opacity = 0.8] (4.8,5)--(5.2,5);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,6.19)--(9.19,5.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,5.81)--(9.19,6.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,4.19)--(1.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,3.81)--(1.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,0.19)--(9.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,-0.19)--(9.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,10.19)--(1.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,9.81)--(1.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,7.19)--(1.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,6.81)--(1.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,3.19)--(9.19,2.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,2.81)--(9.19,3.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,5.19)--(10.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,4.81)--(10.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,4.19)--(5.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,3.81)--(5.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,0.19)--(2.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-0.19)--(2.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,8.19)--(7.19,7.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,7.81)--(7.19,8.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,9.19)--(2.19,8.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,8.81)--(2.19,9.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,7.19)--(5.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,6.81)--(5.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,7.19)--(3.19,6.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,6.81)--(3.19,7.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,10.19)--(3.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,9.81)--(3.19,10.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,5.19)--(0.19,4.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,4.81)--(0.19,5.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,6.19)--(5.19,5.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,5.81)--(5.19,6.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,10.19)--(8.19,9.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,9.81)--(8.19,10.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (2.81,2.19)--(3.19,1.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (2.81,1.81)--(3.19,2.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,1.19)--(8.19,0.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,0.81)--(8.19,1.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,3.19)--(5.19,2.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,2.81)--(5.19,3.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,3.19)--(7.19,2.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,2.81)--(7.19,3.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,0.19)--(7.19,-0.19);\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,-0.19)--(7.19,0.19);
+	\draw [color={black}] (5,5.5) node[anchor = center,scale=1, rotate = 0] {O};
+\end{tikzpicture}
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{\hspace{0.5cm} DS n°4b : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	\textbf{Les exercices \ref{exe:transla_b}, \ref{exe:sym_b} et \ref{exe:nuage_b}} peuvent être faits entièrement 
+	sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'ils soient corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{3}{
+	Tranformer la figure ci-dessous par la translation de vecteur $\vec{GH}$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (17,16);
+		\coordinate (A) at (2,13);
+		\coordinate (B) at (3,10);
+		\coordinate (C) at (7,11);
+		\coordinate (D) at (4,2);
+		\coordinate (E) at (1,1);
+		\coordinate (F) at (1,7);
+		\coordinate (G) at (8,6);
+		\coordinate (H) at (11,8);
+		        \foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[->] (G) -- (H);
+		\node[left] at (G) {G};
+		\node[right] at (H) {H};
+	\end{tikzpicture}	
+	\end{center}
+}{exe:transla_b}{
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (17,16);
+		\coordinate (A) at (2,13);
+		\coordinate (B) at (3,10);
+		\coordinate (C) at (7,11);
+		\coordinate (D) at (4,2);
+		\coordinate (E) at (1,1);
+		\coordinate (F) at (1,7);
+		\coordinate (G) at (8,6);
+		\coordinate (H) at (11,8);
+		\coordinate (I) at (5,15);
+		\coordinate (J) at (6,12);
+		\coordinate (K) at (10,13);
+		\coordinate (L) at (7,4);
+		\coordinate (M) at (4,3);
+		\coordinate (N) at (4,9);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\foreach \P [remember=\P as \lastP (initially I)] in {I,...,N,I}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[->] (G) -- (H);
+		\node[left] at (G) {G};
+		\node[right] at (H) {H};
+	\end{tikzpicture}	
+	\end{center}
+}
+
+\exe{6}{
+	Tranformer la figure ci-dessous par la symétrie d'axe $(d)$ puis par la symétrie de centre $O$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (-1,1) grid (16,17);
+		\coordinate (A) at (0,11);
+		\coordinate (B) at (2,10);
+		\coordinate (C) at (3,12);
+		\coordinate (D) at (3,5);
+		\coordinate (E) at (1,3);
+		\coordinate (F) at (0,4);
+		\coordinate (I) at (3,17);
+		\coordinate (J) at (6,1);
+		\coordinate (O) at (6,8);
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,F,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		\draw[black] (I)--(J);
+		\node[right] at (5.8,3) {(d)};
+		
+		% Marque et label pour O
+		\draw[black]
+		($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+		($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		
+		\node[above] at (O) {O};
+	\end{tikzpicture}	
+	\end{center}
+}{exe:sym_b}{
+
+}
+
+\exe{4}{
+	On considère l'octogone \textbf{régulier} (i.e. tous ses côtés sont égaux) ci-dessous.
+	\begin{minipage}{0.49\linewidth}
+		% see : https://tex.stackexchange.com/questions/684351/tikz-numbering-vertices-of-regular-a-sided-polygon
+		\begin{tikzpicture}[line cap=round]
+			\def\r{80pt} %radius of circumscribed circle
+			\def\rn{90pt}
+			\pgfmathtruncatemacro\a{8} % number of polygon vertices
+			\def\alph{A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}      
+			
+			\node[left] at (0,0) {O};
+			
+			\foreach \i in {1, 2, ..., \a}{
+			    \coordinate (p\i) at ({-\r*cos(\i*(360/\a) + (90-360/\a))},{\r*sin(\i*(360/\a) + (90-360/\a))});
+			    \draw[fill=black] (p\i) circle (1pt);       
+			    \node at (
+				   {-\rn*cos(\i*(360/\a) + (90-360/\a)},
+				   {+\rn*sin(\i*(360/\a) + (90-360/\a))}
+			   ){\GetListMember{\alph}{\i}};
+			}
+			
+			\foreach \i in {1, 2, ..., \a}{		
+				\draw[black] (0,0) -- (p\i);
+			}
+			
+			%Polygon Edges
+			\pgfmathtruncatemacro\b{\a-1} %used to iterate till \a-1
+			\foreach \i in {1, 2, ..., \b} {
+			    \pgfmathsetmacro{\j}{\i+1}
+			    \draw[thick,black] (p\i) -- (p\j);
+			}   
+			\draw[thick,black] (p\a) -- (p1);
+		            
+		\end{tikzpicture}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+		\begin{enumerate}
+			\item Donner le centre, le sens et l'angle de la rotation qui transforme $A$ en $G$. Justifier.
+			\item Quelle est l'image du segment $[FE]$ par cette rotation ?
+			\item De quel segment le segment $[OC]$ est-il l'image par cette rotation ?
+			(On cherche un segment tel que, son image par la rotation, soit le segment $[OC]$).
+			\item Quelle est l'image du point $O$ par cette rotation ?
+		\end{enumerate}
+	\end{minipage}
+}{exe:octo_b}{
+	\begin{enumerate}
+		\item Rotation de centre $O$, d'angle 90 \degree{} dans le sens direct. 
+		L'angle est connu car les 8 triangles composant l'octogone sont égaux, les angles au sommet $O$ sont donc
+		tous égaux à $360 \div 8 = 45 \degree$.
+		\item $[DC]$.
+		\item $[OE]$.
+		\item Le point$O$ est fixe. Son image est $O$.
+	\end{enumerate}
+}
+
+% @see : https://coopmaths.fr/alea?uuid=cf7ce&id=4G10&n=1&d=10&s=4-7-8&alea=geKh&cd=1&cols=1
+\exe{4}{
+
+	\begin{enumerate}
+		\item Donner le numéro du symétrique du point $78$ par rapport à la droite $(d_4)$.
+	
+		\item Donner le numéro de l'image du point $30$ par la translation qui transforme $J$ en $K$.
+	
+		\item Donner le numéro de l'image du point $50$ par la symétrie de centre $O$.
+		
+		\item Donner le numéro de l'antécédent du point $42$ par la translation qui transforme $J$ en $K$.
+		(i.e. le point dont l'image est $42$ par cette translation).
+	\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[baseline,every node/.style={scale=0.6},scale = 0.7]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-4.5,-4.5) rectangle (5.8,5.3);	\draw[color ={gray},line width = 0.625] (-4.13,-3.88)--(-3.88,-4.13);\draw[color ={gray},line width = 0.625] (-4.13,-4.13)--(-3.88,-3.88);
+	\draw  (-4.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {0};
+	\draw[color ={gray},line width = 0.625] (-3.13,-3.88)--(-2.88,-4.13);\draw[color ={gray},line width = 0.625] (-3.13,-4.13)--(-2.88,-3.88);
+	\draw  (-3.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {1};
+	\draw[color ={gray},line width = 0.625] (-2.13,-3.88)--(-1.88,-4.13);\draw[color ={gray},line width = 0.625] (-2.13,-4.13)--(-1.88,-3.88);
+	\draw  (-2.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {2};
+	\draw[color ={gray},line width = 0.625] (-1.13,-3.88)--(-0.88,-4.13);\draw[color ={gray},line width = 0.625] (-1.13,-4.13)--(-0.88,-3.88);
+	\draw  (-1.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {3};
+	\draw[color ={gray},line width = 0.625] (-0.13,-3.88)--(0.13,-4.13);\draw[color ={gray},line width = 0.625] (-0.13,-4.13)--(0.13,-3.88);
+	\draw  (-0.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {4};
+	\draw[color ={gray},line width = 0.625] (0.88,-3.88)--(1.13,-4.13);\draw[color ={gray},line width = 0.625] (0.88,-4.13)--(1.13,-3.88);
+	\draw  (0.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {5};
+	\draw[color ={gray},line width = 0.625] (1.88,-3.88)--(2.13,-4.13);\draw[color ={gray},line width = 0.625] (1.88,-4.13)--(2.13,-3.88);
+	\draw  (1.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {6};
+	\draw[color ={gray},line width = 0.625] (2.88,-3.88)--(3.13,-4.13);\draw[color ={gray},line width = 0.625] (2.88,-4.13)--(3.13,-3.88);
+	\draw  (2.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {7};
+	\draw[color ={gray},line width = 0.625] (3.88,-3.88)--(4.13,-4.13);\draw[color ={gray},line width = 0.625] (3.88,-4.13)--(4.13,-3.88);
+	\draw  (3.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {8};
+	\draw[color ={gray},line width = 0.625] (4.88,-3.88)--(5.13,-4.13);\draw[color ={gray},line width = 0.625] (4.88,-4.13)--(5.13,-3.88);
+	\draw  (4.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {9};
+	\draw[color ={gray},line width = 0.625] (-4.13,-2.88)--(-3.88,-3.13);\draw[color ={gray},line width = 0.625] (-4.13,-3.13)--(-3.88,-2.88);
+	\draw  (-4.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {10};
+	\draw[color ={gray},line width = 0.625] (-3.13,-2.88)--(-2.88,-3.13);\draw[color ={gray},line width = 0.625] (-3.13,-3.13)--(-2.88,-2.88);
+	\draw  (-3.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {11};
+	\draw[color ={gray},line width = 0.625] (-2.13,-2.88)--(-1.88,-3.13);\draw[color ={gray},line width = 0.625] (-2.13,-3.13)--(-1.88,-2.88);
+	\draw  (-2.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {12};
+	\draw[color ={gray},line width = 0.625] (-1.13,-2.88)--(-0.88,-3.13);\draw[color ={gray},line width = 0.625] (-1.13,-3.13)--(-0.88,-2.88);
+	\draw  (-1.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {13};
+	\draw[color ={gray},line width = 0.625] (-0.13,-2.88)--(0.13,-3.13);\draw[color ={gray},line width = 0.625] (-0.13,-3.13)--(0.13,-2.88);
+	\draw  (-0.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {14};
+	\draw[color ={gray},line width = 0.625] (0.88,-2.88)--(1.13,-3.13);\draw[color ={gray},line width = 0.625] (0.88,-3.13)--(1.13,-2.88);
+	\draw  (0.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {15};
+	\draw[color ={gray},line width = 0.625] (1.88,-2.88)--(2.13,-3.13);\draw[color ={gray},line width = 0.625] (1.88,-3.13)--(2.13,-2.88);
+	\draw  (1.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {16};
+	\draw[color ={gray},line width = 0.625] (2.88,-2.88)--(3.13,-3.13);\draw[color ={gray},line width = 0.625] (2.88,-3.13)--(3.13,-2.88);
+	\draw  (2.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {17};
+	\draw[color ={gray},line width = 0.625] (3.88,-2.88)--(4.13,-3.13);\draw[color ={gray},line width = 0.625] (3.88,-3.13)--(4.13,-2.88);
+	\draw  (3.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {18};
+	\draw[color ={gray},line width = 0.625] (4.88,-2.88)--(5.13,-3.13);\draw[color ={gray},line width = 0.625] (4.88,-3.13)--(5.13,-2.88);
+	\draw  (4.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {19};
+	\draw[color ={gray},line width = 0.625] (-4.13,-1.88)--(-3.88,-2.13);\draw[color ={gray},line width = 0.625] (-4.13,-2.13)--(-3.88,-1.88);
+	\draw  (-4.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {20};
+	\draw[color ={gray},line width = 0.625] (-3.13,-1.88)--(-2.88,-2.13);\draw[color ={gray},line width = 0.625] (-3.13,-2.13)--(-2.88,-1.88);
+	\draw  (-3.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {21};
+	\draw[color ={gray},line width = 0.625] (-2.13,-1.88)--(-1.88,-2.13);\draw[color ={gray},line width = 0.625] (-2.13,-2.13)--(-1.88,-1.88);
+	\draw  (-2.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {22};
+	\draw[color ={gray},line width = 0.625] (-1.13,-1.88)--(-0.88,-2.13);\draw[color ={gray},line width = 0.625] (-1.13,-2.13)--(-0.88,-1.88);
+	\draw  (-1.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {23};
+	\draw[color ={gray},line width = 0.625] (-0.13,-1.88)--(0.13,-2.13);\draw[color ={gray},line width = 0.625] (-0.13,-2.13)--(0.13,-1.88);
+	\draw  (-0.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {24};
+	\draw[color ={gray},line width = 0.625] (0.88,-1.88)--(1.13,-2.13);\draw[color ={gray},line width = 0.625] (0.88,-2.13)--(1.13,-1.88);
+	\draw  (0.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {25};
+	\draw[color ={gray},line width = 0.625] (1.88,-1.88)--(2.13,-2.13);\draw[color ={gray},line width = 0.625] (1.88,-2.13)--(2.13,-1.88);
+	\draw  (1.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {26};
+	\draw[color ={gray},line width = 0.625] (2.88,-1.88)--(3.13,-2.13);\draw[color ={gray},line width = 0.625] (2.88,-2.13)--(3.13,-1.88);
+	\draw  (2.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {27};
+	\draw[color ={gray},line width = 0.625] (3.88,-1.88)--(4.13,-2.13);\draw[color ={gray},line width = 0.625] (3.88,-2.13)--(4.13,-1.88);
+	\draw  (3.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {28};
+	\draw[color ={gray},line width = 0.625] (4.88,-1.88)--(5.13,-2.13);\draw[color ={gray},line width = 0.625] (4.88,-2.13)--(5.13,-1.88);
+	\draw  (4.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {29};
+	\draw[color ={gray},line width = 0.625] (-4.13,-0.88)--(-3.88,-1.13);\draw[color ={gray},line width = 0.625] (-4.13,-1.13)--(-3.88,-0.88);
+	\draw  (-4.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {30};
+	\draw[color ={gray},line width = 0.625] (-3.13,-0.88)--(-2.88,-1.13);\draw[color ={gray},line width = 0.625] (-3.13,-1.13)--(-2.88,-0.88);
+	\draw  (-3.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {31};
+	\draw[color ={gray},line width = 0.625] (-2.13,-0.88)--(-1.88,-1.13);\draw[color ={gray},line width = 0.625] (-2.13,-1.13)--(-1.88,-0.88);
+	\draw  (-2.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {32};
+	\draw[color ={gray},line width = 0.625] (-1.13,-0.88)--(-0.88,-1.13);\draw[color ={gray},line width = 0.625] (-1.13,-1.13)--(-0.88,-0.88);
+	\draw  (-1.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {33};
+	\draw[color ={gray},line width = 0.625] (-0.13,-0.88)--(0.13,-1.13);\draw[color ={gray},line width = 0.625] (-0.13,-1.13)--(0.13,-0.88);
+	\draw  (-0.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {34};
+	\draw[color ={gray},line width = 0.625] (0.88,-0.88)--(1.13,-1.13);\draw[color ={gray},line width = 0.625] (0.88,-1.13)--(1.13,-0.88);
+	\draw  (0.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {35};
+	\draw[color ={gray},line width = 0.625] (1.88,-0.88)--(2.13,-1.13);\draw[color ={gray},line width = 0.625] (1.88,-1.13)--(2.13,-0.88);
+	\draw  (1.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {36};
+	\draw[color ={gray},line width = 0.625] (2.88,-0.88)--(3.13,-1.13);\draw[color ={gray},line width = 0.625] (2.88,-1.13)--(3.13,-0.88);
+	\draw  (2.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {37};
+	\draw[color ={gray},line width = 0.625] (3.88,-0.88)--(4.13,-1.13);\draw[color ={gray},line width = 0.625] (3.88,-1.13)--(4.13,-0.88);
+	\draw  (3.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {38};
+	\draw[color ={gray},line width = 0.625] (4.88,-0.88)--(5.13,-1.13);\draw[color ={gray},line width = 0.625] (4.88,-1.13)--(5.13,-0.88);
+	\draw  (4.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {39};
+	\draw[color ={gray},line width = 0.625] (-4.13,0.13)--(-3.88,-0.13);\draw[color ={gray},line width = 0.625] (-4.13,-0.13)--(-3.88,0.13);
+	\draw  (-4.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {40};
+	\draw[color ={gray},line width = 0.625] (-3.13,0.13)--(-2.88,-0.13);\draw[color ={gray},line width = 0.625] (-3.13,-0.13)--(-2.88,0.13);
+	\draw  (-3.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {41};
+	\draw[color ={gray},line width = 0.625] (-2.13,0.13)--(-1.88,-0.13);\draw[color ={gray},line width = 0.625] (-2.13,-0.13)--(-1.88,0.13);
+	\draw  (-2.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {42};
+	\draw[color ={gray},line width = 0.625] (-1.13,0.13)--(-0.88,-0.13);\draw[color ={gray},line width = 0.625] (-1.13,-0.13)--(-0.88,0.13);
+	\draw  (-1.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {43};
+	\draw[color ={gray},line width = 0.625] (-0.13,0.13)--(0.13,-0.13);\draw[color ={gray},line width = 0.625] (-0.13,-0.13)--(0.13,0.13);
+	\draw  (-0.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {44};
+	\draw[color ={gray},line width = 0.625] (0.88,0.13)--(1.13,-0.13);\draw[color ={gray},line width = 0.625] (0.88,-0.13)--(1.13,0.13);
+	\draw  (0.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {45};
+	\draw[color ={gray},line width = 0.625] (1.88,0.13)--(2.13,-0.13);\draw[color ={gray},line width = 0.625] (1.88,-0.13)--(2.13,0.13);
+	\draw  (1.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {46};
+	\draw[color ={gray},line width = 0.625] (2.88,0.13)--(3.13,-0.13);\draw[color ={gray},line width = 0.625] (2.88,-0.13)--(3.13,0.13);
+	\draw  (2.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {47};
+	\draw[color ={gray},line width = 0.625] (3.88,0.13)--(4.13,-0.13);\draw[color ={gray},line width = 0.625] (3.88,-0.13)--(4.13,0.13);
+	\draw  (3.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {48};
+	\draw[color ={gray},line width = 0.625] (4.88,0.13)--(5.13,-0.13);\draw[color ={gray},line width = 0.625] (4.88,-0.13)--(5.13,0.13);
+	\draw  (4.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {49};
+	\draw[color ={gray},line width = 0.625] (-4.13,1.13)--(-3.88,0.88);\draw[color ={gray},line width = 0.625] (-4.13,0.88)--(-3.88,1.13);
+	\draw  (-4.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {50};
+	\draw[color ={gray},line width = 0.625] (-3.13,1.13)--(-2.88,0.88);\draw[color ={gray},line width = 0.625] (-3.13,0.88)--(-2.88,1.13);
+	\draw  (-3.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {51};
+	\draw[color ={gray},line width = 0.625] (-2.13,1.13)--(-1.88,0.88);\draw[color ={gray},line width = 0.625] (-2.13,0.88)--(-1.88,1.13);
+	\draw  (-2.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {52};
+	\draw[color ={gray},line width = 0.625] (-1.13,1.13)--(-0.88,0.88);\draw[color ={gray},line width = 0.625] (-1.13,0.88)--(-0.88,1.13);
+	\draw  (-1.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {53};
+	\draw[color ={gray},line width = 0.625] (-0.13,1.13)--(0.13,0.88);\draw[color ={gray},line width = 0.625] (-0.13,0.88)--(0.13,1.13);
+	\draw  (-0.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {54};
+	\draw[color ={gray},line width = 0.625] (0.88,1.13)--(1.13,0.88);\draw[color ={gray},line width = 0.625] (0.88,0.88)--(1.13,1.13);
+	\draw  (0.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {55};
+	\draw[color ={gray},line width = 0.625] (1.88,1.13)--(2.13,0.88);\draw[color ={gray},line width = 0.625] (1.88,0.88)--(2.13,1.13);
+	\draw  (1.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {56};
+	\draw[color ={gray},line width = 0.625] (2.88,1.13)--(3.13,0.88);\draw[color ={gray},line width = 0.625] (2.88,0.88)--(3.13,1.13);
+	\draw  (2.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {57};
+	\draw[color ={gray},line width = 0.625] (3.88,1.13)--(4.13,0.88);\draw[color ={gray},line width = 0.625] (3.88,0.88)--(4.13,1.13);
+	\draw  (3.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {58};
+	\draw[color ={gray},line width = 0.625] (4.88,1.13)--(5.13,0.88);\draw[color ={gray},line width = 0.625] (4.88,0.88)--(5.13,1.13);
+	\draw  (4.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {59};
+	\draw[color ={gray},line width = 0.625] (-4.13,2.13)--(-3.88,1.88);\draw[color ={gray},line width = 0.625] (-4.13,1.88)--(-3.88,2.13);
+	\draw  (-4.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {60};
+	\draw[color ={gray},line width = 0.625] (-3.13,2.13)--(-2.88,1.88);\draw[color ={gray},line width = 0.625] (-3.13,1.88)--(-2.88,2.13);
+	\draw  (-3.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {61};
+	\draw[color ={gray},line width = 0.625] (-2.13,2.13)--(-1.88,1.88);\draw[color ={gray},line width = 0.625] (-2.13,1.88)--(-1.88,2.13);
+	\draw  (-2.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {62};
+	\draw[color ={gray},line width = 0.625] (-1.13,2.13)--(-0.88,1.88);\draw[color ={gray},line width = 0.625] (-1.13,1.88)--(-0.88,2.13);
+	\draw  (-1.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {63};
+	\draw[color ={gray},line width = 0.625] (-0.13,2.13)--(0.13,1.88);\draw[color ={gray},line width = 0.625] (-0.13,1.88)--(0.13,2.13);
+	\draw  (-0.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {64};
+	\draw[color ={gray},line width = 0.625] (0.88,2.13)--(1.13,1.88);\draw[color ={gray},line width = 0.625] (0.88,1.88)--(1.13,2.13);
+	\draw  (0.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {65};
+	\draw[color ={gray},line width = 0.625] (1.88,2.13)--(2.13,1.88);\draw[color ={gray},line width = 0.625] (1.88,1.88)--(2.13,2.13);
+	\draw  (1.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {66};
+	\draw[color ={gray},line width = 0.625] (2.88,2.13)--(3.13,1.88);\draw[color ={gray},line width = 0.625] (2.88,1.88)--(3.13,2.13);
+	\draw  (2.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {67};
+	\draw[color ={gray},line width = 0.625] (3.88,2.13)--(4.13,1.88);\draw[color ={gray},line width = 0.625] (3.88,1.88)--(4.13,2.13);
+	\draw  (3.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {68};
+	\draw[color ={gray},line width = 0.625] (4.88,2.13)--(5.13,1.88);\draw[color ={gray},line width = 0.625] (4.88,1.88)--(5.13,2.13);
+	\draw  (4.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {69};
+	\draw[color ={gray},line width = 0.625] (-4.13,3.13)--(-3.88,2.88);\draw[color ={gray},line width = 0.625] (-4.13,2.88)--(-3.88,3.13);
+	\draw  (-4.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {70};
+	\draw[color ={gray},line width = 0.625] (-3.13,3.13)--(-2.88,2.88);\draw[color ={gray},line width = 0.625] (-3.13,2.88)--(-2.88,3.13);
+	\draw  (-3.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {71};
+	\draw[color ={gray},line width = 0.625] (-2.13,3.13)--(-1.88,2.88);\draw[color ={gray},line width = 0.625] (-2.13,2.88)--(-1.88,3.13);
+	\draw  (-2.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {72};
+	\draw[color ={gray},line width = 0.625] (-1.13,3.13)--(-0.88,2.88);\draw[color ={gray},line width = 0.625] (-1.13,2.88)--(-0.88,3.13);
+	\draw  (-1.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {73};
+	\draw[color ={gray},line width = 0.625] (-0.13,3.13)--(0.13,2.88);\draw[color ={gray},line width = 0.625] (-0.13,2.88)--(0.13,3.13);
+	\draw  (-0.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {74};
+	\draw[color ={gray},line width = 0.625] (0.88,3.13)--(1.13,2.88);\draw[color ={gray},line width = 0.625] (0.88,2.88)--(1.13,3.13);
+	\draw  (0.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {75};
+	\draw[color ={gray},line width = 0.625] (1.88,3.13)--(2.13,2.88);\draw[color ={gray},line width = 0.625] (1.88,2.88)--(2.13,3.13);
+	\draw  (1.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {76};
+	\draw[color ={gray},line width = 0.625] (2.88,3.13)--(3.13,2.88);\draw[color ={gray},line width = 0.625] (2.88,2.88)--(3.13,3.13);
+	\draw  (2.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {77};
+	\draw[color ={gray},line width = 0.625] (3.88,3.13)--(4.13,2.88);\draw[color ={gray},line width = 0.625] (3.88,2.88)--(4.13,3.13);
+	\draw  (3.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {78};
+	\draw[color ={gray},line width = 0.625] (4.88,3.13)--(5.13,2.88);\draw[color ={gray},line width = 0.625] (4.88,2.88)--(5.13,3.13);
+	\draw  (4.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {79};
+	\draw[color ={gray},line width = 0.625] (-4.13,4.13)--(-3.88,3.88);\draw[color ={gray},line width = 0.625] (-4.13,3.88)--(-3.88,4.13);
+	\draw  (-4.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {80};
+	\draw[color ={gray},line width = 0.625] (-3.13,4.13)--(-2.88,3.88);\draw[color ={gray},line width = 0.625] (-3.13,3.88)--(-2.88,4.13);
+	\draw  (-3.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {81};
+	\draw[color ={gray},line width = 0.625] (-2.13,4.13)--(-1.88,3.88);\draw[color ={gray},line width = 0.625] (-2.13,3.88)--(-1.88,4.13);
+	\draw  (-2.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {82};
+	\draw[color ={gray},line width = 0.625] (-1.13,4.13)--(-0.88,3.88);\draw[color ={gray},line width = 0.625] (-1.13,3.88)--(-0.88,4.13);
+	\draw  (-1.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {83};
+	\draw[color ={gray},line width = 0.625] (-0.13,4.13)--(0.13,3.88);\draw[color ={gray},line width = 0.625] (-0.13,3.88)--(0.13,4.13);
+	\draw  (-0.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {84};
+	\draw[color ={gray},line width = 0.625] (0.88,4.13)--(1.13,3.88);\draw[color ={gray},line width = 0.625] (0.88,3.88)--(1.13,4.13);
+	\draw  (0.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {85};
+	\draw[color ={gray},line width = 0.625] (1.88,4.13)--(2.13,3.88);\draw[color ={gray},line width = 0.625] (1.88,3.88)--(2.13,4.13);
+	\draw  (1.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {86};
+	\draw[color ={gray},line width = 0.625] (2.88,4.13)--(3.13,3.88);\draw[color ={gray},line width = 0.625] (2.88,3.88)--(3.13,4.13);
+	\draw  (2.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {87};
+	\draw[color ={gray},line width = 0.625] (3.88,4.13)--(4.13,3.88);\draw[color ={gray},line width = 0.625] (3.88,3.88)--(4.13,4.13);
+	\draw  (3.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {88};
+	\draw[color ={gray},line width = 0.625] (4.88,4.13)--(5.13,3.88);\draw[color ={gray},line width = 0.625] (4.88,3.88)--(5.13,4.13);
+	\draw  (4.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {89};
+	\draw[color ={gray},line width = 0.625] (-4.13,5.13)--(-3.88,4.88);\draw[color ={gray},line width = 0.625] (-4.13,4.88)--(-3.88,5.13);
+	\draw  (-4.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {90};
+	\draw[color ={gray},line width = 0.625] (-3.13,5.13)--(-2.88,4.88);\draw[color ={gray},line width = 0.625] (-3.13,4.88)--(-2.88,5.13);
+	\draw  (-3.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {91};
+	\draw[color ={gray},line width = 0.625] (-2.13,5.13)--(-1.88,4.88);\draw[color ={gray},line width = 0.625] (-2.13,4.88)--(-1.88,5.13);
+	\draw  (-2.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {92};
+	\draw[color ={gray},line width = 0.625] (-1.13,5.13)--(-0.88,4.88);\draw[color ={gray},line width = 0.625] (-1.13,4.88)--(-0.88,5.13);
+	\draw  (-1.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {93};
+	\draw[color ={gray},line width = 0.625] (-0.13,5.13)--(0.13,4.88);\draw[color ={gray},line width = 0.625] (-0.13,4.88)--(0.13,5.13);
+	\draw  (-0.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {94};
+	\draw[color ={gray},line width = 0.625] (0.88,5.13)--(1.13,4.88);\draw[color ={gray},line width = 0.625] (0.88,4.88)--(1.13,5.13);
+	\draw  (0.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {95};
+	\draw[color ={gray},line width = 0.625] (1.88,5.13)--(2.13,4.88);\draw[color ={gray},line width = 0.625] (1.88,4.88)--(2.13,5.13);
+	\draw  (1.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {96};
+	\draw[color ={gray},line width = 0.625] (2.88,5.13)--(3.13,4.88);\draw[color ={gray},line width = 0.625] (2.88,4.88)--(3.13,5.13);
+	\draw  (2.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {97};
+	\draw[color ={gray},line width = 0.625] (3.88,5.13)--(4.13,4.88);\draw[color ={gray},line width = 0.625] (3.88,4.88)--(4.13,5.13);
+	\draw  (3.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {98};
+	\draw[color ={gray},line width = 0.625] (4.88,5.13)--(5.13,4.88);\draw[color ={gray},line width = 0.625] (4.88,4.88)--(5.13,5.13);
+	\draw  (4.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {99};
+	\draw[color={black},line width = 2,opacity = 0.5] (0,-50)--(0,51);
+	\draw[color ={black},line width = 1.25] (3.81,3.19)--(4.19,2.81);\draw[color ={black},line width = 1.25] (3.81,2.81)--(4.19,3.19);
+	\draw (0.2,4.5) node[anchor = center] {\large \color{brown}{$(d_4)$}};
+	\draw[color ={black},line width = 1.25] (-4.19,-0.81)--(-3.81,-1.19);\draw[color ={black},line width = 1.25] (-4.19,-1.19)--(-3.81,-0.81);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-1.19,1.19)--(-0.81,0.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (-1.19,0.81)--(-0.81,1.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,4.19)--(0.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (-0.19,3.81)--(0.19,4.19);
+	\draw (-0.7742275032520141,1.225772496747986) node[anchor = center] {\normalsize {$J$}};
+	\draw (0.22577249674798588,4.225772496747986) node[anchor = center] {\normalsize {$K$}};
+	\draw[color ={black},line width = 1.25] (-4.19,1.19)--(-3.81,0.81);\draw[color ={black},line width = 1.25] (-4.19,0.81)--(-3.81,1.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+\end{tikzpicture}
+\end{center}
+
+}{exe:mix_b}{
+
+	\begin{enumerate}
+		\item 
+		
+		\item 
+		
+		\item 
+		
+		\item 
+	\end{enumerate}
+
+}
+
+% @see : https://coopmaths.fr/alea?uuid=2a611&id=5G3A-8&n=1&d=10&s2=1&alea=oTPu&cd=1&cols=1
+\exe{3}{
+
+	\begin{minipage}{0.45\linewidth}
+	Voici une grille contenant des points et un centre de symétrie.
+	Ajouter un minimum de points afin que chacun des points ait son symétrique par rapport à O.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.54\linewidth}
+\begin{tikzpicture}[baseline,scale = 0.5]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (11,11);		 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,10) circle (0.05);
+	\draw[color ={black},line width = 2,opacity = 0.8] (5,5.2)--(5,4.8);\draw[color ={black},line width = 2,opacity = 0.8] (4.8,5)--(5.2,5);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,5.19)--(4.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,4.81)--(4.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,5.19)--(6.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,4.81)--(6.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,10.19)--(1.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,9.81)--(1.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,0.19)--(9.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,-0.19)--(9.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,2.19)--(7.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,1.81)--(7.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,3.19)--(3.19,2.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,2.81)--(3.19,3.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,2.19)--(4.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,1.81)--(4.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,0.19)--(1.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,-0.19)--(1.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,10.19)--(6.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,9.81)--(6.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,0.19)--(2.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-0.19)--(2.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,0.19)--(10.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,-0.19)--(10.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,2.19)--(5.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,1.81)--(5.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,4.19)--(10.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,3.81)--(10.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,4.19)--(1.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,3.81)--(1.19,4.19);
+	\draw [color={black}] (5,5.5) node[anchor = center,scale=1, rotate = 0] {O};
+\end{tikzpicture}
+\end{minipage}
+
+}{exe:nuage_b}{
+
+ \begin{tikzpicture}[baseline,scale = 0.5]
+\tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-1,-1) rectangle (11,11);		 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (0,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (1,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (2,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (3,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (4,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (5,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (6,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (7,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (8,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (9,10) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,0) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,1) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,2) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,3) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,4) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,5) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,6) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,7) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,8) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,9) circle (0.05);	 \filldraw[color={black},opacity=0.4,fill opacity=0.4,fill={black}] (10,10) circle (0.05);
+	\draw[color ={black},line width = 2,opacity = 0.8] (5,5.2)--(5,4.8);\draw[color ={black},line width = 2,opacity = 0.8] (4.8,5)--(5.2,5);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,5.19)--(4.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,4.81)--(4.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,5.19)--(6.19,4.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,4.81)--(6.19,5.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,10.19)--(1.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,9.81)--(1.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,0.19)--(9.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (8.81,-0.19)--(9.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,2.19)--(7.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (6.81,1.81)--(7.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,3.19)--(3.19,2.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (2.81,2.81)--(3.19,3.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,2.19)--(4.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (3.81,1.81)--(4.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,0.19)--(1.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,-0.19)--(1.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,10.19)--(6.19,9.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (5.81,9.81)--(6.19,10.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,0.19)--(2.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (1.81,-0.19)--(2.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,0.19)--(10.19,-0.19);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,-0.19)--(10.19,0.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,2.19)--(5.19,1.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (4.81,1.81)--(5.19,2.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,4.19)--(10.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (9.81,3.81)--(10.19,4.19);
+	\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,4.19)--(1.19,3.81);\draw[color ={black},line width = 0.625,opacity = 0.8] (0.81,3.81)--(1.19,4.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (2.81,8.19)--(3.19,7.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (2.81,7.81)--(3.19,8.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,7.19)--(7.19,6.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (6.81,6.81)--(7.19,7.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (5.81,8.19)--(6.19,7.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (5.81,7.81)--(6.19,8.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (8.81,10.19)--(9.19,9.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (8.81,9.81)--(9.19,10.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (3.81,0.19)--(4.19,-0.19);\draw[color ={red},line width = 0.625,opacity = 0.8] (3.81,-0.19)--(4.19,0.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,10.19)--(8.19,9.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (7.81,9.81)--(8.19,10.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,10.19)--(0.19,9.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,9.81)--(0.19,10.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,8.19)--(5.19,7.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (4.81,7.81)--(5.19,8.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,6.19)--(0.19,5.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (-0.19,5.81)--(0.19,6.19);
+	\draw[color ={red},line width = 0.625,opacity = 0.8] (8.81,6.19)--(9.19,5.81);\draw[color ={red},line width = 0.625,opacity = 0.8] (8.81,5.81)--(9.19,6.19);
+	\draw [color={black}] (5,5.5) node[anchor = center,scale=1, rotate = 0] {O};
+\end{tikzpicture}
+}
+
+%\newpage
+%\fancyhead[C]{\textbf{Solutions}}
+%\shipoutAnswer
+
+
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{Leçon une : Arithmétique sur les entiers}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Diviseurs d'un entier}
+
+\dfn{Division euclidienne}{
+	Soient $a$ et $b$ deux nombres entiers positifs avec $b \neq 0$. 
+	Effectuer la division euclidienne de $a$ par $b$, c'est déterminer deux nombres entiers $q$ et $r$ tels que :
+	\[ a = b \times q + r \et 0 \leq r < b . \] 
+}{}
+
+\nomen{
+	Dans une division euclidienne de la forme $a=b \times q + r$, $a$ est le diviseur, $b$ le dividende, $q$ le quotient et $r$ le reste.
+	\[ \textcolor{blue}{\text{dividende}} = (\textcolor{green}{\text{diviseur}} \times 
+	\textcolor{Magenta}{\text{quotient}}) +\textcolor{BrickRed}{\text{reste}} \qquad 
+	\text{avec} \qquad 0 \leq \textcolor{BrickRed}{\text{reste}} < \textcolor{green}{\text{diviseur}} . \]
+}
+
+\ex{}{
+	$27 = 12 \times 2 + 3$, dans la division euclidienne de 27 par 12, le quotient est 2 et le reste 3.
+}{}
+
+\dfn{}{
+	On considère deux nombres entiers $a$ et $b$ avec $b \neq 0$. 
+	Lorsqu'il existe un entier $q$ tel que $a=b \times q$ on dit alors que :
+	\begin{itemize}
+		\item $a$ est un \textbf{multiple} de $b$ ;
+		\item $a$ est \textbf{divisible} par $b$ ;
+		\item $b$ est un \textbf{diviseur} de $a$.
+	\end{itemize}
+}{}
+
+\ex{}{
+	$55 = 11 \times 5$ donc 55 est un multiple de 5 et de 11, ou encore 55 est divisible par 5, ou encore 11 est un diviseur de 55.
+}{}
+
+\nt{
+	Dire que $a$ est un multiple de $b$ revient à dire que le reste de la division euclidienne de $a$ par $b$ est égal à 0.
+}
+
+\ex{}{
+	$45 = 6  \times 7 + 3$ donc ni 7 ni 6 ne sont des diviseurs de 45. 
+	$99 = 9 \times 11$ donc 9 \textbf{et} 11 sont des diviseurs de 99.
+	
+}{}
+
+\meth{}{
+	Pour trouver tous les diviseurs d'un nombre entier $N$, on teste la divisibilité de $N$ par tous les nombres entiers 
+	inférieurs ou égaux à $\sqrt{N}$.
+}{}
+
+\ex{}{
+	On cherche tous les diviseurs de 105. On a $\sqrt{105} \approx 10$, on teste donc tous les entiers de 2 à 10.
+	\begin{align*}
+		105 & = 2 \times 52 + 1 \quad ; \quad 105 = 3 \times 35 ~~ \checkbox \\
+		105 & = 4 \times 26 + 1 \quad ; \quad 105 = 5 \times 21 ~~ \checkbox \\
+		105 & = 6 \times 17 + 3 \quad ; \quad 105 = 7 \times 15 ~~ \checkbox \\
+		105 & = 8 \times 13 + 1 \quad ; \quad 105 = 9 \times 11 + 6 \\
+		105 & = 10 \times 10 + 5 
+	\end{align*}
+	Donc, les diviseurs de 105 sont $\set{1, 3, 5, 7, 15, 21, 35, 105}$.
+}{}
+
+\nt{
+	Un nombre $N$ est toujours divisible par 1 et lui-même, attention à ne pas oublier ces diviseurs dans la liste.
+}
+
+\prop{Critères de divisibilité}{
+Un nombre entier est divisible :
+\begin{itemize}
+	\item par 2 \ssi le chiffre de ses unités est 0, 2, 4, 6 ou 8 ;
+	\item par 3 \ssi la somme de ses chiffres est un multiple de 3 ;
+	\item par 5 \ssi le chiffre de ses unités est 0 ou 5 ;
+	\item par 9 \ssi la somme de ses chiffres est un multiple de 9 ;
+	\item par 10 \ssi le chiffre de ses unités est 0.
+\end{itemize}
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item le chiffre des unités de 2 468 est 8, ce nombre est donc divisible par 2 ;
+		\item la somme des chiffres de 3 573 est 18, et $18 = 6 \times 3 = 9 \times 2$ ce nombre est donc divisible par 3 et 9.
+	\end{enumerate}
+}{}
+
+\section{Nombres premiers}
+
+\dfn{}{
+	Un nombre entier positif est dit \og premier \fg{} si il admet \textbf{exactement deux diviseurs} : 1 et lui-même.
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item 8 n'est pas premier, il est divisible par 1, 2, 4 et 8 ;
+		\item 13 est premier, il n'est que divisible par 1 et 13 ;
+		\item 1 n'est pas premier ! Il n'admet qu'un seul diviseur : lui-même ;
+		\item 0 n'est pas premier : il est divisible par tous les autres autres entiers.
+	\end{enumerate}
+}{}
+
+\prop{}{
+	Il existe une infinité de nombres premiers. Les 25 nombres premiers inférieurs à 100 sont :
+	\[ 2 ~~~ 3 ~~~ 5 ~~~ 7 ~~~ 11 ~~~ 13 ~~~ 17 ~~~ 19 ~~~ 23 ~~~ 29 ~~~ 31 ~~~ 37 ~~~ 41 ~~~ 43
+	 ~~~ 43 ~~~ 47 ~~~ 53 ~~~ 59 ~~~ 61 ~~~ 67 ~~~ 71 ~~~ 73 ~~~ 79 ~~~ 83 ~~~ 89 ~~~ 97. \]
+}{}
+
+\meth{}{
+	Pour démontrer qu'un nombre $N$ \textbf{est premier} il suffit de montrer que $N$ n'est divisible par aucun nombre premier 
+	inférieur ou égal à $\sqrt{N}$. \\
+	Inversement, pour démontrer qu'un nombre $N$ \textbf{n'est pas premier} il suffit de montrer que $N$ est divisible par un 
+	nombre premier inférieur ou égal à $\sqrt{N}$.
+}{}
+
+\ex{}{
+	On veut savoir si 157 est un nombre premier. $\sqrt{157} \approx 12,5$, il suffit donc de tester la divisiblité de 157 par 
+	2, 5, 7 et 11. Le chiffre des unités de 157 n'est ni pair, ni 5, donc 157 n'est pas divisible par 2 ou 5. De plus
+	\[
+		157 = 3 \times 52 + 1 \quad ; \quad 157 = 7 \times 22 + 3 \quad ; \quad 157 = 11 \times 14 + 3.
+	\]
+	Donc 157 est premier.
+}{}
+
+\section{Décomposition en produit de premiers}
+
+\thm{}{
+	Tout nombre entier peut s'écrire comme un \textbf{produit} de nombres premiers (avec éventuellement des répétitions).
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item 157 est premier, on l'écrit donc simplement \og 157 \fg{} ;
+		\item $8 = 2 \times 2 \times 2 = 2^3$ ;
+		\item $1~925 = 5 \times 5 \times 7 \times 11 = 5^2 \times 7 \times 11$. 
+	\end{enumerate}
+}{}
+
+\nt{
+	Cette décomposition est unique \textbf{à l'ordre près des facteurs}. 
+	$1~925 = 5^2 \times 7 \times 11 = 7 \times 5^2 \times 11$, les décompositions sont les mêmes.
+}
+	
+\end{document}

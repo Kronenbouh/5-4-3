@@ -1,0 +1,259 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+\usepackage{mathrsfs}
+\usetikzlibrary{shapes.geometric, calc}
+\usepackage{xstring}
+\usepackage[table,svgnames]{xcolor}
+
+% see : https://tex.stackexchange.com/questions/21559/macro-to-access-a-specific-member-of-a-list
+\newcommand*{\GetListMember}[2]{%
+    \edef\dotheloop{%
+    \noexpand\foreach \noexpand\a [count=\noexpand\i] in {#1} {%
+        \noexpand\IfEq{\noexpand\i}{#2}{\noexpand\a\noexpand\breakforeach}{}%
+    }}%
+    \dotheloop
+    \par%
+}%
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\hspace{0.5cm} \textbf{Préparation au DS n°5 : fonctions}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+%	\item 
+%	\textbf{Les exercices \ref{exe:transla_a} et \ref{exe:serie_a}} peuvent être faits entièrement sur la feuille d'évaluation. 
+%	Écrire son nom avant de rendre le sujet pour qu'il soit 	corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	On donne le programme de calcul ci-dessous :
+	\begin{enumerate}[label=(\roman*)]
+		\item on choisit un nombre $x$ ;
+		\item on multiplie ce nombre par 4 ;
+		\item on soustrait 6 à ce nombre.
+	\end{enumerate}
+	\begin{enumerate}
+		\item Donner une fonction $f$ telle que, pour tout nombre $x$, son image $f(x)$ soit le résultat du programme de calcul.
+		\item Calculer l'image de $x=3$ par cette fonction.
+		\item Donner les éventuels antécédents de $y=0$ par cette fonction.
+		\item Donner une représentation graphique de cette fonction. \newline \noindent
+		\textit{On prendra garde à choisir une échelle adaptée pour le repère orthonormé}.
+	\end{enumerate}
+}{exe:1}{
+	\begin{enumerate}
+		\begin{minipage}{0.49\linewidth}
+			\item $f(x)=4x-6$.
+			\item $f(3)=4\times3-6=12-6=6$.
+			\item On cherche $x$ tel que $f(x)=0 \iff 4x-6=0 \iff 4x=6 \iff x=\dfrac32$.
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.49\linewidth}
+		\item 
+			\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[
+					xmin = -4.2, 
+					xmax=4.2, 
+					ymin=-22.2, 
+					ymax=10.2,
+					axis x line=middle,
+					axis y line=middle, 
+					axis line style=->,
+					grid=both,
+					grid style = {opacity=.5},
+					xtick={-4, -3, ..., 4},
+					ytick={-22, -20, ..., 10},
+					clip=true,
+					y=0.25cm,
+					x=1cm
+					]
+					\addplot[no marks, black, -, thick, variable=\x,domain=-4:4, samples=101] (\x, {4*\x-6)})
+					node[pos=0.3, above]{$f$};
+			\end{axis}
+			\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{enumerate}
+}
+
+\exe{4}{
+	On donne ci-dessous la représentation graphique d'une fonction $f$.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.2, 
+			xmax=5.2, 
+			ymin=-6.2, 
+			ymax=6.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-6, -5, ..., 6},
+			clip=true,
+			y=1cm,
+			x=1cm
+			]
+			\addplot[no marks, black, -, thick, variable=\x,domain=-5:5, samples=101] (\x, {1/10*(\x+4)*(\x+2)*(\x-3)})
+			node[pos=0.4, above]{$f$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Donner une estimation de l'image de $2$ par $f$.
+		\item Donner une estimation des éventuels antécédents de $0$ par $f$.
+		\item Estimer la plus \textbf{haute} valeur prise par la fonction pour les nombres $x$ \textbf{négatifs}.
+		\item Estimer la plus \textbf{basse} valeur prise par la fonction pour les nombres $x$ \textbf{positifs}.
+	\end{enumerate}
+}{exe:2}{
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item Environ -2.3.
+		\item Environ -4, -2 et 3.
+		\item Environ 0,5.
+		\item Environ -3.
+	\end{enumerate}
+	\end{multicols}
+}
+
+\exe{4}{
+	Des scientifiques étudient la croissance d'une population bactérienne dans un milieu contrôlé.
+	L'évolution du nombre de bactéries (en milions) en fonction du temps (en jours) est représentée par le graphe ci-dessous.
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			trig format plots=rad,
+			xmin = -0.2, 
+			xmax=13.2, 
+			ymin=-0.2, 
+			ymax=5.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={0, 1, ..., 12},
+			ytick={0, 1, ..., 5},
+			clip=true,
+			y=1cm,
+			x=1cm
+			]
+			\addplot[no marks, black, -, thick, variable=\x,domain=0:12, samples=500] (\x, {(50/pi*atan(\x))^(1/2)})
+			node[pos=0.5, above]{$f$};
+			\addplot[no marks, dashed, black, -, thick, variable=\x,domain=12:13.2, samples=100] (\x, {(50/pi*atan(\x))^(1/2)});
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Donner une estimation de la population bactérienne après un jour.
+		\item Estimer le nombre de jours nécessaires pour que la colonie de bactérie atteigne 4 milions d'habitants 
+		puis 4,5 milions d'habitants.
+		\item A quel moment de l'expérience la croissance de la population bactérienne est la plus rapide ? Expliquer.
+		\item En supposant que l'expérience se poursuive un grand nombre de jours, 
+		donner une estimation de la population bactérienne maximale. 
+		Proposer une explication à ce phénomène.
+	\end{enumerate}
+}{exe:3}{
+	\begin{enumerate}
+		\item Environ 3,6 milions.
+		\item Environ 1,5 jour et environ 3 jours.
+		\item Au début de l'expérience, on observe que la courbe croît très fortement.
+		\item On remarque que la courbe se stabilise en dessous d'environ 5 milions de bactéries. 
+		Ce phénomène est peut être dû à des contraintes environnementales (le support de l'expérience a des dimensions finies).
+	\end{enumerate}
+}
+
+\exe{4}{
+	On considère le triangle $ABC$, rectangle en $A$, représenté ci-dessous.
+	La longueur du côté $AB$ est une variable représentée par $x$.
+	La longueur du côté $AC$ est fixée à 3. \newline \noindent
+
+	\begin{minipage}{0.49\linewidth}
+		\begin{enumerate}[leftmargin=0pt]
+			\item Calculer la longueur du côté $BC$ si $x=4$.
+			\item La longueur du côté $BC$ est-elle une fonction du côté $AB$ ? Expliquer.
+			\item Donner l'expression d'une fonction $f$ permettant de calculer la longueur du côté $BC$ en fonction de $x$.
+			\item Donner la \textbf{valeur exacte} de la longueur $BC$ pour $x=7$. Proposer une estimation de cette valeur.
+		\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\linewidth}
+		\begin{center}
+		\begin{tikzpicture}
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (5,0);
+				\coordinate (C) at (0,3);
+				
+				\node[left] at ($(A)+(0,-0.2)$) {$A$};
+				\node[right] at (B) {$B$};
+				\node[left] at ($(C)+(0,+0.2)$) {$C$};
+				
+				\draw[<->] (0,-0.2) -- (5,-0.2);
+				\draw[<->] (-0.2,0) -- (-0.2,3);
+				\node[below] at (2.5,-0.2) {$x$};
+				\node[left] at (-0.2, 1.5) {3};
+				
+				\draw (A) -- (B) -- (C) --cycle;
+				
+				\draw (0.2,0) -- (0.2,0.2) -- (0,0.2);
+		
+		\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+}{exe:4}{
+	\begin{enumerate}[leftmargin=0pt]
+		\item Théorème de Pythagore : $BC = \sqrt{AB^2+AC^2}=\sqrt{9+16} = \sqrt{25} = 5$.
+		\item Oui, toujours d'après le théorème de Pythagore, dans un triangle rectangle, 
+		la longueur de l'hypoténuse est uniquement déterminée par une relation entre les carrés des longueurs des côtés.
+		Ici $ABC$ est rectangle en $A$ donc $BC = \sqrt{AB^2+AC^2} = \sqrt{x^2+9} = f(x)$.
+		\item $f(x)=\sqrt{x^2+9}$.
+		\item $BC = \sqrt{49+9} = \sqrt{58}$. 
+		On veut estimer cette valeur, on sait que $49 < 58 < 64$ donc $7 < \sqrt{58} < 8$.
+	\end{enumerate}
+}
+
+\exe{4}{
+	On donne la fonction $f$ définie par $f(x)=x^2 -1$.
+	\begin{enumerate}
+		\item Calculer l'image de $x=0$ par cette $f$.
+		\item Justifier que $f(x) = (x-1)(x+1)$. \newline \noindent
+		\textit{On rappelle que vérifier l'égalité pour des valeurs de $x$ arbitraires 
+		ne suffit pas à justifier que l'égalité est valable pour tout $x$}.
+		\item En déduire les éventuels antécédents de $y=0$ par $f$.
+		\item L'affirmation suivante est-elle vraie ou fausse ? Justifier. \newline \noindent
+		\og L'image d'un nombre $x$ quelconque par la fonction $f$ est nécessairement supérieure ou égale à -1 \fg.
+	\end{enumerate}
+}{exe:5}{
+	\begin{enumerate}
+		\item $f(0)=-1$.
+		\item Par double distributivité, $f(x) = x^2 + x - x - 1 = x^2 - 1$.
+		\item $x^2-1 = 0 \iff (x-1)(x+1) = 0 \iff (x=1) \text{ ou } (x=-1)$
+		(un produit est nul si au moins un de ses facteurs est nul).
+		\item On sait que $x^2 \geq 0$, donc $f(x) = x^2 - 1 \geq 0 - 1 = -1$.
+	\end{enumerate}
+}
+
+\newpage
+\fancyhead[C]{\textbf{Solutions}}
+\shipoutAnswer
+
+
+\end{document}

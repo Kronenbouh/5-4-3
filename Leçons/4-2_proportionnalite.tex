@@ -1,0 +1,232 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{Leçon deux : proportionnalité}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Reconnaître une situation de proportionnalité}
+
+\dfn{}{
+	Deux grandeurs sont proportionnelles si les valeurs de l'une s'obtiennent en multipliant les valeurs de l'autre par un même nombre 
+	appelé coefficient de proportionnalité.
+}{}
+
+\meth{}{
+	Pour déterminer si deux grandeurs représentées dans un tableau sont proportionnelles, 
+	on peut calculer les quotients des valeurs prises par ces grandeurs et les comparer.
+	Si tous les quotients sont égaux, alors les grandeurs sont proportionnelles.
+}{}
+
+\ex{}{
+On s'intéresse à deux situations représentées dans deux tableaux. \newline
+
+\begin{minipage}{0.43\textwidth}
+	\begin{center}
+		\begin{tabular}{c | c | c | c}
+		Grandeur 1 & 13 & 15 & 20 \\
+		\hline
+		Grandeur 2 & 67,6 & 78 & 104
+		\end{tabular}
+		
+		\[ \dfrac{67,6}{13} = \dfrac{78}{15} = \dfrac{104}{20} = 5,2 \]
+		
+		C'est donc une situation de proportionnalité.
+	\end{center}
+\end{minipage}
+\hfill
+\vline
+\hfill
+\begin{minipage}{0.48\textwidth}
+	\begin{center}
+		\begin{tabular}{c | c | c}
+		Grandeur 1 & 5 & 12 \\
+		\hline
+		Grandeur 2 & 8 & 21
+		\end{tabular}
+		
+		\[ \dfrac85 = 1,6 \qquad \text{et} \qquad \dfrac{21}{12} = 1,75 \]
+	
+		Ce n'est donc pas une situation de proportionnalité.
+	\end{center}
+\end{minipage}
+
+}{}
+
+\prop{}{
+Deux grandeurs sont proportionnelles si, et seulement si, 
+leur représentation dans un repère orthonormé est une droite passant par l'origine.
+}{}
+
+\ex{}{
+~\\
+\begin{minipage}{0.48\textwidth}
+	\begin{tikzpicture}[domain=0:3.33, x=1cm, y =1cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (4,4);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (4.3,0) node[right] {temps (h)};
+	    \draw[->] (0,0) -- (0,4.3) node[above] {distance (km)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,3,4}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,5,...,40}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,1.2*\x);
+	  % \x r means to convert '\x' from degrees to _r_adians:
+	\end{tikzpicture} \newline
+	A vitesse constante, le nombre de kilomètres parcourus par un cycliste est proportionnel au temps.
+\end{minipage}
+\hfill
+\vrule
+\hfill
+\begin{minipage}{0.48\textwidth}
+	\begin{tikzpicture}[domain=0:2, x=1cm, y =0.5cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.25cm, gray!30] (0,0) grid (4,8);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (4.3,0) node[right] {temps (h)};
+	    \draw[->] (0,0) -- (0,8.3) node[above] {bactéries};
+	
+	    % x ticks
+	    \foreach \x in {1,2,3,4}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {2,4,8}
+	        \draw (0.1,\y) -- (-0.1,\y)
+	              node[left] {\y};
+	
+	  \draw[color=black]    plot (\x,2*2^\x);
+	  % \x r means to convert '\x' from degrees to _r_adians:
+	\end{tikzpicture} \newline
+	La croissance d'une colonie de bactéries n'est pas proportionnelle au temps.
+\end{minipage}
+
+}{}
+
+\section{Calculer un quatrième proportionnel}
+
+\meth{}{
+
+Dans une situation de proportionnalité, lorsque trois valeurs $a, b$ et $c$ sont connues et que l'on cherche 
+une quatrième valeur $x$, comme illustré dans la table ci-dessous :
+
+\begin{tikzpicture}
+  \node (row1) at (0,0.5) {
+    \begin{tabular}{c c}
+      $a$ & $c$ \\
+      \hline
+    \end{tabular}
+  };
+
+  \node (row2) at (0,0) {
+    \begin{tabular}{c c}
+      $b$ & $x$
+    \end{tabular}
+  };
+
+  \draw (0, 0.70) -- (0,-0.20);
+  \draw[->, thick]
+    (row1.east)
+      to[out=0, in=0, looseness=1.5]
+      node[right] {$\times \dfrac{b}{a}$}
+    (row2.east);
+\end{tikzpicture}
+
+\noindent
+On peut utiliser la règle de trois ou l'égalité des produits en croix.
+
+\begin{itemize}
+	\item
+	Règle de trois : $ x = c \times \dfrac{b}{a} $.
+	\item
+	Egalité des produits en croix : $x \times a = c \times b \text{ donc } x = \dfrac{c \times b}{a}$.
+\end{itemize}
+
+}{}
+
+\ex{}{
+	Sur une carte, 4 cm représentent 9 km dans la réalité. On se demande combien 7 cm représentent en réalité.
+	
+	\begin{tikzpicture}
+	  \node (row1) at (0,0.5) {
+	    \begin{tabular}{c c c}
+	      Carte (cm) & $4$ & $7$ \\
+	      \hline
+	    \end{tabular}
+	  };
+	
+	  \node (row2) at (0,0) {
+	    \begin{tabular}{c c c}
+	      Réel (km)~~ & $9$ & $x$
+	    \end{tabular}
+	  };
+	
+	  \draw (0.5, 0.70) -- (0.5,-0.20);
+	  \draw (1.10, 0.70) -- (1.10,-0.20);
+	  \draw[->, thick]
+	    (row1.east)
+	      to[out=0, in=0, looseness=1.5]
+	      node[right] {$\times \dfrac{9}{4}$}
+	    (row2.east);
+	\end{tikzpicture}
+	
+	\noindent
+	\textbf{Règle de trois :} $x = 7 \times \dfrac94 = \dfrac{63}4 = 15,75$ km. \\
+	\noindent
+	\textbf{Egalité des produits en croix} : $x \times 4 = 7 \times 9 \text{ donc } x = \dfrac{7 \times 9}{4} = 15,75$ km.
+}{}
+
+\section{Utiliser des pourcentages}
+
+\meth{}{
+
+Calculer $x \%$ d'une quantité revient à multiplier cette quantité par $\dfrac{x}{100}$. 
+Pour calculer un pourcentage, on peut utiliser un tableau de proportionnalité 
+ou exprimer la grandeur sous forme d'une fraction avec un dénominateur égal à 100.
+
+}{}
+
+\ex{}{
+\begin{enumerate}
+	\item
+	Dans une classe de 25, $20 \%$ des élèves fêtent leur anniversaire en été.
+	Le nombre d'élèves nés durant l'été est donc de :
+	\[ 25 \times \dfrac{20}{100} = \dfrac{500}{100} = 5 , \]
+	soit 5 élèves.
+	
+	\item
+	Dans un croissant de 50 grammes, il y a environ 6 grammes de sucres, la proportion de sucre est donc de $\dfrac6{50}$.
+	Pour transformer cette fraction en pourcentage on multiplie numérareur et dénominateur par 2 :
+	\[ \dfrac6{50} = \dfrac{6 \times 2}{50 \times 2} = \dfrac{12}{100} = 12 \% . \]
+	
+	\item
+	Sur 135 élèves de $3^{e}$, 114 ont obtenu le brevet. 
+	Pour connaitre le pourcentage d'élèves diplômés, on utilise un tableau de proportionnalité :
+	\begin{tabular}{| c | c | c |}
+		\hline
+		Elèves diplômés & 114 & $x$ \\
+		\hline
+		Elèves de $3^{e}$ & 135 & 100 \\
+		\hline
+	\end{tabular} \newline
+	\hspace{2mm}
+	On conclut en utilisant une des règles vue précédemment : $x = \dfrac{114 \times 100}{135} \approx 84,4 \%$.
+\end{enumerate}
+}{}
+
+\end{document}

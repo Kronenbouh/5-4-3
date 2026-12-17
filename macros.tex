@@ -1,0 +1,72 @@
+%!TEX encoding = UTF8
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\thm}[3]{\begin{theorem}[#1]\label{#3}#2\end{theorem}}
+\newcommand{\prop}[3]{\begin{proposition}[#1]\label{#3}#2\end{proposition}}
+\newcommand{\regl}[3]{\begin{regle}[#1]\label{#3}#2\end{regle}}
+\newcommand{\capart}[3]{\begin{capa}[#1]\label{#3}#2\end{capa}}
+\newcommand{\meth}[3]{\begin{methode}[#1]\label{#3}#2\end{methode}}
+\newcommand{\ex}[3]{\begin{exemple}[#1]\label{#3}#2\end{exemple}}
+\newcommand{\dfn}[3]{\begin{definition}[#1]\label{#3}#2\end{definition}}
+\newcommand{\nt}[1]{\begin{remarque}#1\end{remarque}}
+\newcommand{\nomen}[1]{\begin{nomenclature}#1 \end{nomenclature}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% EXERCISE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\renewcommand{\ExerciseHeader}{
+	\textbf{
+		Exercice \theExercise.
+	}
+	\ifnum\ExerciseDifficulty=0
+	\else
+		(\theExerciseDifficulty)
+	\fi
+}
+
+\newcommand{\exe}[4]{
+	\begin{Exercise}[title=#1, label=#3]
+		\if\relax\detokenize\expandafter{\ExerciseTitle}\relax
+		\else
+		\marginpar{\mbox{[\quad/\ExerciseTitle]}}
+		\fi
+		#2
+	\end{Exercise}
+	\begin{Answer}[ref=#3]
+		#4
+	\end{Answer}
+}
+
+\renewcommand{\AnswerHeader}{
+	\centerline{\textbf{
+	Exercice \ExerciseHeaderNB
+	}}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MISC
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% flemme
+\newcommand{\ssi}{si, et seulement si,~}
+\newcommand{\et}{\qquad \text{et} \qquad}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\sep}{\, ; \,}
+
+% parenthesis, brackets and stuff
+\newcommand{\bigpar}[1]{\bigl( #1 \bigr)}
+\newcommand{\Bigpar}[1]{\Bigl( #1 \Bigr)}
+\newcommand{\set}[1]{\{ #1 \}}
+
+% check box, source : https://tex.stackexchange.com/questions/16000/creating-boxed-check-mark
+\newcommand{\checkbox}{\makebox[0pt][l]{$\square$}\raisebox{.15ex}{\hspace{0.1em}$\checkmark$}}
+
+% Vecteurs
+\renewcommand{\vec}[1]{\overrightarrow{#1}}
+
+% Opérateurs
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}

@@ -1,0 +1,283 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\newcolumntype{d}[1]{>{\centering\arraybackslash}m{#1\linewidth}}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{DS n°4a : nombres relatifs (1)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Les exercices \ref{exe:comparaison_a}, \ref{exe:placement_a}, \ref{exe:tabl_a} et \ref{exe:axe_a}
+	peuvent être fait entièrement sur la feuille d'évaluation. 
+	Écrire son nom avant de rendre le sujet pour qu'ils soient corrigés.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Compléter les inégalités ci-dessous avec les signes $<$ ou $>$ :
+	\begin{align*}
+		-9 \dots -11 \qquad 6 \dots -8 \qquad -0.38 \dots -0.308 \qquad -5.2 \dots -5
+	\end{align*}
+}{exe:comparaison_a}{
+
+}
+
+\exe{4}{
+	On donne le repère orthogonal ci-dessous :	
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.2, 
+			xmax=5.2, 
+			ymin=-5.2, 
+			ymax=5.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-5, -4, ..., 5},
+			clip=true,
+			x=1cm,
+			y=1cm,
+			]
+		\node[left] at (axis cs:0,-.4) {$O$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Placer deux points, $A$ et $B$ dans le repère, de telle sorte qu'ils soient symétriques l'un de l'autre 
+		par rapport au point $O$.
+		\item Donner les coordonnées des points $A$ et $B$, que constatez-vous ?
+		\item Placer le point $C$ dont l'abscisse est celle du point $A$ et l'ordonnée celle du point $B$.
+		\item Donner les coordonnées du point $D$, milieu du segement $[AC]$.
+	\end{enumerate}
+}{exe:placement_a}{
+
+}
+
+\exe{4}{
+	Compléter le tableau ci-dessous (plusieurs réponses sont possibles) :
+	\renewcommand{\arraystretch}{1.4}
+	\begin{center}
+	\begin{tabular}{|l|*{4}{d{0.05}|}}
+		\hline
+		Nombre & -7 & & 1,5 &  \\
+		\hline
+		Opposé du nombre & & 4 & & \\
+		\hline
+		Valeur absolue & & & & 8 \\
+		\hline
+	\end{tabular}
+	\end{center}
+}{exe:tabl_a}{
+
+}
+
+\newpage
+
+\exe{2}{
+	On donne l'axe gradué ci-dessous :
+	\begin{center}
+	\vspace{1cm}
+	\begin{tikzpicture}
+		\draw[black,->] (-7.2,0) -- (7.2,0);
+		\foreach \i in {-7,-6,...,7} {
+			\draw[black] (\i,-0.1) -- (\i,0.1);
+			\node[below] at (\i,-0.1) {\i};
+		}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Ambroise a placé les différentes lettres de son prénom sur cet axe. 
+		S'il lit les abscisses des lettres de son prénom, il obtient \og 2 \sep 5 \sep -3 \sep -2 \sep 0 \sep 7 \sep -6 \sep -4 \fg.
+		Placer les différentes lettres sur l'axe.
+		\item Choisir un mot français et donner le codage de ce mot en utilisant cet axe. \\
+		\textit{Codage :}
+	\end{enumerate}
+}{exe:axe_a}{
+
+}
+
+\exe{4}{
+	Huit élèves d'une classe comparent leurs notes au dernier devoir d'histoire-géographie. 
+	Ils décident de calculer l'écart entre leurs notes et la note de Bahar.
+	Les écarts sont :
+	\[ -2 \sep 4 \sep 8 \sep -5 \sep -6 \sep 1 \sep 0 \sep -4 \]
+	\begin{enumerate}
+		\item Sachant qu'il n'y a ni note négative, ni note supérieure à 20/20, 
+		est-t-il possible que la note de Bahar soit 13/20 ? Expliquer.
+		\item On suppose que Bahar a 11/20. Donner la plus haute note et la plus basse note.
+		\item Quelle note correspond au plus petit écart à la note de Bahar ?
+		\item Calculer la moyenne des huit élèves à ce devoir.
+	\end{enumerate}
+}{exe:notes_a}{
+
+}
+
+\exe{2}{
+	Je suis un nombre entier relatif, 
+	je suis compris entre –1 432 et –1 421 
+	et la somme de mes chiffres est un nombre pair et multiple de 3. 
+	Qui suis-je ?
+}{exe:devin_a}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{DS n°4b : nombres relatifs (1)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	\item 
+	Les exercices \ref{exe:comparaison_b}, \ref{exe:placement_b}, \ref{exe:tabl_b} et \ref{exe:axe_b}
+	peuvent être fait entièrement sur la feuille d'évaluation. 
+	Écrire son nom avant de rendre le sujet pour qu'ils soient corrigés.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Compléter les inégalités ci-dessous avec les signes $<$ ou $>$ :
+	\begin{align*}
+		-7 \dots -5 \qquad -6 \dots 4 \qquad -0.407 \dots -0.47 \qquad -2 \dots -2.4
+	\end{align*}
+}{exe:comparaison_b}{
+
+}
+
+\exe{4}{
+	On donne le repère orthogonal ci-dessous :	
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			xmin = -5.2, 
+			xmax=5.2, 
+			ymin=-5.2, 
+			ymax=5.2,
+			axis x line=middle,
+			axis y line=middle, 
+			axis line style=->,
+			grid=both,
+			grid style = {opacity=.5},
+			xtick={-5, -4, ..., 5},
+			ytick={-5, -4, ..., 5},
+			clip=true,
+			x=1cm,
+			y=1cm,
+			]
+		\node[left] at (axis cs:0,-.4) {$O$};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Placer deux points, $A$ et $B$ dans le repère, de telle sorte qu'ils soient symétriques l'un de l'autre 
+		par rapport au point $O$.
+		\item Donner les coordonnées des points $A$ et $B$, que constatez-vous ?
+		\item Placer le point $C$ dont l'abscisse est celle du point $B$ et l'ordonnée celle du point $A$.
+		\item Donner les coordonnées du point $D$, milieu du segement $[AC]$.
+	\end{enumerate}
+}{exe:placement_b}{
+
+}
+
+\exe{4}{
+	Compléter le tableau ci-dessous (plusieurs réponses sont possibles) :
+	\renewcommand{\arraystretch}{1.4}
+	\begin{center}
+	\begin{tabular}{|l|*{4}{d{0.05}|}}
+		\hline
+		Nombre & -4 & & 2,5 &  \\
+		\hline
+		Opposé du nombre & & 8 & & \\
+		\hline
+		Valeur absolue & & & & 3 \\
+		\hline
+	\end{tabular}
+	\end{center}
+}{exe:tabl_b}{
+
+}
+
+\newpage
+
+\exe{2}{
+	On donne l'axe gradué ci-dessous :
+	\begin{center}
+	\vspace{1cm}
+	\begin{tikzpicture}
+		\draw[black,->] (-7.2,0) -- (7.2,0);
+		\foreach \i in {-7,-6,...,7} {
+			\draw[black] (\i,-0.1) -- (\i,0.1);
+			\node[below] at (\i,-0.1) {\i};
+		}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Ambroise a placé les différentes lettres de son prénom sur cet axe. 
+		S'il lit les abscisses des lettres de son prénom, il obtient \og -2 \sep -5 \sep 3 \sep 2 \sep 0 \sep -7 \sep 6 \sep 4 \fg.
+		Placer les différentes lettres sur l'axe.
+		\item Choisir un mot français et donner le codage de ce mot en utilisant cet axe. \\
+		\textit{Codage :}
+	\end{enumerate}
+}{exe:axe_b}{
+
+}
+
+\exe{4}{
+	Huit élèves d'une classe comparent leurs notes au dernier devoir d'histoire-géographie. 
+	Ils décident de calculer l'écart entre leurs notes et la note de Bahar.
+	Les écarts sont :
+	\[ -4 \sep 2 \sep 7 \sep -9 \sep -2 \sep 1 \sep 3 \sep 0 \]
+	\begin{enumerate}
+		\item Sachant qu'il n'y a ni note négative, ni note supérieure à 20/20, 
+		est-t-il possible que la note de Bahar soit 14/20 ? Expliquer.
+		\item On suppose que Bahar a 12/20. Donner la plus haute note et la plus basse note.
+		\item Quelle note correspond au plus petit écart à la note de Bahar ?
+		\item Calculer la moyenne des huit élèves à ce devoir.
+	\end{enumerate}
+}{exe:notes_b}{
+
+}
+
+\exe{2}{
+	Je suis un nombre entier relatif, 
+	je suis compris entre –1 431 et –1 420
+	et la somme de mes chiffres est un nombre pair et multiple de 5. 
+	Qui suis-je ?
+}{exe:devin_b}{
+
+}
+
+\end{document}

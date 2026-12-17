@@ -1,0 +1,226 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/3_prep/}}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\hspace{0.5cm} \textbf{Préparation au DS n°6}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+%	\item 
+%	\textbf{Les exercices \ref{exe:transla_a} et \ref{exe:serie_a}} peuvent être faits entièrement sur la feuille d'évaluation. 
+%	Écrire son nom avant de rendre le sujet pour qu'il soit 	corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{}{
+	Le schéma ci-dessous représente la tour de Pise (connue pour son défaut de construction : elle penche).
+	La hauteur de la tour est de 56 mètres.
+	Afin d'estimer l'inclinaison de la tour \textbf{par rapport à la verticale} un ingénieur se place au point $T$,
+	distant de 56 mètres de la base de la tour (le point $I$).
+	Il mesure, entre ce point et le sommet de la tour, un angle $\widehat{ITS}$ de 47,1\degree.
+	\begin{center}
+		\includegraphics[width=0.6\linewidth]{pise}
+	\end{center}
+	\begin{enumerate}
+		\item Donner la mesure de l'angle $\widehat{TIS}$ entre le sol et la tour. Justifier.
+		\item En déduire l'inclinaison de la tour par rapport à la verticale.
+	\end{enumerate}
+}{exe:1}{
+	\begin{enumerate}
+		\item Le triangle $IST$ étant isocèle en $I$, on a $\widehat{IST} = \widehat{ITS} = 47,1\degree$.
+		On conclut que $\widehat{SIT} = 180 - 2 \times 47,1 = 85,8 \degree$.
+		\item Il suffit de complémenter l'angle $\widehat{SIT}$ à un angle droit, on obtient $4,2\degree$.
+	\end{enumerate}
+}
+
+\exe{}{
+	$PAGE$ est un rectangle de centre $O$ tel que $PA = 5 \text{ cm}$ et $PG = 6 \text{ cm}$.
+	\begin{enumerate}
+		\item Faire une construction en vraie grandeur du rectangle $PAGE$.
+		\item Que peut-on dire des longueurs $OA$, $OG$, $OP$ et $OE$ ? Justifier.
+		\item 
+		\begin{enumerate}
+			\item Tracer le cercle de centre $P$ passant par $E$ : il coupe $[PA]$ en $L$.
+			\item Tracer le cercle de centre $E$ passant par $P$ : il coupe $[EG]$ en $I$.
+			\item Tracer le quadrilatère $PLIE$.
+			\item Quelle est la nature du quadrilatère $PLIE$ ? Justifier.
+		\end{enumerate}
+	\end{enumerate}
+}{exe:2}{
+	\begin{enumerate}
+		\item Voir construction en fin de solution.
+		\item $PAGE$ est en particulier un parallélogramme, donc ses diagonales se coupent en leurs milieux.
+		Une double application du théorème de Pythagore fournit $AE = PG = 6$ donc $OA=OE=OP=OG=3$.
+		\item 
+		\begin{enumerate}
+			\item Voir construction en fin de solution.
+			\item Idem.
+			\item Idem.
+			\item $PL = PE = EI$. Une double application du théorème de Pythagore permet de conclure que $PL = LI$.
+			$PLIE$ est donc un losange avec un angle droit, c'est un carré.
+		\end{enumerate}
+	\end{enumerate}
+	\begin{center}
+		\includegraphics[width=0.6\linewidth]{PLIE}
+	\end{center}
+}
+
+\newpage
+
+\exe{}{
+	On considère la figure ci-dessous.
+	\begin{center}
+		\includegraphics[width=0.6\linewidth]{cercles}
+	\end{center}
+	\begin{enumerate}
+		\item Quelle est la nature du quadrilatère $ABCD$ ? Justifier.
+		\item On suppose que les deux cercles ont des diamètres respectifs de 10 et 6.
+		On suppose de plus que l'angle $\widehat{BDA}$ a pour mesure 90\degree.
+		Donner la mesure du segment $[BC]$. Justifier.
+	\end{enumerate}
+}{exe:3}{
+	\begin{enumerate}
+		\item Comme les sommets opposés du quadrilatère sont chacun sur un diamètre du même cercle, 
+		ses diagonales se coupent en leur milieu, et le quadrilatère est un parallélogramme.
+		\item Le triangle $ADO$ est rectangle en $D$ donc $AO^2=AD^2+OD^2$ soit $OD^2 = 16$ donc $OD=4$.
+		On conclut que $BC=4$ car le quadrilatère est un parallélogramme. 
+	\end{enumerate}
+}
+
+\exe{}{
+	\textit{D'après DNB Métropole, La Réunion, Antilles-Guyane, 2013}. \newline \noindent
+	\begin{minipage}{0.49\textwidth}	
+		On considère l'hexagone régulier représenté ci-contre.
+		Chaque sommet de l'hexagone est obtenu à partir d'un sommet voisin par une rotation d'angle constant.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\textwidth}
+		\includegraphics[width=0.6\linewidth]{hexa}
+	\end{minipage}
+	\begin{enumerate}
+		\item Que peut-on dire des cinq triangles constituant l'hexagone ? Justifier.
+		\item Donner la mesure de l'angle $\widehat{ABC}$. Justifier.
+	\end{enumerate}
+}{exe:4}{
+	\begin{enumerate}
+		\item Les trianges sont tous égaux (leurs côtés sont deux à deux égaux) et tous isocèles en $O$.
+		\item L'angle central est partagé en cinq angles égaux, soit $360 \div 5 = 72\degree$.
+		Ainsi, les angles $\widehat{OBA}$ et $\widehat{OBC}$ sont de même mesure égale à $\dfrac{180-72}{2} = 54\degree$.
+		L'angle $\widehat{ABC}$ a donc pour mesure 108\degree.
+	\end{enumerate}
+}
+
+\exe{}{
+	\textit{D'après DNB Métropole, La Réunion, Mayotte, 2010}. \newline \noindent
+	\begin{minipage}{0.49\textwidth}
+		Dans la figure ci-contre :
+		\begin{itemize}
+		\item $ABCD$ est un carré de côté 9 cm ;
+		\item les segments de même longueur sont codés.
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.49\textwidth}
+		\includegraphics[width=0.6\linewidth]{octo}
+	\end{minipage}
+	
+	\begin{enumerate}
+		\item Reproduire la figure en vraie grandeur.
+		\item Justifier que les triangles $API$, $JBK$, $ODN$ et $MCL$ sont des triangles égaux.
+		\item
+		\begin{enumerate}
+			\item Calculer $JK$.
+			\item L’octogone $IJKLMNOP$ est-il un octogone régulier ? Justifier la réponse.
+			\item Calculer l’aire de l’octogone $IJKLMNOP$.
+		\end{enumerate}
+		\item Les diagonales du carré $ABCD$ se coupent en $S$.
+		\begin{enumerate}
+			\item Tracer sur la figure en vraie grandeur le cercle de centre S et de diamètre 9 cm.
+			\item Le disque de centre S et de diamètre 9 cm a-t-il une aire supérieure à l’aire de l’octogone ?
+			Justifier la réponse. \newline \noindent
+			\textit{On approchera $\pi$ par $3,14$}
+		\end{enumerate}
+	\end{enumerate}
+}{exe:5}{
+	\begin{enumerate}
+		\item Non traité
+		\item $ABCD$ est un carré donc $\widehat{\text{ABC}} = 90\degres$ et de même pour les autres coins de la figure.
+		Les triangles ont deux à deux un angle de même mesure (90 \degree) 
+		compris entre deux côtés de mêmes mesures, ils sont donc égaux.
+		\begin{enumerate}
+			\item  
+			le triangle $JBC$ est un triangle rectangle en B et d'après le théorème de Pythagore :
+			\[ JK^2 = JB^2 + BK^2 = 3^2 + 3^2 = 9 + 9 = 18 . \] 
+			On en déduit que :
+			
+			\[ JK = \sqrt{18} = \sqrt{9 \times 2} = \sqrt{9} \times \sqrt 2 = 3\sqrt 2 \text{ cm}. \]
+			
+			\item On a $IJ  = 3$ et $JK = 3\sqrt 2$ : deux côtés n'ont pas la même longueur : l'octogone n'est pas régulier.
+			\item L'aire du triangle rectangle isocèle $JBK$ est égale à $\dfrac{3 \times 3}{2} = \dfrac92$.
+			L'aire de l'octogone est égale à celle du carré original moins l'aire de 4 triangles rectangles isocèles identiques, soit :
+			$9^2 - 4 \times \dfrac92 = 81 - 2 \times 9 = 81 - 18 = 63~\left(\text{cm}^2\right)$.
+		\end{enumerate}
+		\item
+		\begin{enumerate}
+			\item Non traité.
+			\item L'aire du disque de centre S et de rayon $\dfrac92 = 4,5$~(cm) est en cm$^2$ : 
+			$4,5^2 \times \pi = 20,25\pi \approx 63,6$ 
+			Conclusion : l'aire du disque est supérieure à celle de l'octogone.
+		\end{enumerate}
+	\end{enumerate}
+}
+
+\exe{}{
+	\textit{Bonus (dur)}
+	Un carreleur a réalisé une mosaïque carrée de 1 mètre de côté en utilisant :
+	\begin{itemize}
+		\item des carreaux noirs de forme carrée ;
+		\item des carreaux rouges de forme rectangulaire de 10 cm de longueur et de 5 cm de largeur.
+	\end{itemize}
+	Il n'y a aucun espace entre les carreaux (voir schéma ci-dessous).
+	\begin{center}
+		\includegraphics[width=0.6\linewidth]{carrelage}
+	\end{center}
+	Les carreaux rectangulaires sont vendus par paquets de 40 carreaux et les carreaux carrés sont vendus par paquets de 50 carreaux.
+	\begin{enumerate}
+		\item Combien mesure le côté des carreaux noirs?
+		\item Combien de paquets de carreaux rouges et de carreaux noirs a-t-il dû acheter ? Donner une approximation.
+	\end{enumerate}
+}{exe:6}{
+	\begin{enumerate}
+		\item On remarque que la combinaison d'un rectangle et de quatre carrés forme un carré de côté 10 cm.
+		Ainsi, le côté $c$ d'un carré est tel que $2 \times c + 5 = 10$ soit $c=2,5 \text{ cm}$.
+		\item Un motif élémetaire est composé de deux rectangles (assemblés en T) 
+		avec deux carrés noirs aux angles du T.
+		On peut réaliser tout le pavage avec ce motif. 
+		L'aire du motif est égale à $10 \times 5 \times 2 + (2,5)^2 \times 2 = 100 + 12,5 = 112,5 = \dfrac{225}2 \text{ cm}^2$.
+		Si on veut couvrir un sol de $1 \text{ m}^2 = 10^4 \text{ cm}^2$ 
+		on a donc besoin de $10^4 \div  \dfrac{225}2 = 2 \times 10^4 \div 225 \approx 88,9$ tels motifs, soit au moins 89, 
+		donc 178 rectangles et 178 carrés. 
+		Il faut donc $178 \div 40 = 4,45$ soit 5 paquets de carreaux rectangles 
+		et $178 \div 50 = 3,56$ soit 4 paquets de carreaux carrés (et des découpes).
+	\end{enumerate}
+}
+
+\newpage
+\fancyhead[C]{\textbf{Solutions}}
+\shipoutAnswer
+
+
+\end{document}

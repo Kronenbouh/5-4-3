@@ -1,0 +1,277 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{Leçon quatre : nombres relatifs}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Addition et soustraction}
+
+\dfn{Valeur absolue}{
+	La \textbf{valeur absolue} d'un nombre est égale :
+	\begin{itemize}
+		\item au nombre s'il est positif ;
+		\item à son opposé s'il est négatif.
+	\end{itemize}
+}{val_abs}
+
+\ex{}{
+	La valeur absolue de -4 est 4. La valeur absolue de 5 est 5.
+}{}
+
+\dfn{}{
+	Le \textbf{signe} d'un nombre est sa position relative à 0. 
+	Le signe est \textbf{négatif} (-) si le nombre est inférieur à zéro,
+	le signe est \textbf{positif} (+) si le nombre est supérieur à zéro.
+}{sign}
+
+\regl{}{
+	Pour additionner deux nombres relatifs de \textbf{même signe} :
+	\begin{enumerate}[label=(\roman*)]
+		\item on conserve le signe des deux nombres ;
+		\item on additionne les valeurs absolues des deux nombres.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item $-2 + -4 = - (2+4) = -6$ ;
+		\item 5 + 7 = 12
+	\end{enumerate}
+	\end{multicols}
+}{}
+
+\regl{}{
+	Pour additionner deux nombres relatifs de \textbf{signes opposés} :
+	\begin{enumerate}[label=(\roman*)]
+		\item on conserve le signe du nombre de plus grande valeur absolue ;
+		\item on soustraie la plus petite valeur absolue à la plus grande.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item $(-3) + 7 = (7 - 3) = 4$ ;
+		\item $1+(-5) = -(5-1) = -4$.
+	\end{enumerate}
+}{}
+
+\regl{}{
+	Pour soustraire un nombre relatif, on ajoute son opposé.
+}{regl:sous}
+
+\ex{}{
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item $5 - 3 = 5 + (-3) = (5-3) = 2$ ; 
+		\item $10 - (-12) = 10 + 12 = 22$.
+	\end{enumerate}
+	\end{multicols}
+}{}
+
+\regl{}{
+	Pour effectuer des additions et soustractions de nombres relatifs, on peut :
+	\begin{enumerate}[label=(\roman*)]
+		\item transformer les soustractions en additions (voir règle \ref{regl:sous}) ;
+		\item regrouper les nombres de \textbf{mêmes signes} entre eux.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	On veut calculer $D= (-5)+4(-8)+(-1)-2-7$. \newline \noindent
+	On transforme les soustractions en addition :
+	\[ D=(-5)+4(-8)+(-1) 27 D=(-5)+4+ 8 +(-1)+(-2)+(-7) \]
+	On regroupe les nombres positifs ensemble et les nombres négatifs ensemble :
+	\begin{align*}
+		D & = 4+8+(-5)+(-1)+(-2)+(-7) \\
+		& = 12 + (-15) =-3
+	\end{align*}
+}{}
+
+\section{Multiplication}
+
+\regl{des signes}{
+	\begin{enumerate}[label=(\roman*)]
+		\item le produit de deux nombres relatifs de \textbf{même signe} est positif ;
+		\item le produit de deux nombres relatifs de \textbf{signes opposés} est négatif.
+	\end{enumerate}
+}{regl-sign}
+
+\regl{}{
+	Pour calculer le produit de deux nombres relatifs, on détermine le signe puis on multiplie les valeurs absolues des deux nombres.
+}{}
+
+\newpage
+
+\ex{}{
+	\begin{multicols}{3}
+	\begin{enumerate}[label=(\alph*)]
+		\item $8 \times 3 = 24$ ;
+		\item $(-2) \times 6 = - (2 \times 6) = -12$ ;
+		\item $(-5) \times (-4) = 5 \times 4 = 20$.
+	\end{enumerate}
+	\end{multicols}
+}{}
+
+\nt{
+	Dans un produit de deux nombres relatifs, on peut changer l'ordre des facteurs : $4 \times (-6) = (-6) \times 4$.
+}
+
+\capart{}{
+	\begin{enumerate}[label=(\roman*)]
+		\item le produit d'un nombre relatif par 0 vaut toujours 0 !
+		\item Le produit d'un nombre relatif par $-1$ vaut son opposé.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item $(-50) \times 0 = 0$ ;
+		\item $3 \times (-1) = - 3$ ;
+		\item $(-5) \times (-1) = 5$ attention l'opposé d'un nombre négatif est positif.
+	\end{enumerate}
+}{}
+
+\meth{}{
+	Pour déterminer le signe d'un produit de plusieurs facteurs, on compte le nombre de facteurs \textbf{négatifs}.
+	\begin{enumerate}[label=(\roman*)]
+		\item si ce nombre est pair, alors le produit est positif ;
+		\item si ce nombre est impair, alors le produit est négatif ;
+	\end{enumerate}
+}{}
+
+\section{Division}
+
+\dfn{}{
+	$a$ et $b$ désignent des nombres relatifs avec $b \neq 0$.
+	Le \textbf{quotient} de $a$ par $b$, noté $\dfrac{a}{b}$, est le nombre qui, multiplié par $b$, est égal à $a$ :
+	\[ \dfrac{a}{b} \times b = a . \]
+}{}
+
+\ex{}{
+	\begin{multicols}{3}
+	\begin{enumerate}[label=(\alph*)]
+		\item $\dfrac52 \times 2 = 5$ ;
+		\item $\dfrac{-3}4 \times 4 = -3$ ;
+		\item $\dfrac3{-7} \times (-7) = 3$.
+	\end{enumerate}
+	\end{multicols}
+}{}
+
+\dfn{}{
+	On appelle \textbf{inverse} d'un nombre $a \neq 0$ le nombre $\dfrac1{a}$. C'est le seul nombre qui vérifie :
+	\[ a \times \dfrac1{a} = 1 . \]
+}{}
+
+\ex{}{
+	L'inverse de 2 est $\dfrac12$, l'inverse de $-4$ est $\dfrac1{-4}$.
+}{}
+
+\regl{}{
+	La règle des signes pour la division est la même que celle de la multiplication.
+}{}
+
+\regl{}{
+	Pour calculer le quotient de deux nombres relatifs, on commence par déterminer son signe, puis on divise les distances à zéro.
+}{}
+
+\ex{}{
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item On veut calculer $\dfrac6{-3}$. Le numérateur et le dénominateur sont de signes opposés donc le résultat sera négatif.
+		On calcule ensuite $6 \div 3 = 2$ et on obtient :
+		\[ \dfrac6{-3} = -2 . \]
+		\item On veut calculer $\dfrac{-27}{-9}$. Cette fois, numérateur et dénominateur ont même signe, le résultat sera positif.
+		Comme $9 \times 3 = 27 \Rightarrow 27 \div 9 = 3$ on obtient :
+		\[ \dfrac {-27}{-9} = 3 . \]
+	\end{enumerate}
+	\end{multicols}	
+}{}
+
+\nt{
+	En général, le quotient $\dfrac{a}{b}$ n'est pas un entier, c'est par exemple le cas de $\dfrac23 \approx 0,67$.
+	Dans ce cas, on privilégie la notation sous forme de fraction, comme $\dfrac23$, plutôt que de donner une valeur approchée.
+}
+
+\regl{}{
+	$a$ et $b$ désignent des nombres relatifs avec $b \neq 0$.
+	\[ \dfrac{-a}{-b} = \dfrac{a}{b} \qquad \qquad \dfrac{-a}{b} = \dfrac{a}{-b} = - \dfrac{a}{b} . \]
+}{}
+
+\ex{}{
+	\begin{enumerate}[label=(\alph*)]
+		\item $\dfrac{-3}2 = \dfrac3{-2} = - \dfrac32$ les trois quotients sont \textbf{négatifs} ; 
+		\item $\dfrac{-7}{-5} = \dfrac75$ les deux quotients sont \textbf{positifs}.
+	\end{enumerate}
+}{}
+
+\nt{
+	Pour $a$ et $b$ deux nombres, $b \neq 0$, diviser $a$ par $b$ revient à multiplier $a$ par l'inverse de $b$ :
+	\[ \dfrac{a}{b} = a \times \dfrac1{b} . \]
+}
+
+\section{Puissance}
+
+\dfn{}{
+	$a$ désigne un nombre relatif et $n$ désigne un nombre entier supérieur ou égal à 2. 
+	Le produit de $n$ facteurs égaux à $a$ se note $a^n$ et se lit \og $a$ exposant $n$ \fg.
+	On dit que ce produit est une \textbf{puissance} de $a$. \newline \noindent
+	Pour $a \neq 0$, le nombre $a^{-n}$ désigne l'inverse du nombre $a^n$.
+	\[ a^n = \underbrace{a \times \dots \times a}_{n \text{ facteurs}} \qquad a^{-n} = \dfrac1{a^n} . \]
+}{}
+
+\capart{}{
+	On convient que $a^1 = a$ et que $a^0 = 1$ si $a \neq 0$ ($0^0$ est une forme indéterminée).
+}{}
+
+\ex{}{
+	\[ (-3)^4 = \underbrace{(-3) \times (-3) \times (-3) \times (-3)}_{\text{4 facteurs}} = 81 
+	\qquad 2^{-3} = \dfrac1{2^3} = \dfrac18 \qquad 125^0 = 1 \]
+}{}
+
+\regl{}{
+	Si $a$ est un nombre \textbf{négatif}, alors le signe de $a^n$ est donné par la \textbf{parité} de $n$ : 
+	positif si $n$ est pair, négatif si $n$ est impair (c'est une conséquence de la règle des signes). 
+}{}
+
+\ex{}{
+	\[ (-2)^3 = (-2) \times (-2) \times (-2) = 4 \times (-2) = - 8
+	\qquad (-2)^4 = (-2) \times (-2) \times (-2) \times (-2) = 4 \times 4 = 16 \]
+	On regroupe les termes négatifs par paires.
+}{}
+
+\prop{}{
+	$n$ désigne un nombre entier positif :
+	\[ 10^n = \underbrace{10 \times \dots \times 10}_{n \text{ facteurs}} = 1\underbrace{0 \dots 0}_{n \text{ zéros}}
+	\qquad 10^{-n} = \dfrac1{10^n} = \underbrace{\dfrac1{10 \times \dots \times 10}}_{n \text{ facteurs}} 
+	= \underbrace{0,0 \dots 01}_{n \text{ chiffres après la virgule}} \]
+}{}
+
+\ex{}{
+	\[ 10^9 = 1\underbrace{000~000~000}_{\text{9 zéros}} 
+	\qquad 10^{-9} = \underbrace{0,000~000~001}_{\text{9 chiffres après la virgule}} \]
+}{}
+
+\dfn{}{
+	\textbf{L'écriture scientifique} d'un nombre décimal est son écriture sous la forme :
+	\[ \veps \times a \times 10^n , \]
+	où :
+	\begin{enumerate}[label=(\roman*)]
+		\item $veps = \pm 1$, c'est le signe du nombre ;
+		\item $a$ est un nombre décimal tel que $1 \leq a < 10$ ;
+		\item $n$ est un entier relatif.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	L'écriture scientifique de -175~000~000 est $-1,75 \times 10^6$. \newline \noindent
+	L'écriture scientifique de 0,000~000~038~3 est $3,83 \times 10^{-8}$.
+}{}
+
+\end{document}

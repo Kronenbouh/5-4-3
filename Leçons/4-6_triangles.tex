@@ -1,0 +1,162 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/Triangles/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{Leçon six : triangles}} 
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Propriétés générales}
+
+\prop{}{
+	Dans un triangle :
+	\begin{itemize}
+		\item
+		la somme des mesures des angles est égale à 180°;
+		\item
+		la longueur de chaque côté est inférieure à la somme des longueurs des deux autres côtés : 
+		pour vérifier qu’un triangle est constructible, 
+		on vérifie que la plus grande longueur est inférieure à la somme des deux autres.
+	\end{itemize}
+}{prop:p1}
+
+\dfn{}{
+	Un triangle isocèle est un triangle qui a deux côtés de même longueur.
+	On appelle sommet principal le point commun aux deux côtés de même longueur et base le côté opposé au sommet principal.
+}{}
+
+\prop{}{
+	~ \newline \noindent	
+	\begin{minipage}{0.65\linewidth}
+		Si un triangle $ABC$ est isocèle en $A$, alors les angles $\widehat{ABC}$ et $\widehat{ACB}$ 
+		ont même mesure. \newline \noindent	
+		Réciproquement, si $\widehat{ABC}$ et $\widehat{ACB}$ ont même mesure, alors le triangle $ABC$ est isocèle en A.
+	\end{minipage}
+	\hspace{0.05\textwidth}
+	\begin{minipage}{0.25\linewidth}
+		\includegraphics[width=3cm]{tgl1}
+	\end{minipage}
+}{}
+
+\prop{}{
+	Un triangle équilatéral est un triangle qui a trois côtés de même longueur.
+	\begin{itemize}
+		\item Si un triangle est équilatéral, alors ses trois angles ont pour mesure 60° ;
+		\item si les trois angles d’un triangle ont la même mesure, alors il est équilatéral.
+	\end{itemize}
+}{}
+
+\dfn{}{
+	~\newline \noindent	
+	\begin{minipage}{0.69\linewidth}
+		Soient deux droites $(d)$ et $(d’)$ et une droite sécante $(s)$ qui coupe $(d)$ et $(d’)$ en deux points $A$ et $B$.
+		Deux angles sont alternes-internes lorsque :
+			\begin{enumerate}[label=(\roman*)]
+				\item ils ont pour sommet $A$ et $B$ ;
+				\item ils sont situés de part et d’autre de la droite $(s)$ ;
+				\item ils sont entre les droites $(d)$ et $(d’)$.
+			\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.30\linewidth}
+		\includegraphics[width=0.65\textwidth]{sec1}
+	\end{minipage}
+}{}
+
+\prop{}{
+	~\newline \noindent	
+	\begin{minipage}{0.69\linewidth}
+		\begin{enumerate}[label=(\roman*)]
+			\item Si deux droites parallèles sont coupées par une sécante, 
+			alors les angles alternes-internes formés par ces droites ont la même mesure.
+			\item Si les angles alternes-internes formés par deux droites coupées par une sécante ont la même mesure, 
+			alors ces deux droites sont parallèles.
+		\end{enumerate}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.30\linewidth}
+		\includegraphics[width=0.65\textwidth]{sec2}
+	\end{minipage}
+}{}
+	
+\section{Triangles égaux}	
+
+\dfn{triangles égaux}{
+	On dit que deux triangles sont égaux lorsque leurs côtés sont deux à deux de même longueur.
+}{}
+
+\prop{}{
+	~\newline \noindent	
+	\begin{minipage}{0.64\linewidth}
+		Si deux triangles sont égaux, alors leurs angles sont deux à deux de même longueur.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.25\linewidth}
+		\includegraphics[width=4cm]{tgl2}
+	\end{minipage}
+}{}
+
+\nt{
+	Attention, la réciproque n'est pas nécessairement vraie.
+}
+
+\prop{}{
+	~\newline \noindent	
+	\begin{minipage}{0.64\linewidth}
+		Si deux triangles ont, deux à deux, un angle de même mesure 
+		compris entre deux côtés de même longueur, alors ils sont égaux.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.25\linewidth}
+		\includegraphics[width=4cm]{tgl3}
+	\end{minipage}	
+}{}
+
+\prop{}{
+	~\newline \noindent	
+	\begin{minipage}{0.64\linewidth}
+		Si deux triangles ont, deux à deux, un côté de même longueur 
+		compris entre deux angles de même mesure, alors ils sont égaux.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.25\linewidth}
+		\includegraphics[width=4cm]{tgl4}
+	\end{minipage}
+}{}
+
+\section{Triangles semblables}
+
+\dfn{triangles semblables}{
+	Deux triangles sont semblables lorsque leurs angles sont deux à deux de même mesure.
+}{}
+
+\nt{
+	Comme conséquence immédiate du premier point de la proposition \ref{prop:p1} on a la proposition ci-dessous.
+}
+
+\prop{}{
+	Deux triangles sont semblables si, et seulement si, ils ont deux paires d'angle deux à deux de même mesure.
+}{}
+
+\prop{}{
+	Si deux triangles $ABC$ et $EFG$ sont semblables, 
+	alors les longueurs des côtés opposés aux angles égaux sont proportionnelles : 
+	\[ \dfrac{EF}{AB} = \dfrac{EG}{AC} = \dfrac{FG}{BC} = k , \]
+	avec $k$ le coefficient de proportionnalité. 
+	\begin{itemize}
+		\item
+		Si $k<1$, alors $EFG$ est une réduction de $ABC$ de rapport $k$.
+		\item
+		Si $k>1$, alors $EFG$ est un agrandissement de $ABC$ de rapport $k$.
+	\end{itemize}
+	\begin{center}		
+		\includegraphics[width=8cm]{tgl5}
+	\end{center}
+}{}
+
+
+\end{document}

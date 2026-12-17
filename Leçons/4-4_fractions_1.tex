@@ -1,0 +1,158 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{Leçon quatre : fractions, addition, comparaison}} 
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Manipulation des fractions}
+
+\dfn{}{
+	$a$ et $b$ désignent deux nombres relatifs, avec $b \neq 0$.
+	\begin{itemize}
+		\item Le quotient de $a$ par $b$ est le nombre qui, multiplié par $b$, donne $a$.
+		On le note $a \div b$ ou $\dfrac{a}{b}$.
+		\item Si $a$ et $b$ sont des nombres \textbf{entiers}, on dit que $\dfrac{a}{b}$ est une \textbf{fraction}.
+	\end{itemize}
+}{}
+
+\ex{}{
+	Lorsqu'on multiplie $\dfrac54$ par 4, on trouve 5. On écrit $\dfrac54 \times 4 = 5$.
+}{}
+
+\prop{}{
+	Un quotient ne change pas si on multiplie ou divise son numérateur et son dénominateur 
+	par un même nombre non nul. \newline \noindent
+	Si $a, b$ et $k$ désignent trois nombres relatifs avec $b$ et $k$ non nuls, alors :
+	\[ \dfrac{a}{b} = \dfrac{a \times k}{b \times k} \et \dfrac{a}{b} = \dfrac{a \div k}{b \div k} . \]
+}{}
+
+\ex{}{
+	La fraction $\dfrac12$ est aussi égale à $\dfrac{1 \times 50}{2 \times 100} = \dfrac{50}{100}$. \newline \noindent
+	La fraction $\dfrac{14}{21}$ est aussi égale à $\dfrac{14 \div 7}{21 \div 7} = \dfrac23$.
+}{}
+
+\meth{}{
+	On dit que l'on \textbf{simplifie} une fraction lorsqu'on l'écrit avec un numérateur et un dénominateur 
+	de plus petites valeurs absolues.
+	Pour ce faire, on peut utiliser les critères de divisibilité.
+}{}
+
+\ex{}{
+	Les nombres 63 et -18 sont tous les deux divisibles par $9$, on peut donc simplifier la fraction $\dfrac{63}{-18}$ en $\dfrac{7}{-2}$.
+}{}
+
+\prop{Egalité des produits en croix}{
+	Si $a, b, c$ et $d$ désignent quatre nombres relatifs avec $b$ et $d$ non nuls alors :
+	\[ \text{Si } \dfrac{a}{b} = \dfrac{c}{d}, \text{ alors } ad = bc \qquad \qquad 
+	\text{Si } ad = bc, \text{ alors } \dfrac{a}{b} = \dfrac{c}{d} . \]
+}{}
+
+\ex{}{
+	Cette propriété permet de déterminer si deux fractions sont égales, 
+	ainsi les fractions $\dfrac{20}{35}$ et $\dfrac{24}{42}$ sont égales car $20 \times 42 = 840 = 24 \times 35$.
+}{}
+
+\section{Comparer des fractions}
+
+\regl{}{
+	Pour déterminer le signe d'une fraction, on utilise la règle des signes de la multiplication.
+}{}
+
+\ex{}{
+	La fraction $\dfrac{-5}{-8}$ est positive, on peut la réecrire $\dfrac58$. \newline \noindent
+	La fraction $-\dfrac{-6}{-7}$ est négative, on peut la réecrire $-\dfrac67$.
+}{}
+
+\regl{}{
+	\begin{itemize}
+		\item Un nombre positif est toujours supérieur à un nombre négatif.
+		\item Si deux nombres sont \textbf{positifs}, le plus grand est celui qui a \textbf{la plus grande valeur absolue} 
+		(distance à zéro).
+		\item Si deux nombres sont \textbf{négatifs}, le plus grand est celui qui a \textbf{la plus petite valeur absolue}.
+	\end{itemize}
+}{}
+
+\prop{}{
+	$a, b$ et $c$ désignent trois nombres \textbf{positifs} avec $c \neq 0$. \newline \noindent
+	Si $a < b$, alors $\dfrac{a}{c} < \dfrac{b}{c}$.
+}{}
+
+\nt{}{
+	Pour comparer deux fractions, on va donc devoir les réduire \textbf{au même dénominateur}.
+}
+
+\meth{}{
+	Soient $a, b, c$ et $d$ quatre entiers relatifs avec $b$ et $d$ non nuls. \newline \noindent
+	Pour trouver un dénominateur commun des fractions $\dfrac{a}{b}$ et $\dfrac{c}{d}$ 
+	on doit trouver un multiple commun de $b$ et $d$. 
+	Si on note $k$ ce multiplie commun, on transforme ensuite les deux fractions pour que leur dénominateur soit égal à $k$.
+}{}
+
+\ex{}{
+	On considère les fractions $\dfrac76$ et $\dfrac{11}9$. 
+	Un multiple commun de 6 et 9 est 18, avec $18 = 6 \times 3 = 9 \times 2$.
+	Selon ce qu'on a vu à la section précédente, on a :
+	\[ \dfrac76 = \dfrac{7 \times 3}{6 \times 3} = \dfrac{21}{18} \et 
+	\dfrac{11}9 = \dfrac{11 \times 2}{9 \times 2} = `\dfrac{22}{18} . \]
+	Comme $21 < 22$, on peut donc conclure que $\dfrac76 < \dfrac{11}9$.
+}{}
+
+\prop{}{
+	Soient $a$ et $b$ deux nombres relatifs. Si $a < b$ alors $-a > - b$.
+}{}
+
+\ex{}{
+	$6 < 8$ donc $-6 > -8$ ! Attention au changement de sens de l'inégalité lorsqu'on considère les nombres opposés.
+}{}
+
+\section{Additionner et soustraire des fractions}
+
+\regl{}{
+	Pour additionner (ou soustraire) deux fractions qui ont \textbf{le même dénominateur} :
+	\begin{itemize}
+		\item
+		on additionne (ou on soustrait) les numérateurs ;
+		\item
+		on \textbf{conserve} le dénominateur commun.
+	\end{itemize}
+	Si $a, b$ et $c$ désignent trois entiers relatifs avec $c \neq 0$, alors :
+	\[ \dfrac{a}{c} + \dfrac{b}{c} = \dfrac{a+b}{c} \et  \dfrac{a}{c} - \dfrac{b}{c} = \dfrac{a-b}{c} . \]
+}{}
+
+\ex{}{
+	$\dfrac74 + \dfrac94 = \dfrac{16}4 = 4$. Attention à ne pas additionner les dénominateurs entre eux !
+}{}
+
+\regl{}{
+	Pour additionner (ou soustraire) deux fractions qui n’ont pas le même dénominateur,
+	on doit d’abord \textbf{les écrire avec le même dénominateur}.
+}{}
+
+\ex{}{
+	On veut additionner $\dfrac25$ et $\dfrac74$. Ici, un dénominateur commun est $20$. On a donc :
+	\begin{align*}
+		\dfrac25 + \dfrac74 & = \dfrac{2 \times 4}{5 \times 4} + \dfrac{7 \times 5}{4 \times 5} \\
+		& = \dfrac{8}{20} + \dfrac{35}{20} \\
+		& = \dfrac{38}{20} = \dfrac{19}{10}
+	\end{align*}
+	La dernière étape du calcul étant une simplification de la fraction.
+}{}
+
+\nt{}{
+	On peut \textbf{toujours} trouver un dénominateur commun entre deux fractions en multipliant entre eux les dénominateurs.
+}
+
+\ex{}{
+	Un dénominateur commun de $\dfrac76$ et $\dfrac{11}9$ est $6 \times 9 = 63$.
+	Cependant, ce n'est pas le \og meilleur \fg{} dénominateur commun car sa valeur absolue est élevée,
+	on va donc devoir manipuler des \og grands \fg{} nombres. 
+	Le dénominateur commun 18 est plus aisé à manier.
+}{}
+
+\end{document}

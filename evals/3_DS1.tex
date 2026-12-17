@@ -1,0 +1,219 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{DS n°1a : arithmétique}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+% @see : https://coopmaths.fr/alea?uuid=8741f&id=3A13-1&n=4&d=10&s=2&s2=false&alea=QGJu&cd=1&cols=1
+\exe{4}{
+Effectuer les divisions euclidiennes suivantes. Donner le résultat sous la forme $a= b \times q + r$.
+
+\begin{enumerate}[itemsep=1em]
+	\item La division euclidienne de $26\,159$ par $9$.
+	\item La division euclidienne de $5\,298$ par $7$.
+	\item La division euclidienne de $865$ par $2$.
+	\item La division euclidienne de $6\,644$ par $9$.
+\end{enumerate}
+
+}{exe:euclid_a}{
+
+}
+
+\exe{4}{
+Décomposer les nombres ci-dessous en facteurs premiers.
+\[
+	A = 3234 \qquad
+	B = 48 \qquad
+	C = 630 \qquad
+	D = 924
+\]
+}{exe:decomp_a}{
+
+}
+
+\exe{3}{
+	\begin{enumerate}
+		\item Donner l'ensemble des diviseurs de 504 ;
+		\item Donner l'ensemble des diviseurs de 144 ;
+		\item Donner le plus grand diviseur commun de 504 et 144.
+	\end{enumerate}
+}{exe:diviseurs_a}{
+
+}
+
+\exe{3}{
+Pour chacun des nombres ci-dessous, préciser s'il est divisible par 2, 5 ou 9. Justifier.
+\[ 
+	A = 2 \times 3 \times 5 \times 7^{3} \times 11 \times 13^{2}\qquad
+	B =  3^{2} \times 5 \times 7 \times 11 \times 13^{2}\qquad
+\]
+}{exe:div_a}{
+
+}
+
+\exe{2}{
+	Préciser si les entiers ci-dessous sont premiers ou non. Justifier.
+	\[ 2~821 \et 229 \]
+}{exe:isprime_a}{
+
+}
+
+\exe{4}{
+	Deux planètes gravitent autour d'un même soleil.
+	La planète $A$ effectue une rotation complète en 140 jours.
+	La planète $B$ effectue une rotation complète en 175 jours.
+	\begin{enumerate}
+		\item Réaliser les décompositions en facteurs premiers de 140 et 175.
+		\item On suppose que les 2 planètes et le soleil sont alignés. 
+		Déterminer après combien de jours les 3 objets célestes seront à nouveau alignés.
+	\end{enumerate}
+}{exe:ppcm_a}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\setcounter{Exercise}{0}
+
+\newpage
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{DS n°1b : arithmétique}}
+\fancyhead[R]{\monthyeardate\today}
+
+% @see : https://coopmaths.fr/alea?uuid=8741f&id=3A13-1&n=4&d=10&s=2&s2=false&alea=5vNS&cd=1&cols=1
+\exe{4}{
+Effectuer les divisions euclidiennes suivantes. Donner le résultat sous la forme $a= b \times q + r$.
+
+\begin{enumerate}[itemsep=1em]
+	\item La division euclidienne de $979$ par $4$.
+	\item La division euclidienne de $21\,448$ par $7$.
+	\item La division euclidienne de $3\,295$ par $6$.
+	\item La division euclidienne de $3\,908$ par $7$.
+\end{enumerate}
+
+}{exe:euclid_b}{
+	\begin{align*}
+	979 &= 4 \times 244 + 3, &
+	21\,448 &= 7 \times 3\,064 + 0,\\
+	3\,295 &= 6 \times 549 + 1, &
+	3\,908 &= 7 \times 558 + 2.
+	\end{align*}
+}
+
+\exe{4}{
+Décomposer les nombres ci-dessous en facteurs premiers.
+\[
+	A = 1452 \qquad
+	B = 396 \qquad
+	C = 3850 \qquad
+	D = 594
+\]
+}{exe:decomp_b}{
+	\begin{align*}
+		A &= 1452 = 2^2 \times 3 \times 11^2,\\
+		B &= 396 = 2^2 \times 3^2 \times 11,\\
+		C &= 3850 = 2 \times 5^2 \times 7 \times 11,\\
+		D &= 594 = 2 \times 3^3 \times 11.
+	\end{align*}
+}
+
+\exe{3}{
+	\begin{enumerate}
+		\item Donner l'ensemble des diviseurs de 405 ;
+		\item Donner l'ensemble des diviseurs de 945 ;
+		\item Donner le plus grand diviseur commun de 405 et 945.
+	\end{enumerate}
+}{exe:diviseurs_b}{
+	\begin{enumerate}
+	
+	    \item Les diviseurs de $405$ sont :
+	    \[
+	    D(405)=\{1,3,5,9,15,27,45,81,135,405\}.
+	    \]
+	
+	    \item Les diviseurs de $945$ sont :
+	    \[
+	    D(945)=\{1,3,5,7,9,15,21,27,35,45,63,105,135,189,315,945\}.
+	    \]
+	
+	    \item Le plus grand diviseur commun de $405$ et $945$ est :
+	    \[
+	    \boxed{\operatorname{PGCD}(405,945)=135}.
+	    \]
+	
+	\end{enumerate}
+}
+
+\exe{3}{
+Pour chacun des nombres ci-dessous, préciser s'il est divisible par 2, 5 ou 9. Justifier.
+\[ 
+	A = 2^{3} \times 3 \times 5^{2} \times 11^{2} \times 13^{2}\qquad
+	B = 2 \times 3^{3} \times 5 \times 7^{3} \times 11^{3} \times 13^{2}\qquad
+\]
+}{exe:div_b}{
+
+}
+
+\exe{2}{
+	Préciser si les entiers ci-dessous sont premiers ou non. Justifier.
+	\[ 1~729 \et 227 \]
+}{exe:isprime_b}{s
+	$1~729 = 247 \times 7$, en revanche 227 est bien premier (tester la division euclidienne par 2, 3, 5, 7 
+}
+
+\exe{4}{
+	Deux planètes gravitent autour d'un même soleil.
+	La planète $A$ effectue une rotation complète en 154 jours.
+	La planète $B$ effectue une rotation complète en 110 jours.
+	\begin{enumerate}
+		\item Réaliser les décompositions en facteurs premiers de 154 et 110.
+		\item On suppose que les 2 planètes et le soleil sont alignés. 
+		Déterminer après combien de jours les 3 objets célestes seront à nouveau alignés.
+	\end{enumerate}
+}{exe:ppcm_b}{
+\begin{enumerate}
+
+    \item Décompositions en facteurs premiers :
+    \[
+    154 = 2 \times 77 = 2 \times 7 \times 11
+    \]
+    \[
+    110 = 2 \times 55 = 2 \times 5 \times 11
+    \]
+
+    \item Pour que les deux planètes et le Soleil soient à nouveau alignés
+    dans la même configuration, il faut attendre le plus petit multiple
+    commun de $154$ et $110$.
+
+    On calcule le plus petit multiple commun de 154 et 110, on repart des décompositions, en toute logique 
+    $2 \times 5 \times 11 \times 7 = 770$ est un multiple commun de 154 et 110 et il est le plus petit 
+    (remarquer qu'on a \og complété \fg{} les deux décomposition en ajoutant le \og facteur manquant \fg.
+
+    Ainsi, les trois objets célestes seront à nouveau alignés après :
+    \[
+    \boxed{770\text{ jours}}.
+    \]
+
+\end{enumerate}
+}
+
+\end{document}

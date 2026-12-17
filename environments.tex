@@ -1,0 +1,135 @@
+%!TEX encoding = UTF8
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\theoremstyle{definition}
+
+\newtheorem{theorem}{Théorème}
+\newtheorem{proposition}{Proposition}
+\newtheorem{regle}{Règle}
+\newtheorem{methode}{Méthode}
+\newtheorem*{capa}{Cas particulier}
+\newtheorem{exemple}{Exemple}
+\newtheorem{definition}{Définition}
+\newtheorem*{nomenclature}{Nomenclature}
+
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLOURFUL SETUPS : MDFRAMED SURROUND
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[framemethod=pgf]{mdframed}
+% def
+\mdfdefinestyle{definition}{
+	hidealllines=true,
+	leftline=true,
+	linecolor=blue,
+	linewidth=2pt,
+	innertopmargin=-4pt,
+	innerrightmargin=0,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=definition,
+]{definition}
+\surroundwithmdframed[
+	style=definition,
+]{definition*}
+
+% Nomenclature
+\mdfdefinestyle{nomenclature}{
+	hidealllines=true,
+	leftline=true,
+	linecolor=black,
+	linewidth=1pt,
+	innertopmargin=-4pt,
+	innerrightmargin=0,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=nomenclature,
+]{nomenclature}
+\surroundwithmdframed[
+	style=nomenclature,
+]{nomenclature*}
+
+% thm
+\mdfdefinestyle{theorem}{
+	linecolor=red,
+	linewidth=2pt,
+	roundcorner=4pt,
+	innertopmargin=-4pt,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=theorem,
+]{theorem}
+\surroundwithmdframed[
+	style=theorem,
+]{theorem*}
+
+% prop
+\mdfdefinestyle{proposition}{
+	linecolor=Peach,
+	linewidth=2pt,
+	roundcorner=4pt,
+	innertopmargin=-4pt,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=proposition,
+]{proposition}
+\surroundwithmdframed[
+	style=proposition,
+]{proposition*}
+
+% règle
+\mdfdefinestyle{regle}{
+	linecolor=Green,
+	linewidth=1pt,
+	roundcorner=4pt,
+	innertopmargin=-4pt,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=regle,
+]{regle}
+\surroundwithmdframed[
+	style=regle,
+]{regle*}
+
+% cas particulier
+\mdfdefinestyle{capa}{
+	linecolor=LimeGreen,
+	linewidth=1pt,
+	roundcorner=4pt,
+	innertopmargin=-4pt,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=capa,
+]{capa}
+
+% Méthode
+\mdfdefinestyle{methode}{
+	linecolor=blue,
+	linewidth=1pt,
+	roundcorner=4pt,
+	innertopmargin=-4pt,
+	nobreak=true,
+}
+\surroundwithmdframed[
+	style=methode,
+]{methode}
+\surroundwithmdframed[
+	style=methode,
+]{methode*}
+
+
+
+	
+	

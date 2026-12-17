@@ -1,0 +1,108 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $5^{e}$}
+\fancyhead[C]{\textbf{Leçon trois : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Les symétries du plan}
+
+\dfn{Symétrie axiale}{
+	Deux points $A$ et $A'$ sont symétriques par rapport à un axe $(d)$ si :
+	\begin{minipage}{0.48\textwidth}
+		\begin{enumerate}[label=(\alph*)]
+			\item (d) et (AA') sont perpendiculaires
+			\item (d) passe par le milieu de [AA']
+		\end{enumerate}
+		Autrement dit si (d) est la médiatrice de [AA'].
+		On dit alors que $A'$ est le symétrique de $A$ par rapport à $(d)$. 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		\includegraphics[width=0.65\textwidth]{sym_axe}
+	\end{minipage}
+}{}
+
+\nt{
+	Cette symétrie correspond intuitivement à un pliage (voir la figure ci-dessous).
+	Une figure et son symétrique par rapport à un axe sont dites \og superposables \fg \newline
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{sym_axe2}
+	\end{center}
+	
+}
+
+\dfn{Symétrie centrale}{
+	Deux points $A$ et $A'$ sont symétriques par rapport à un point $O$ si $O$ est le milieu du segment $[AA']$. \\
+	\begin{minipage}{0.68\textwidth}
+		On dit alors que $A'$ est le symétrique de $A$ par rapport à $O$.	
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.28\textwidth}
+		\includegraphics[width=1\textwidth]{sym_centre}
+	\end{minipage}
+}{}
+
+\nt{
+	La symétrie centrale correspond intuitivement à un demi-tour (voir la figure ci-dessous). 
+	Une figure et son symétrique par rapport à un point se superposent lorsqu'on effectue un demi-tour autour de ce point \newline
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{sym_centre2}
+	\end{center}
+}
+
+\newpage
+
+\section{Propriétés des symétries}
+
+\prop{}{
+	Les symétries conservent :
+	\begin{itemize}
+		\item les mesures des angles (le symétrique d’un angle est un angle de même mesure) ;
+		\item le parallélisme (les symétriques de deux droites parallèles sont deux droites parallèles) ;
+		\item les longueurs (le symétrique d’un segment est un segment de même longueur) ;
+		\item les périmètres et les aires (le symétrique d’une figure est une figure de même périmètre et de même aire).
+	\end{itemize}
+}{}
+
+\ex{}{
+	On a tracé un triangle $ABC$ et son symétrique $A’B’C’$ par rapport au point $O$.
+	\begin{itemize}
+		\item L’angle $\widehat{BAC}$ est droit, donc son symétrique $\widehat{B’A’C’}$ est aussi un angle droit.
+		\item Le segment $[AB]$ a pour longueur 3 cm, donc $A’B’=3 cm$.
+	\end{itemize}
+	\begin{center}
+		\includegraphics[width=0.4\textwidth]{prop_sym1}
+	\end{center}
+}{}
+
+\prop{Symétrie centrale}{
+	\begin{itemize}
+		\item Le symétrique d’une droite par rapport à un point est une droite : 
+		on dit que la symétrie centrale conserve l’alignement.
+		\item Si deux droites sont symétriques par rapport à un point, alors elles sont parallèles.
+	\end{itemize}
+}{}
+
+\ex{}{
+	\begin{itemize}
+		\item
+	  	Les points $A, B$ et $C$ sont alignés, donc leurs symétriques par rapport au point $O$ : 
+	  	$A’, B’$ et $C’$ sont aussi alignés.
+	  	\item
+		La droite $(AB)$ est parallèle à la droite $(A’B’)$.
+	\end{itemize}
+	\begin{center}
+		\includegraphics[width=0.4\textwidth]{prop_sym2}
+	\end{center}
+
+}{}
+
+
+
+\end{document}

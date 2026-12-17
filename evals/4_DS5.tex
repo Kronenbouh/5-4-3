@@ -1,0 +1,219 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\reversemarginpar
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°5a : fractions (1)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Classer les fractions ci-dessous dans l'ordre croissant :
+	\begin{align*}
+		A & = -\dfrac{11}{9} & 
+		B & = \dfrac{5}{7} & 
+		C & = -\dfrac{2}{7} & 
+		D & = -\dfrac{4}{7} & 
+		E & = -\dfrac{6}{5} & 
+		F & = \dfrac{6}{5}
+	\end{align*}
+}{exe:sort_a}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{align*}
+		A & = \dfrac{10}{6}-\dfrac{3}{18} &
+		B & = \dfrac{4}{3}-\dfrac{11}{9} &
+		C & = \dfrac{13}{3}-\dfrac{4}{9} &
+		D & = \dfrac{8}{7}-\dfrac{8}{21}
+	\end{align*}
+}{exe:sum_simpl_a}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{align*}
+		A & = \dfrac{11}{5}+\dfrac{7}{6} &
+		B & = \dfrac{11}{2}-\dfrac{11}{5} &
+		C & = \dfrac{14}{8}-\dfrac{5}{7} &
+		D & = \dfrac{9}{3}+\dfrac{12}{6}
+	\end{align*}
+}{exe:sum_hard_a}{
+
+}
+
+\exe{4}{
+	\textit{D'après une idée de Lola $4^{e}$ D.} \newline \noindent
+	Pour son anniversaire, Lola achète 3 tartes à partager avec ses amis.
+	Sa meilleur amie mange $\dfrac15$ de la première tarte.
+	Un groupe de 3 amis coupent les 2 autres tartes en 8 parts chacune et en prennent 3 parts chacun.
+	A la fin de la journée, la mère de Lola constate qu'il y a deux tailles de parts, 
+	elle mange 1 grande part et donne une petite part au père de Lola.
+	\begin{enumerate}
+		\item Quelle fraction de la première tarte a été mangée ?
+		\item En considérant que le père de Lola mange sa part, quelle fraction des deux autres tartes a été mangée ?
+		\item Reste-t-il au moins une tarte complète ? Justifier.
+	\end{enumerate}
+}{exe:tarte_a}{
+
+}
+
+\exe{4}{
+	On considère la figure ci-dessous.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8,domain=0:3.141,smooth,variable=\t]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (-4,0) grid (11,8);
+		\draw plot ({7*cos(\t r)+3},{7*sin(\t r)});
+		\draw[dashed] plot ({4*cos(\t r)},{4*sin(\t r)});
+		\draw[mark=star] plot ({2*cos(\t r)+6},{2*sin(\t r)});
+		\draw plot[mark=o, mark repeat= 3] ({cos(\t r)+9},{sin(\t r)});
+	%	\draw[<->] (-4,-0.2) -- (0, -0.2);
+		\node[below] at (-2,-0.2) {4 cm};
+		\foreach \i in {0,6,9}{
+			\draw[black]
+			($(\i,0)+(-0.10,-0.10)$) -- ($(\i,0)+(0.10,0.10)$)
+			($(\i,0)+(-0.10,0.10)$) -- ($(\i,0)+(0.10,-0.10)$);
+		}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Déterminer, pour chacun des demi-cercles inférieurs 
+		(respectivement marqués par des pointillés, des étoiles et des ronds), la fraction du périmètre relativement
+		au \textbf{périmètre total} de la figure.
+		\item Déterminer la fraction du périmètre totale représentée par les trois demi-cercles inférieurs réunis.
+		\item Même question pour l'aire.
+	\end{enumerate}
+}{exe:cercles}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°5b : fractions (2)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{4}{
+	Classer les fractions ci-dessous dans l'ordre croissant :
+	\begin{align*}
+		A & = \dfrac{8}{5} & 
+		B & = \dfrac{5}{4} & 
+		C & = -\dfrac{3}{7} & 
+		D & = \dfrac{7}{10} & 
+		E & = \dfrac{3}{2} & 
+		F & = -\dfrac{3}{2}
+	\end{align*}
+}{exe:sort_b}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{align*}
+		A & = \dfrac{11}{2}+\dfrac{5}{8} &
+		B & = \dfrac{4}{6}-\dfrac{10}{18} &
+		C & = \dfrac{3}{4}-\dfrac{14}{8} &
+		D & = \dfrac{6}{4}+\dfrac{13}{12}
+	\end{align*}
+}{exe:sum_simpl_b}{
+
+}
+
+\exe{4}{
+	Calculer :
+	\begin{align*}
+		A & = \dfrac{5}{6}-\dfrac{15}{8} &
+		B & = \dfrac{8}{4}+\dfrac{12}{8} &
+		C & = \dfrac{2}{8}-\dfrac{8}{6} &
+		D & = \dfrac{10}{2}-\dfrac{9}{7}
+	\end{align*}
+}{exe:sum_hard_b}{
+
+}
+
+\exe{4}{
+	\textit{D'après une idée de Lola $4^{e}$ D.} \newline \noindent
+	Pour son anniversaire, Lola achète 3 tartes à partager avec ses amis.
+	Sa meilleur amie mange $\dfrac15$ de la première tarte.
+	Un groupe de 4 amis coupent les 2 autres tartes en 8 parts chacune et en prennent 3 parts chacun.
+	A la fin de la journée, la mère de Lola constate qu'il y a deux tailles de parts, 
+	elle mange 1 grande part et donne 2 petites parts au père de Lola.
+	\begin{enumerate}
+		\item Quelle fraction de la première tarte a été mangée ?
+		\item En considérant que le père de Lola mange sa part, quelle fraction des deux autres tartes a été mangée ?
+		\item Reste-t-il au moins une tarte complète ?
+	\end{enumerate}
+}{exe:tarte_b}{
+
+}
+
+\exe{4}{
+	On considère la figure ci-dessous.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8,domain=0:3.141,smooth,variable=\t]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (-4,0) grid (11,8);
+		\draw plot ({7*cos(\t r)+3},{7*sin(\t r)});
+		\draw[dashed] plot ({4*cos(\t r)},{4*sin(\t r)});
+		\draw[mark=star] plot ({2*cos(\t r)+6},{2*sin(\t r)});
+		\draw plot[mark=o, mark repeat= 3] ({cos(\t r)+9},{sin(\t r)});
+	%	\draw[<->] (-4,-0.2) -- (0, -0.2);
+		\node[below] at (-2,-0.2) {4 cm};
+		\foreach \i in {0,6,9}{
+			\draw[black]
+			($(\i,0)+(-0.10,-0.10)$) -- ($(\i,0)+(0.10,0.10)$)
+			($(\i,0)+(-0.10,0.10)$) -- ($(\i,0)+(0.10,-0.10)$);
+		}
+	\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Déterminer, pour chacun des demi-cercles inférieurs 
+		(respectivement marqués par des pointillés, des étoiles et des ronds), la fraction du périmètre relativement
+		au \textbf{périmètre total} de la figure.
+		\item Déterminer la fraction du périmètre totale représentée par les trois demi-cercles inférieurs réunis.
+		\item Même question pour l'aire.
+	\end{enumerate}
+}{exe:cercles}{
+
+}
+
+\end{document}

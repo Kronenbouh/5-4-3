@@ -1,0 +1,519 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\usepackage{tabularx}
+\usepackage{caption}
+
+\graphicspath{{../Figures/TD/}}
+
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{TD n°2 : transformations du plan}}
+\fancyhead[R]{\monthyeardate\today}
+
+\section{Automatismes}
+
+\exe{}{
+
+	\begin{minipage}{0.48\linewidth}
+	Reproduire et construire l'image de la figure ci-dessous par la symétrie d'axe $(d)$
+	puis par la symétrie de centre $O$. \newline \noindent
+	\textbf{Attention à bien laisser de la place autour de la figure}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\linewidth}
+	\begin{tikzpicture}[scale=0.5]
+		% Grid
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (10,10);
+		
+		% Points
+		\coordinate (O) at (7,6);
+		\coordinate (Z) at (3,0);
+		\coordinate (A) at (1,8);
+		\coordinate (B) at (6,8);
+		\coordinate (C) at (6,6);
+		\coordinate (D) at (5,6);
+		\coordinate (E) at (5,7);
+		\coordinate (F) at (3,7);
+		\coordinate (G) at (2,5);
+		\coordinate (H) at (3,3);
+		\coordinate (I) at (3,2);
+		\coordinate (J) at (1,2);
+		
+		% Lignes
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,J,A}
+		{
+			\draw[black] (\lastP) -- (\P);
+		}
+		\draw[black, domain=3:9.6] plot (\x, {1.5*\x - 4.5}) node[left] {$(d)$};
+		
+		
+		% Marque et label pour O
+		\draw[black]
+		($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+		($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		
+		\node[above] at (O) {O};
+	\end{tikzpicture}
+	\end{minipage}
+}{}{
+
+}
+
+\exe{}{
+	
+	\begin{minipage}{0.48\linewidth}
+	Reproduire et construire l'image de la figure ci-dessous par la rotation de centre $O$ et d'angle 60\degree{}
+	puis par l'homothétie de centre $O$ et de rapport $k=1,5$. \newline \noindent
+	\textbf{Attention à bien laisser de la place autour de la figure}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\linewidth}
+	\begin{tikzpicture}[scale=0.6]
+		% Grid
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (8,6);
+		
+		% Points 
+		\coordinate (O) at (1,3);
+		\coordinate (A) at (7,5);
+		\coordinate (B) at (4,5);
+		\coordinate (C) at (5,3);
+		\coordinate (D) at (4,1);
+		\coordinate (E) at (7,1);
+		\coordinate (F) at (7,2);
+		\coordinate (G) at (6,3);
+		\coordinate (H) at (7,4);
+		
+		% Lignes
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,H,A}
+		{
+			\draw[black] (\lastP) -- (\P);
+		}
+		
+		% Marque et label pour O
+		\draw[black]
+		($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+		($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		
+		\node[above] at (O) {O};
+		
+		
+	\end{tikzpicture}
+	\end{minipage}
+}{}{
+
+}
+
+\exe{}{
+	Reproduire et construire l'image de la figure ci-dessous par la translation de vecteur $\vec{JK}$
+	\begin{center}
+	\begin{tikzpicture}[scale=0.5]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (0,1) grid (15,15);
+		\coordinate (A) at (1,14);
+		\coordinate (B) at (2,13);
+		\coordinate (C) at (4,12);
+		\coordinate (D) at (6,14);
+		\coordinate (E) at (5,3);
+		\coordinate (F) at (4,2);
+		\coordinate (G) at (2,5);
+		\coordinate (H) at (1,8);
+		\coordinate (I) at (2,9);
+		\coordinate (J) at (8,9);
+		\coordinate (K) at (14,12);
+	
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,I,A}
+		{
+			\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[->] (J) -- (K);
+		\node[left] at (J) {J};
+		\node[right] at (K) {K};
+	\end{tikzpicture}
+	\end{center}
+
+}{}{
+
+}
+
+\newpage
+
+\exe{}{
+
+	Reproduire et construire l'image de la figure ci-dessous par la symétrie d'axe $(d)$
+	puis par la symétrie de centre $O$. \newline \noindent
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.5]
+		\draw[xstep=1cm, ystep=1cm, gray!30] (-1,2) grid (16,15);
+		\coordinate (A) at (1,14);
+		\coordinate (B) at (3,13);
+		\coordinate (C) at (4,10);
+		\coordinate (D) at (6,11);
+		\coordinate (E) at (7,14);
+		\coordinate (F) at (9,12);
+		\coordinate (G) at (8,7);
+		\coordinate (H) at (7,3);
+		\coordinate (I) at (5,5);
+		\coordinate (J) at (3,5);
+		\coordinate (K) at (2,7);
+		\coordinate (L) at (0,5);
+		\coordinate (Y) at (8,2.5);
+		\coordinate (Z) at (13,15);
+		\coordinate (O) at (11,10);	
+		
+		\foreach \P [remember=\P as \lastP (initially A)] in {A,...,L,A}
+		{
+		\draw[black] (\lastP) -- (\P);
+		}
+		
+		\draw[black] (Y) -- (Z);
+		
+		% Marque et label pour O
+		\draw[black]
+		($(O)+(-0.15,-0.15)$) -- ($(O)+(0.15,0.15)$)
+		($(O)+(-0.15,0.15)$) -- ($(O)+(0.15,-0.15)$);
+		
+		\node[left] at (O) {O};
+	
+		
+	\end{tikzpicture}
+	\end{center}
+
+}{}{
+
+}
+
+\exe{}{
+
+	Reproduire et construire l'image de la figure ci-dessous par la translation de vecteur $\vec{MN}$
+
+	\begin{center}
+	\begin{tikzpicture}[scale=0.5]
+	\draw[xstep=1cm, ystep=1cm, gray!30] (0,0) grid (21,21);
+	\coordinate (A) at (1,13);
+	\coordinate (B) at (3,15);
+	\coordinate (C) at (4,15);
+	\coordinate (D) at (6,19);
+	\coordinate (E) at (7,16);
+	\coordinate (F) at (8,17);
+	\coordinate (G) at (7,8);
+	\coordinate (H) at (6,2);
+	\coordinate (I) at (5,10);
+	\coordinate (J) at (4,8);
+	\coordinate (K) at (2,7);
+	\coordinate (L) at (0,7);
+	\coordinate (M) at (10,9);
+	\coordinate (N) at (18,14);
+	
+	\foreach \P [remember=\P as \lastP (initially A)] in {A,...,L,A}
+	{
+	\draw[black] (\lastP) -- (\P);
+	}
+	
+	\draw[->] (M) -- (N);
+	
+	% Marque et label pour M et N
+		
+	\node[left] at (M) {M};
+	\node[right] at (N) {N};
+	
+	
+	\end{tikzpicture}
+	\end{center}
+
+}{}{
+
+}
+
+\section{Annales du DNB}
+
+\exe{}{
+	\textit{Exercice tiré du sujet Pondichéry Mai 2018 du DNB} \newline \noindent
+	Le pavage représenté sur la figure 1 est réalisé à partir d'un motif appelé pied-de-coq qui est présent sur de
+	nombreux tissus utilisés pour la fabrication de vêtements.
+	
+	Le motif pied-de-coq est représenté par le polygone ci-dessous à droite (figure 2) qui peut être réalisé à
+	l'aide d'un quadrillage régulier.
+	
+	
+	\begin{minipage}{0.60\linewidth}
+	\begin{center}
+	\includegraphics[width=0.6\linewidth]{Pond_2018_1}
+	\captionof{figure}{}
+	 \end{center}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\linewidth}
+	\begin{center}
+	\includegraphics[width=0.6\linewidth]{Pond_2018_2}
+	\captionof{figure}{}
+	 \end{center}
+	\end{minipage}
+	
+	\begin{enumerate}
+	\item Sur la figure 1, quel type de transformation géométrique permet d'obtenir le motif 2 à partir du motif 1 ?
+	\item Dans celte question, on considère que : AB = 1 cm (figure 2).
+	Déterminer l'aire d'un motif pied-de-coq.
+	\item  Marie affirme \og si je divise par 2 les longueurs d'un motif, son aire sera aussi divisée par 2 \fg.
+	A-t-elle raison ? Expliquer pourquoi.
+	\end{enumerate}
+
+}{}{
+\begin{enumerate}
+\item %Sur la figure 1, quel type de transformation géométrique permet d'obtenir le motif 2 à partir du motif 1 ?
+On passe du motif 1 au motif 2 par une translation.
+\item %Dans cette question, on considère que : AB = 1 cm (figure 2).
+
+%Déterminer l'aire d'un motif pied-de-coq.
+On compte à l'intérieur du motif 4 carreaux entiers et 8 demi-carreaux, donc : 
+
+aire(pied-de-coq) =  $ 4 + 8 \times 0,5  = 4 + 4 = 8$~(cm$^2$).
+\item  %Marie affirme \og si je divise par 2 les longueurs d'un motif, son aire sera aussi divisée par 2 \fg.
+
+%A-t-elle raison ? Expliquer pourquoi.
+Si les longueurs sont divisées par 2, les aires sont divisées par $2 \times 2 = 4$. Marie a tort.
+\end{enumerate}
+}
+
+\exe{}{
+	\textit{Exercice tiré du sujet Métropole - La Réunion 2019 du DNB} \newline \noindent
+	
+	\begin{minipage}{0.6\linewidth}
+		Olivia s'est acheté un tableau pour décorer le mur de son salon.
+		Ce tableau. représenté ci-contre, est constitué de quatre rectangles identiques nommés 
+		\textcircled{1}, \textcircled{2}, \textcircled{3} et \textcircled{4} dessinés à l'intérieur d'un grand rectangle $ABCD$ 
+		d'aire égale à 1,215~m$^2$. 
+		Le ratio longueur : largeur est égal à $3 : 2$ pour chacun des cinq rectangles.
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\linewidth}
+		\includegraphics[width=0.65\textwidth]{metro_2019}
+	\end{minipage}
+	
+	\begin{enumerate}
+		\item Recopier, en les complétant, les phrases suivantes. Aucune justification n'est demandée.
+	
+		\begin{enumerate}
+			\item Le rectangle \ldots est l'image du rectangle \ldots par la translation qui transforme C en E.
+			\item Le rectangle \textcircled{3} est l'image du rectangle \ldots par la rotation de centre F et d'angle $90$\degres 
+			dans le sens des aiguilles d'une montre.
+			\item Le rectangle ABCD est l'image du rectangle \ldots par l'homothétie de centre \ldots et de rapport~$3$.			
+			(Il y a plusieurs réponses possibles, une seule est demandée.)
+	 	\end{enumerate}
+		\item Quelle est l'aire d'un petit rectangle ?
+		\item Quelles sont la longueur et la largeur du rectangle $ABCD$ ?
+	\end{enumerate}
+}{}{
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Le rectangle \textcircled{3} est l'image du rectangle \textcircled{4} par la translation qui transforme C en E. 
+		\item Le rectangle \textcircled{3} est l'image du rectangle \textcircled{1} par la rotation de centre F et d'angle $90$\degres{} dans le sens des aiguilles d'une montre. 
+		\item Le rectangle ABCD est l'image du rectangle \textcircled{2} par l'homothétie de centre D et de rapport 3,
+		
+ou bien, le rectangle ABCD est l'image du rectangle \textcircled{3} par l'homothétie de centre B et de rapport 3,
+
+ou bien,  le rectangle ABCD est l'image du rectangle \textcircled{4} par l'homothétie de centre C et de rapport 3.	
+	\end{enumerate}
+\item Un petit rectangle est donc une réduction du grand rectangle de rapport $\dfrac{1}{3}$. 
+
+Son aire est : aire du grand $\times \left(\dfrac{1}{3}\right)^2 = 1,215  \times \dfrac{1}{9}  = 0,135$~m$^2$.
+
+Dans une réduction de rapport $k$, les aires sont multipliées par $k^2$.
+\item Soit $\ell$ la largeur et $L$ la longueur du rectangle ABCD. 
+
+Le ratio longueur : largeur étant égal à $3 : 2$, on a $2L = 3\ell$, soit $L = 1,5\ell$.
+
+On veut $\ell \times L = 1,215$, soit successivement :
+
+$\ell \times 1,5  \ell = 1,215$ ; $1,5\ell^2 = 1,215$ ;
+$\ell^2 = \dfrac{1,215}{1,5} = 0,81$ ; d'où $\ell = 0,9$.
+
+On a alors $L = 1,5 \times  0,9 = 1,35$.
+
+Le rectangle ABCD mesure 0,9 m sur 1,35 m.
+\end{enumerate}
+}
+
+\exe{}{
+	\textit{Exercice tiré du sujet Antilles-Guyanne Septembre 2020 du DNB} \newline \noindent
+	Dans cet exercice, le carré $ABCD$ n’est pas représenté en vraie grandeur.
+	Aucune justification n’est attendue pour les questions 1. et 2. On attend des réponses justifiées pour la question 3.
+	
+	\begin{enumerate}
+		\begin{minipage}{0.6\linewidth}
+		\item On considère le carré $ABCD$ de centre $O$ représenté ci-contre,
+		partagé en quatre polygones superposables, numérotés \textcircled{1}, \textcircled{2}, \textcircled{3}, et \textcircled{4}.
+		\begin{enumerate}[label=(\alph*)]
+			\item Quelle est l’image du polygone  par la symétrie centrale de centre $O$ ?
+			\item Quelle est l’image du polygone \textcircled{4} par la rotation de centre $O$ qui
+			transforme le polygone \textcircled{1} en le polygone \textcircled{2} ?
+		\end{enumerate}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.39\linewidth}
+		\includegraphics[width=0.65\textwidth]{AG_2020_1}
+		\end{minipage}
+		\item La figure ci-dessous est une partie de pavage dont un motif de base est le carré ABCD de la question 1.
+		Quelle transformation partant du polygone \textcircled{1} permet d’obtenir le polygone \textcircled{5} ?
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{AG_2020_2}
+		\end{center}
+		\item On souhaite faire imprimer ces motifs sur un tissu rectangulaire de longueur 315 cm et de largeur 270 cm.
+		On souhaite que le tissu soit entièrement recouvert par les carrés identiques à $ABCD$, sans découpe
+		et de sorte que le côté du carré mesure un nombre entier de centimètres.
+		\begin{enumerate}[label=(\alph*)]
+			\item Montrer qu’on peut choisir des carrés de 9 cm de côté.
+			\item Dans ce cas, combien de carrés de 9 cm de côté seront imprimés sur le tissu ?
+		\end{enumerate}
+	\end{enumerate}
+}{}{
+	\begin{enumerate}
+		\item
+		\begin{enumerate}[label=(\alph*)]
+			\item L’image du polygone \textcircled{1} par la symétrie centrale de centre est le polygone \textcircled{3}.
+			\item L’image du polygone \textcircled{4} par la rotation de centre O qui transforme le polygone \textcircled{1}
+			en le polygone \textcircled{2} est le polygone \textcircled{2}.
+		\end{enumerate}
+		\item La translation de vecteur $\vec{AB}$ permet d’obtenir le polygone \textcircled{5} 
+		en partant du polygone \textcircled{1}.
+		\item
+		\begin{enumerate}[label=(\alph*)]
+			\item $\dfrac{315}{9} = 35$ et $\dfrac{270}{9} = 30$. 9 Divise donc à la fois 315 et 270.
+			Le carré de côté 9 cm peut donc être choisi.
+			\item D’après la question précédente, on imprimera alors 
+			$35 \times 30 = 1~050$ carrés de côté égal à 9 cm sur le tissu.
+		\end{enumerate}
+	\end{enumerate}
+}
+
+\exe{}{
+
+	\textit{Exercice tiré du sujet Métropole La Réunion Antilles-Guyane Juin 2021 du DNB} \newline \noindent
+	
+	Cet exercice est un questionnaire à choix multiples (QCM). Aucune justification n’est demandée.
+	Pour chaque question trois réponses (A, B et C) sont proposées.
+	Une seule réponse est exacte.
+	
+	
+	On considère la figure suivante, composée de vingt motifs numérotés de 1 à 20, dans laquelle : 
+	
+	\setlength\parindent{9mm}
+	\begin{itemize}
+	\item[$\bullet~~$] $\widehat{\text{AOB}} =  36\degres$
+	\item[$\bullet~~$] le motif 11 est l'image du motif 1 par l'homothétie de centre O et de rapport 2.
+	\end{itemize}
+	\setlength\parindent{0mm}
+	
+	\begin{center}
+	\includegraphics[width=0.65\textwidth]{metro_2021}
+	\end{center}
+	
+	\begin{center}
+	\begin{tabularx}{\linewidth}{|p{3.75cm}|*{3}{X|}}\hline
+		\textbf{Questions}&\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}\\ \hline
+		\textbf{1.~} Quelle est l'image du motif 20 par la symétrie d'axe la droite $(d)$ ?
+		& Le motif 17 & Le motif 15 & Le motif 12 \\ \hline
+		\textbf{2.~} Par quelle rotation le motif 3 est-il l'image du motif 1 ? & Une rotation de centre $O$, et d'angle 36\degres.
+		& Une rotation de centre $O$, et d'angle 72\degres
+		& Une rotation de centre $O$, et d'angle 90\degres\\ \hline
+		\textbf{3.~} L'aire du motif 11 est-elle égale:
+		& au double de l'aire du motif 1 ?
+		& à 4 fois l'aire du motif 1 ?
+		& à la moitié de l'aire du motif 1 ?\\ \hline
+	\end{tabularx}
+	\end{center}
+
+}{}{
+	\begin{enumerate}
+		\item L'image du motif 20 par la symétrie d'axe $(d)$ est le \textbf{motif 17}. \textbf{Réponse A.}
+		\item Le motif 3 est l'image du motif 1 par la rotation \textbf{de centre O, d'angle 72$^\circ$} dans le sens horaire. 
+		\textbf{Réponse B.}
+		\item L'aire du motif 11 est égale à \textbf{4 fois} l'aire du motif 1 car le rapport de l'homothétie est $k=2$ (et $k^2=4$). 
+		\textbf{Réponse B.}
+	\end{enumerate}
+}
+
+\exe{}{
+	\textit{Exercice tiré du sujet Amérique du Nord Juin 2021 du DNB} \newline \noindent
+	
+	\begin{minipage}[t]{7 cm}
+			\emph{Dans cet exercice, aucune justification n'est demandée.}
+			
+			On a construit un carré ABCD. 
+			
+			\smallskip
+			
+			On a construit le point O sur la droite (DB), à
+			l'extérieur du segment [DB] et tel que : OB = AB.
+			
+			\smallskip
+			
+			Le point H est le symétrique de D par rapport à O.
+			
+			\bigskip
+			
+			On a obtenu la figure ci-contre en utilisant plusieurs
+			fois la même rotation de centre O et d'angle 45°.
+			
+			\bigskip
+			
+			La figure obtenue est symétrique par rapport à l’axe
+			(DB) et par rapport au point O.
+	\end{minipage}
+	\hfill
+	\begin{tikzpicture}[baseline={(D)}]
+		\foreach \a in {0,45,...,315}
+			\draw [line width=0.8pt] (0+\a:1.414)--++(-45+\a:1.414)--++(45+\a:1.414)--++(135+\a:1.414)--cycle;
+		\foreach \a/\l in {2/E,3/F,4/G,6/I,7/J,8/K}
+			\draw (135-\a*45:2.414) circle (7pt) node {\a}
+			(135-\a*45:3.7) node{\l};
+		\draw (0.4,2.414) circle (7pt) node {1};
+		\draw (-0.4,-2.414) circle (7pt) node {5};
+		\draw[line width=0.8pt] (0,-4)--(0,4) 
+		(-3pt,-3pt)--(3pt,3pt) (-3pt,3pt)--(3pt,-3pt) (1pt,0)node[right] {O};
+		\node (A) at (67.5:2.6) [above right]{A};
+		\node (B) at (90:1.414) [below right] {B};
+		\node (C) at (112.5:2.6) [above left] {C};
+		\node (D) at (90:3.7) [right] {D};
+		\node (H) at (-90:3.7) [left] {H};
+	\end{tikzpicture}
+
+	\begin{enumerate}
+		\item Donner deux carrés différents, images l’un de l’autre par la symétrie axiale d’axe (DB).
+		
+		\item Le carré \tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {3};} est-il l’image du carré 
+		\tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {8};} par la symétrie centrale de centre O ?
+		
+		\item On considère la rotation de centre O qui transforme le carré 
+		\tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {1};} 
+		en le carré \tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {2};}.
+		
+		Quelle est l’image du carré \tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {8};} par cette rotation ?
+		
+		\item On considère la rotation de centre O qui transforme le carré 
+		\tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {2};} 
+		en le carré \tikz[baseline=(x.base)]{\draw (0,0) circle (7pt) node (x) {5};}.
+		
+		Préciser l’image du segment [EF] par cette rotation.
+	\end{enumerate}
+}{}{
+	\begin{enumerate}
+		\item Les carrés 8 et 2,  les carrés 6 et 4, les carrés 7 et 3 sont symétriques autour de l'axe (DB).	
+		\item Les carrés 8 et 3 ne sont pas symétriques autour de O (leurs centres ne sont pas alignés avec O).		
+		\item L'image du carré 8 par la rotation de centre O et d'angle $45\degres$ est le carré 1.
+		\item
+		La rotation est la rotation de centre O et d'angle $135\degres$. E donne H et F donne I, 
+		donc l'image de [EF] est le segment [HI].
+	\end{enumerate}
+}
+
+\newpage
+\fancyhead[C]{\textbf{Solutions}}
+\shipoutAnswer
+
+\end{document}

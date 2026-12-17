@@ -1,0 +1,191 @@
+\documentclass[a4paper, 12pt]{article}
+
+\input{../preamble}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°3a : proportionnalité (2)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Calculer :
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item 35\% de 40 ;
+		\item 70\% de 200.
+	\end{enumerate}
+	\end{multicols}
+}{exe_pourcen_a}{
+
+}
+
+\exe{2}{
+	Au 24 Septembre 2026, le taux de change \euro{} / CHF (franc-suisse) était de 100 \euro{} pour 94 CHF.
+	Cela signifie que l'on reçoit 94 CHF contre 100 \euro{} au bureau de change.
+	\begin{enumerate}
+		\item Célia dispose de 50 \euro, combien de CHF peut-elle recevoir au bureau de change ?
+		\item Matthieu dispose de 100 CHF, combien d'euros peut-il recevoir au bureau de change ?
+	\end{enumerate}
+
+}{exe:conv_a}{
+
+}
+
+\exe{2}{
+	On remplit une bassine de 3~000 litres avec un tuyau dont le débit est de 12 litres par minute.
+	Après combien de minutes la bassine sera-t-elle remplie ?
+	Convertir le résultat au format $x$ heures et $y$ minutes.
+}{}{
+
+}
+
+\exe{4}{
+	Une salle de sport propose deux offres d'accès dont les coûts respectifs sont représentés dans le graphique ci-dessous :
+	\begin{center}
+	\begin{tikzpicture}[domain=0:10, x=1cm, y =0.5cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (10,11);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (10.3,0) node[right] {nombre d'entrées};
+	    \draw[->] (0,0) -- (0,11.3) node[above] {prix total (\euro)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,...,10}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,10,...,110}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	% plots
+	  \draw[color=black]    plot[mark=x,mark repeat=3] (\x,1.1*\x) node[right] {offre 1};
+	  \draw[color=blue]    plot[mark=o,mark repeat=4] (\x,1.5 + 0.8*\x) node[right] {offre 2};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{enumerate}
+		\item Préciser si, pour chacune des offres, le prix total est proportionnel au nombre d'entrées. Justifier.
+		\item Donner une valeur approchée du prix total pour 10 entrées pour chacune des offres.
+		\item Andy souhaite aller à la salle de sport seulement \textbf{3 fois}. Quelle offre lui conseillez-vous de choisir ? Justifier.
+		\item A partir de combien d'entrées l'offre 2 devient-elle intéressante ?
+	\end{enumerate}
+}{}{
+
+}
+
+%%%%%%%%%%%%% SUJET B %%%%%%%%%%%%%%
+\newpage
+\setcounter{Exercise}{0}
+\setcounter{page}{1}
+
+\fancyhead[L]{Collège Roger Quilliot - $4^{e}$}
+\fancyhead[C]{\textbf{DS n°3b : proportionnalité (2)}}
+\fancyhead[R]{\monthyeardate\today}
+
+\null\vspace{-30pt}
+Nom / Prénom : \\
+
+Consignes particulières : 
+\begin{itemize}[label=$\bullet$]
+	\item 
+	La calculatrice est \textbf{interdite}.
+	% \item 
+	% L'exercice \ref{exe:1} peut être fait entièrement sur la feuille d'évaluation. Écrire son nom avant de rendre le sujet pour qu'il soit 		corrigé.
+	\item 
+	Toute trace de recherche est prise en compte.
+\end{itemize}
+
+\hrule
+
+\exe{2}{
+	Calculer :
+	\begin{multicols}{2}
+	\begin{enumerate}[label=(\alph*)]
+		\item 45\% de 50 ;
+		\item 60\% de 190.
+	\end{enumerate}
+	\end{multicols}
+}{exe:pourcen_b}{
+
+}
+
+\exe{2}{
+	Au 25 Septembre 2026, le taux de change \euro{} / CHF (franc-suisse) était de 100 \euro{} pour 95 CHF.
+	Cela signifie que l'on reçoit 95 CHF contre 100 \euro{} au bureau de change.
+	\begin{enumerate}
+		\item Célia dispose de 50 \euro, combien de CHF peut-elle recevoir au bureau de change ?
+		\item Matthieu dispose de 100 CHF, combien d'euros peut-il recevoir au bureau de change ?
+	\end{enumerate}
+
+}{exe:conv_b}{
+
+}
+
+\exe{2}{
+	On remplit une bassine de 2~800 litres avec un tuyau dont le débit est de 14 litres par minute.
+	Après combien de minutes la bassine sera-t-elle remplie ?
+	Convertir le résultat au format $x$ heures et $y$ minutes.
+}{exe:debit_b}{
+
+}
+
+\exe{4}{
+	Une salle de sport propose deux offres d'accès dont les coûts respectifs sont représentés dans le graphique ci-dessous :
+	\begin{center}
+	\begin{tikzpicture}[domain=0:10, x=1cm, y =0.5cm]
+	    % Grid
+	    \draw[xstep=1cm, ystep=0.5cm, gray!30] (0,0) grid (10,12);
+	
+	    % Axes
+	    \draw[->] (0,0) -- (10.3,0) node[right] {nombre d'entrées};
+	    \draw[->] (0,0) -- (0,12.3) node[above] {prix total (\euro)};
+	
+	    % x ticks
+	    \foreach \x in {1,2,...,10}
+	        \draw (\x,0.1) -- (\x,-0.1)
+	              node[below] {\x};
+	
+	    % y ticks
+	    \foreach \y in {0,10,...,120}
+	        \draw (0.1,0.1*\y) -- (-0.1,0.1*\y)
+	              node[left] {\y};
+	% plots
+	  \draw[color=black]    plot[mark=x,mark repeat=6] (\x,1.2*\x) node[right] {offre 1};
+	  \draw[color=blue]    plot[mark=o,mark repeat=7] (\x,1.6 + 0.8*\x) node[right] {offre 2};
+	  \draw[color=black] (4,4.6) -- (4, 5);
+	  \draw[color=black] (3.9,4.8) -- (4.1,4.8);
+	  \draw[color=blue](4,4.8) ellipse (0.1 and 0.2);
+	\end{tikzpicture}
+	\end{center}
+	
+	\begin{enumerate}
+		\item Préciser si, pour chacune des offres, le prix total est proportionnel au nombre d'entrées. Justifier.
+		\item Donner une valeur approchée du prix total pour 10 entrées pour chacune des offres.
+		\item Andy souhaite aller à la salle de sport seulement \textbf{3 fois}. Quelle offre lui conseillez-vous de choisir ? Justifier.
+		\item A partir de combien d'entrées l'offre 2 devient-elle intéressante ?
+	\end{enumerate}
+}{exe:graph_b}{
+
+}
+
+
+\end{document}

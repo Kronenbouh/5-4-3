@@ -1,0 +1,234 @@
+\documentclass[a4paper, 10pt]{article}
+
+\input{../preamble}
+\graphicspath{{../Figures/}}
+
+\pagestyle{fancy}
+\fancyhead[L]{Collège Roger Quilliot - $3^{e}$}
+\fancyhead[C]{\textbf{Leçon sept : fractions}} 
+\fancyhead[R]{\monthyeardate\today}
+
+\begin{document}
+
+\section{Manipulation des fractions}
+
+\dfn{Nombre rationnel}{
+	Un \textbf{nombre rationnel} est un nombre que l'on peut écrire sous forme de fraction,
+	c'est-à-dire sous la forme $\dfrac{a}{b}$ avec $a, b$ des entiers et $b \neq 0$.
+}{}
+
+\ex{}{
+	$\dfrac23, \dfrac{78}9$ sont des nombres rationnels. 
+	1,634 est aussi un nombre rationnel, car $1,634 = \dfrac{1634}{1000}$.
+	Tous les nombres entiers sont des nombres rationnels, 
+	par exemple $5 = \dfrac51$.
+}{}
+
+\prop{}{
+	Un quotient ne change pas si on multiplie ou divise son numérateur et son dénominateur 
+	par un même nombre non nul. \newline \noindent
+	Si $a, b$ et $k$ désignent trois nombres relatifs avec $b$ et $k$ non nuls, alors :
+	\[ \dfrac{a}{b} = \dfrac{a \times k}{b \times k} \et \dfrac{a}{b} = \dfrac{a \div k}{b \div k} . \]
+}{}
+
+\ex{}{
+	La fraction $\dfrac12$ est aussi égale à $\dfrac{1 \times 50}{2 \times 100} = \dfrac{50}{100}$. \newline \noindent
+	La fraction $\dfrac{14}{21}$ est aussi égale à $\dfrac{14 \div 7}{21 \div 7} = \dfrac23$.
+}{}
+
+\prop{Egalité des produits en croix}{
+	Si $a, b, c$ et $d$ désignent quatre nombres relatifs avec $b$ et $d$ non nuls alors :
+	\[ \text{Si } \dfrac{a}{b} = \dfrac{c}{d}, \text{ alors } ad = bc \qquad \qquad 
+	\text{Si } ad = bc, \text{ alors } \dfrac{a}{b} = \dfrac{c}{d} . \]
+}{}
+
+\ex{}{
+	Cette propriété permet de déterminer si deux fractions sont égales, 
+	ainsi les fractions $\dfrac{20}{35}$ et $\dfrac{24}{42}$ sont égales car $20 \times 42 = 840 = 24 \times 35$.
+}{}
+
+\meth{}{
+	On dit que l'on \textbf{simplifie} une fraction lorsqu'on l'écrit avec un numérateur et un dénominateur 
+	de plus petites valeurs absolues.
+}{}
+
+\dfn{Fraction irréductible}{
+	Soient $a$ et $b$ deux entiers relatifs avec $b \neq 0$.
+	On dit que la fraction $\dfrac{a}{b}$ est \textbf{irréductible} si le seul diviseur positif
+	commun à $a$ et $b$ est 1.
+}{}
+
+\nt{
+	Quand une fraction est irréductible, elle est sous sa forme \og la plus simple \fg.
+}	
+
+\ex{}{
+	La fraction $\dfrac58$ est irréductible, en revanche la fraction $\dfrac{39}{52}$ ne l'est pas.
+}{}
+
+\meth{}{
+	Pour simplifier une fraction on peut :
+	\begin{enumerate}
+		\item chercher un diviseur commun (autre que 1) au numérateur et au dénominateur 
+		puis diviser le numérateur et le dénominateur par ce diviseur.
+		On recommence jusqu'à ce que le seul diviseur commun soit 1.
+		\item décomposer le numérateur et le dénominateur en produits de facteurs premiers
+		puis simplifier.
+	\end{enumerate}
+}{}
+
+\ex{}{
+	On cherche la forme irréductible de $\dfrac{84}{198}$ :
+	\[ \dfrac{84}{198} = \dfrac{2 \times 2 \times 3 \times 7}{2 \times 3 \times 3 \times 11} 
+	= \dfrac{2 \times 7}{3 \times 11} = \dfrac{14}{33} . \]
+}{}
+
+\section{Comparer des fractions}
+
+\regl{}{
+	Pour déterminer le signe d'une fraction, on utilise la règle des signes de la multiplication.
+}{}
+
+\prop{}{
+	$a, b$ et $c$ désignent trois nombres \textbf{positifs} avec $c \neq 0$. \newline \noindent
+	Si $a < b$, alors $\dfrac{a}{c} < \dfrac{b}{c}$.
+}{}
+
+\nt{}{
+	Pour comparer deux fractions, on va donc devoir les réduire \textbf{au même dénominateur}.
+}
+
+\meth{}{
+	Soient $a, b, c$ et $d$ quatre entiers relatifs avec $b$ et $d$ non nuls. \newline \noindent
+	Pour trouver un dénominateur commun des fractions $\dfrac{a}{b}$ et $\dfrac{c}{d}$ 
+	on doit trouver un multiple commun de $b$ et $d$. 
+	Si on note $k$ ce multiplie commun, on transforme ensuite les deux fractions pour que leur dénominateur soit égal à $k$.
+}{}
+
+\ex{}{
+	On considère les fractions $\dfrac76$ et $\dfrac{11}9$. 
+	Un multiple commun de 6 et 9 est 18, avec $18 = 6 \times 3 = 9 \times 2$.
+	Selon ce qu'on a vu à la section précédente, on a :
+	\[ \dfrac76 = \dfrac{7 \times 3}{6 \times 3} = \dfrac{21}{18} \et 
+	\dfrac{11}9 = \dfrac{11 \times 2}{9 \times 2} = `\dfrac{22}{18} . \]
+	Comme $21 < 22$, on peut donc conclure que $\dfrac76 < \dfrac{11}9$.
+}{}
+
+\prop{}{
+	Soient $a$ et $b$ deux nombres relatifs. Si $a < b$ alors $-a > - b$.
+}{}
+
+\ex{}{
+	$6 < 8$ donc $-6 > -8$ ! Attention au changement de sens de l'inégalité lorsqu'on considère les nombres opposés.
+}{}
+
+\section{Additionner et soustraire des fractions}
+
+\regl{}{
+	Pour additionner (ou soustraire) deux fractions qui ont \textbf{le même dénominateur} :
+	\begin{itemize}
+		\item
+		on additionne (ou on soustrait) les numérateurs ;
+		\item
+		on \textbf{conserve} le dénominateur commun.
+	\end{itemize}
+	Si $a, b$ et $c$ désignent trois entiers relatifs avec $c \neq 0$, alors :
+	\[ \dfrac{a}{c} + \dfrac{b}{c} = \dfrac{a+b}{c} \et  \dfrac{a}{c} - \dfrac{b}{c} = \dfrac{a-b}{c} . \]
+}{}
+
+\ex{}{
+	$\dfrac74 + \dfrac94 = \dfrac{16}4 = 4$. Attention à ne pas additionner les dénominateurs entre eux !
+}{}
+
+\regl{}{
+	Pour additionner (ou soustraire) deux fractions qui n’ont pas le même dénominateur,
+	on doit d’abord \textbf{les écrire avec le même dénominateur}.
+}{}
+
+\ex{}{
+	On veut additionner $\dfrac25$ et $\dfrac74$. Ici, un dénominateur commun est $20$. On a donc :
+	\[
+		\dfrac25 + \dfrac74 = \dfrac{2 \times 4}{5 \times 4} + \dfrac{7 \times 5}{4 \times 5}
+		 = \dfrac{8}{20} + \dfrac{35}{20} \\
+		= \dfrac{38}{20} = \dfrac{19}{10}
+	\]
+	La dernière étape du calcul étant une simplification de la fraction.
+}{}
+
+\nt{}{
+	On peut \textbf{toujours} trouver un dénominateur commun entre deux fractions en multipliant entre eux les dénominateurs.
+}
+
+\ex{}{
+	Un dénominateur commun de $\dfrac76$ et $\dfrac{11}9$ est $6 \times 9 = 63$.
+	Cependant, ce n'est pas le \og meilleur \fg{} dénominateur commun car sa valeur absolue est élevée,
+	on va donc devoir manipuler des \og grands \fg{} nombres. 
+	Le dénominateur commun 18 est plus aisé à manier.
+}{}
+
+\section{Multiplier des fractions}
+
+\regl{}{
+	Soient $a, b$ et $k$ trois nombres avec $b \neq 0$ :
+	\[ k \times \dfrac{a}{b} = \dfrac{k \times a}{b} . \]
+}{}
+
+\ex{}{
+	$2 \times \dfrac37 = \dfrac67$.
+}{}
+
+\regl{}{
+	Soient $a, b, c$ et $d$ quatre nombres avec $b \neq 0$ et $d \neq 0$ :
+	\[ \dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d} . \]
+}{}
+
+\ex{}{
+	$\dfrac45 \times \dfrac 97 = \dfrac{4 \times 9}{5 \times 7} = \dfrac{36}{35}$.
+}{}
+
+\regl{}{
+	Pour calculer la fraction d'un nombre, on multiplie directement ce nombre par la fraction.
+}{}
+
+\ex{}{
+	Un quart des civils victimes des attaques israéliennes à Gaza sont des enfants. 
+	En dernière estimation, il y a environ 75~000 victimes. 
+	On dénombre donc $\dfrac14 \times 75~000 = 18~750$ enfants victimes.
+}{}
+
+\section{Diviser par une fraction}
+
+\dfn{Inverse}{
+	Soit $a$ un nombre relatif non nul. On dit que $b$ est l'\textbf{inverse} de $a$ si $a\times b = 1$.
+}{}
+
+\ex{}{
+	L'inverse de 4 est $\dfrac14$ (ou 0,25 en écriture décimale) car $4 \times \dfrac14 = 1$.
+}{}
+
+\prop{}{
+	Soient $a$ et $b$ deux nombres relatifs non nuls.
+	\begin{enumerate}
+		\item L'inverse du nombre $a$ est le nombre $\dfrac1{a}$ ;
+		\item l'inverse du nombre $\dfrac{a}{b}$ est le nombre $\dfrac{b}{a}$.
+	\end{enumerate}
+}{}
+
+\nt{
+	Attention à ne pas confondre inverse et opposé !
+	L'opposé de 4 est -4 car $4+(-4)=0$ (l'opération est une addition).
+	L'inverse de 4 est $\dfrac14$ car  $4 \times \dfrac14 = 1$ (l'opération est une \textbf{multiplication}).
+}
+
+\prop{}{
+	Diviser par un nombre relatif \textbf{non nul} revient à multiplier par \textbf{l'inverse} de ce nombre. \newline \noindent
+	Soient $a, b, c$ et $d$ quatre nombres avec $b \neq 0, c \neq 0$ et $d \neq 0$ :
+	\[ a \div b = a \times \dfrac1{b} = \dfrac{a}{b} \et 
+	\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \times \dfrac{d}{c} = \dfrac{a \times d}{b \times c} . \]
+}{}
+
+\ex{}{
+	$\dfrac49 \div \dfrac53 = \dfrac49 \times \dfrac35 = \dfrac{12}{45}$.
+}{}
+
+\end{document}
